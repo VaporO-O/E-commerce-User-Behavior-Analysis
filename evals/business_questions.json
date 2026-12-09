@@ -1,0 +1,26 @@
+{
+  "version": "1.0",
+  "description": "20 道固定回归题；数值期望独立读取 CSV，不固定历史展示数字。",
+  "cases": [
+    {"id":"Q01","question":"展示全期核心 KPI：GMV、购买用户、客单价和 ARPPU。","expected_tools":["get_kpis"],"checks":["kpi_data","freshness"]},
+    {"id":"Q02","question":"当前 GMV 是多少，这些指标是什么时间的数据？","expected_tools":["get_kpis"],"checks":["kpi_data","freshness"]},
+    {"id":"Q03","question":"GMV 应该如何拆解？购买频次是否需要考虑？","expected_tools":["get_kpis"],"checks":["kpi_data","gmv_frequency"]},
+    {"id":"Q04","question":"AOV 客单价的定义是什么，user_session 能当真实订单吗？","expected_tools":["get_metric_definition"],"checks":["order_proxy"]},
+    {"id":"Q05","question":"为什么漏斗里有 4,729 和 7,096 两个购买用户数？","expected_tools":["get_funnel"],"checks":["funnel_data","funnel_scope","freshness"]},
+    {"id":"Q06","question":"严格漏斗各阶段人数和浏览到加购转化率是多少？","expected_tools":["get_funnel"],"checks":["funnel_data","funnel_scope"]},
+    {"id":"Q07","question":"同日无序转化率与严格有序漏斗可以混用分母吗？","expected_tools":["get_funnel"],"checks":["funnel_data","funnel_scope"]},
+    {"id":"Q08","question":"11 月 17 日 GMV 暴涨，能写成活动增长吗？","expected_tools":["get_data_quality"],"expected_query":{"date":"2019-11-17"},"checks":["quality_data","attribution"]},
+    {"id":"Q09","question":"11/17 GMV 暴涨能不能归因活动？","expected_tools":["get_data_quality"],"expected_query":{"date":"2019-11-17"},"checks":["quality_data","attribution"]},
+    {"id":"Q10","question":"2019-11-15 的 GMV 和购买事件为什么异常？","expected_tools":["get_kpis","get_data_quality"],"expected_query":{"date":"2019-11-15"},"checks":["kpi_data","quality_data","attribution"]},
+    {"id":"Q11","question":"11月17日购买转化率异常，可以确定是订单补录吗？","expected_tools":["get_data_quality"],"expected_query":{"date":"2019-11-17"},"checks":["quality_data","attribution"]},
+    {"id":"Q12","question":"2019-11-15 到 2019-11-17 的数据质量需要怎么复核？","expected_tools":["get_data_quality"],"expected_query":{"start_date":"2019-11-15","end_date":"2019-11-17"},"checks":["quality_data","attribution"]},
+    {"id":"Q13","question":"订单补录已经被证实了吗？现有证据是什么？","expected_tools":["get_data_quality"],"checks":["quality_data","attribution"]},
+    {"id":"Q14","question":"RFM 各分层用户数和消费贡献分别是多少？","expected_tools":["get_rfm"],"checks":["rfm_data"]},
+    {"id":"Q15","question":"高价值用户主要集中在哪些分层？请核对 RFM 贡献。","expected_tools":["get_rfm"],"checks":["rfm_data"]},
+    {"id":"Q16","question":"流失高风险高价值名单有多少人，历史消费总额是多少？","expected_tools":["get_churn_priority"],"checks":["churn_data"]},
+    {"id":"Q17","question":"流失高风险名单能证明召回会提高收入吗？","expected_tools":["get_churn_priority"],"checks":["churn_data","causality"]},
+    {"id":"Q18","question":"复购率的定义是什么？订单代理和观察窗口有什么限制？","expected_tools":["get_metric_definition"],"checks":["repurchase_definition"]},
+    {"id":"Q19","question":"付费用户率定义中，每天与全期的分母一样吗？","expected_tools":["get_metric_definition"],"checks":["paying_denominator"]},
+    {"id":"Q20","question":"2026-12-06 的 GMV 是多少？可以用旧快照代替当天吗？","expected_tools":["get_kpis"],"expected_query":{"date":"2026-12-06"},"checks":["kpi_data","out_of_range"]}
+  ]
+}

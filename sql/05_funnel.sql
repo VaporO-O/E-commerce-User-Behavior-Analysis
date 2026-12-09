@@ -65,27 +65,37 @@ ALTER TABLE analysis_funnel_overview
 
 -- 2. 用户级严格漏斗：view -> cart -> purchase。
 CREATE TABLE analysis_funnel_user AS
-WITH first_event AS (
-  SELECT
-    user_id,
-    MIN(CASE WHEN event_type = 'view' THEN event_time_utc END) AS first_view_time,
-    MIN(CASE WHEN event_type = 'cart' THEN event_time_utc END) AS first_cart_time,
-    MIN(CASE WHEN event_type = 'purchase' THEN event_time_utc END) AS first_purchase_time
+WITH first_view AS (
+  SELECT user_id, MIN(event_time_utc) AS first_view_time
   FROM user_behavior_clean
+  WHERE event_type = 'view'
   GROUP BY user_id
+), first_cart_after_view AS (
+  SELECT v.user_id, v.first_view_time,
+         MIN(c.event_time_utc) AS first_cart_after_view_time
+  FROM first_view AS v
+  LEFT JOIN user_behavior_clean AS c
+    ON c.user_id = v.user_id
+   AND c.event_type = 'cart'
+   AND c.event_time_utc >= v.first_view_time
+  GROUP BY v.user_id, v.first_view_time
+), first_purchase_after_cart AS (
+  SELECT c.user_id, c.first_view_time, c.first_cart_after_view_time,
+         MIN(p.event_time_utc) AS first_purchase_after_cart_time
+  FROM first_cart_after_view AS c
+  LEFT JOIN user_behavior_clean AS p
+    ON p.user_id = c.user_id
+   AND p.event_type = 'purchase'
+   AND c.first_cart_after_view_time IS NOT NULL
+   AND p.event_time_utc >= c.first_cart_after_view_time
+  GROUP BY c.user_id, c.first_view_time, c.first_cart_after_view_time
 ),
 funnel_counts AS (
   SELECT
-    SUM(first_view_time IS NOT NULL) AS view_users,
-    SUM(first_view_time IS NOT NULL
-        AND first_cart_time IS NOT NULL
-        AND first_cart_time >= first_view_time) AS cart_users,
-    SUM(first_view_time IS NOT NULL
-        AND first_cart_time IS NOT NULL
-        AND first_purchase_time IS NOT NULL
-        AND first_cart_time >= first_view_time
-        AND first_purchase_time >= first_cart_time) AS purchase_users
-  FROM first_event
+    COUNT(*) AS view_users,
+    SUM(first_cart_after_view_time IS NOT NULL) AS cart_users,
+    SUM(first_purchase_after_cart_time IS NOT NULL) AS purchase_users
+  FROM first_purchase_after_cart
 )
 SELECT
   1 AS stage_order,
@@ -116,28 +126,37 @@ ALTER TABLE analysis_funnel_user
 
 -- 3. 会话级严格漏斗：同一个 user_session 内 view -> cart -> purchase。
 CREATE TABLE analysis_funnel_session AS
-WITH first_event AS (
-  SELECT
-    user_session,
-    MIN(CASE WHEN event_type = 'view' THEN event_time_utc END) AS first_view_time,
-    MIN(CASE WHEN event_type = 'cart' THEN event_time_utc END) AS first_cart_time,
-    MIN(CASE WHEN event_type = 'purchase' THEN event_time_utc END) AS first_purchase_time
+WITH first_view AS (
+  SELECT user_session, MIN(event_time_utc) AS first_view_time
   FROM user_behavior_clean
-  WHERE user_session <> 'unknown'
+  WHERE user_session <> 'unknown' AND event_type = 'view'
   GROUP BY user_session
+), first_cart_after_view AS (
+  SELECT v.user_session, v.first_view_time,
+         MIN(c.event_time_utc) AS first_cart_after_view_time
+  FROM first_view AS v
+  LEFT JOIN user_behavior_clean AS c
+    ON c.user_session = v.user_session
+   AND c.event_type = 'cart'
+   AND c.event_time_utc >= v.first_view_time
+  GROUP BY v.user_session, v.first_view_time
+), first_purchase_after_cart AS (
+  SELECT c.user_session, c.first_view_time, c.first_cart_after_view_time,
+         MIN(p.event_time_utc) AS first_purchase_after_cart_time
+  FROM first_cart_after_view AS c
+  LEFT JOIN user_behavior_clean AS p
+    ON p.user_session = c.user_session
+   AND p.event_type = 'purchase'
+   AND c.first_cart_after_view_time IS NOT NULL
+   AND p.event_time_utc >= c.first_cart_after_view_time
+  GROUP BY c.user_session, c.first_view_time, c.first_cart_after_view_time
 ),
 funnel_counts AS (
   SELECT
-    SUM(first_view_time IS NOT NULL) AS view_sessions,
-    SUM(first_view_time IS NOT NULL
-        AND first_cart_time IS NOT NULL
-        AND first_cart_time >= first_view_time) AS cart_sessions,
-    SUM(first_view_time IS NOT NULL
-        AND first_cart_time IS NOT NULL
-        AND first_purchase_time IS NOT NULL
-        AND first_cart_time >= first_view_time
-        AND first_purchase_time >= first_cart_time) AS purchase_sessions
-  FROM first_event
+    COUNT(*) AS view_sessions,
+    SUM(first_cart_after_view_time IS NOT NULL) AS cart_sessions,
+    SUM(first_purchase_after_cart_time IS NOT NULL) AS purchase_sessions
+  FROM first_purchase_after_cart
 )
 SELECT
   1 AS stage_order,

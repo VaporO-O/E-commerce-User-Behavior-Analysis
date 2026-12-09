@@ -1,0 +1,2 @@
+# The snapshot manifest hashes the exact exported bytes on every platform.
+reports/sql_outputs/*.csv -text -whitespace

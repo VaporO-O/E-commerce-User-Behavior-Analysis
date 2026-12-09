@@ -1,0 +1,8 @@
+# Agent and deterministic evaluation use only the Python standard library.
+# SQL rebuild/export requires PyMySQL; generated report plots use matplotlib.
+PyMySQL==1.2.4
+filelock==3.13.1
+matplotlib>=3.7,<4
+# Recreate the original user sample from the official compressed months.
+requests>=2.32,<3
+pandas>=2.2,<3

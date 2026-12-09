@@ -58,9 +58,27 @@ WHERE parsed.event_time_utc >= '2019-10-01 00:00:00'
 -- 1. (user_id, event_time_utc)：按用户分组/排序的漏斗、留存能用上。
 -- 2. (event_type, user_id, event_time_utc, price) 覆盖索引：07 RFM、06 复购都先
 --    WHERE event_type='purchase'，purchase 是少数行，可只扫购买行且覆盖所需列。
-ALTER TABLE user_behavior_clean
-  ADD INDEX idx_clean_user_time (user_id, event_time_utc),
-  ADD INDEX idx_clean_purchase_cover (event_type, user_id, event_time_utc, price);
+-- TRUNCATE 保留已有索引。首次灌数和只建过部分索引的旧库都只补缺少的索引。
+SET @missing_indexes = (
+  SELECT GROUP_CONCAT(spec.ddl ORDER BY spec.index_name SEPARATOR ', ')
+  FROM (
+    SELECT 'idx_clean_user_time' AS index_name,
+           'ADD INDEX idx_clean_user_time (user_id, event_time_utc)' AS ddl
+    UNION ALL
+    SELECT 'idx_clean_purchase_cover',
+           'ADD INDEX idx_clean_purchase_cover (event_type, user_id, event_time_utc, price)'
+  ) AS spec
+  WHERE NOT EXISTS (
+    SELECT 1 FROM information_schema.statistics AS s
+    WHERE s.table_schema = DATABASE() AND s.table_name = 'user_behavior_clean'
+      AND s.index_name = spec.index_name
+  )
+);
+SET @index_sql = IF(@missing_indexes IS NULL, 'DO 0',
+                    CONCAT('ALTER TABLE user_behavior_clean ', @missing_indexes));
+PREPARE clean_index_statement FROM @index_sql;
+EXECUTE clean_index_statement;
+DEALLOCATE PREPARE clean_index_statement;
 
 -- 清洗结果总览：重点看 raw_rows、clean_rows、removed_rows。
 SELECT

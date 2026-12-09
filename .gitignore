@@ -8,3 +8,15 @@ data/sample/*
 hyt.session.sql
 # 内部项目总纲，不对外展示
 PROJECT.md
+
+# Local validation databases, interpreter caches and snapshot rollback copies.
+__pycache__/
+*.py[cod]
+tmp/mysql_validation/
+tmp/pipeline_validation/
+tmp/agent_preview*
+tmp/task_resume/
+reports/.snapshot-*/
+reports/snapshot_history/
+dashboard/Commerce/**/.pbi/
+reports/.sql_outputs.publish.lock

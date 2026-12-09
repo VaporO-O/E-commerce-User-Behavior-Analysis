@@ -1,4 +1,4 @@
 ﻿stage_order,stage,sessions,previous_stage_rate,view_to_stage_rate
 1,view,231394,1.0000,1.0000
-2,cart_after_view,23135,0.1000,0.1000
-3,purchase_after_cart,9414,0.4069,0.0407
+2,cart_after_view,23160,0.1001,0.1001
+3,purchase_after_cart,9594,0.4142,0.0415

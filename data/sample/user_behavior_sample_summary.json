@@ -6,19 +6,40 @@
   "max_rows": null,
   "input_files": [
     {
-      "file": "data\\raw\\2019-Oct.csv",
+      "month": "2019-Oct",
+      "file": "D:\\study\\1\\sqltest\\data\\raw\\2019-Oct.csv.gz",
+      "url": "https://data.rees46.com/datasets/marketplace/2019-Oct.csv.gz",
+      "compressed_bytes": 1741928540,
+      "compressed_sha256": "8ebca1ad741295297368f2cf0315e3f36853a1a11768fb16babf8c9b83838147",
       "rows": 42448764,
-      "sampled_rows": 433555
+      "sampled_rows": 433555,
+      "gzip_validated": true,
+      "etag": "\"646b587b-67d3b85c\"",
+      "last_modified": "Mon, 22 May 2023 11:56:43 GMT"
     },
     {
-      "file": "data\\raw\\2019-Nov.csv",
+      "month": "2019-Nov",
+      "file": "D:\\study\\1\\sqltest\\data\\raw\\2019-Nov.csv.gz",
+      "url": "https://data.rees46.com/datasets/marketplace/2019-Nov.csv.gz",
+      "compressed_bytes": 2890421023,
+      "compressed_sha256": "7d9932fdf2667f3d800655f55a623d7f71b22ff8d606da55bf93cfc307ebf213",
       "rows": 67501979,
-      "sampled_rows": 678745
+      "sampled_rows": 678745,
+      "gzip_validated": true,
+      "etag": "\"646b57e5-ac48531f\"",
+      "last_modified": "Mon, 22 May 2023 11:54:13 GMT"
     }
   ],
-  "output": "data\\sample\\user_behavior_sample.csv",
+  "output": "D:\\study\\1\\sqltest\\data\\sample\\user_behavior_sample.csv",
   "total_rows": 109950743,
   "sampled_rows": 1112300,
   "sampled_users": 53293,
-  "elapsed_seconds": 372.68
+  "sample_sha256": "3903c2cc7a41fe24d3952ce08fe7e2b11ff0108da332db9263cd51e888891739",
+  "elapsed_seconds": 457.53,
+  "generated_at": "2026-12-06T09:11:45+00:00",
+  "gzip_validation": "all_months_passed",
+  "source_complete": true,
+  "original_sample_reproduced": true,
+  "previous_summary_backup": "D:\\study\\1\\sqltest\\data\\sample\\user_behavior_sample_summary.json.backup-20261206T091145753540Z",
+  "previous_sample_backup": null
 }

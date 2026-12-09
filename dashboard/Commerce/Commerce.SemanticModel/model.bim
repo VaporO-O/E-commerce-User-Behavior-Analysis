@@ -1,0 +1,991 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"全期\",\"每日\",\"漏斗\",\"ResultsFolder\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "1"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      },
+      {
+        "name": "SqlSnapshot",
+        "value": "20261206T095050103481Z"
+      }
+    ],
+    "culture": "zh-CN",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "ResultsFolder",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=false]",
+        "kind": "m",
+        "lineageTag": "3ea50d49-6c37-41a9-ae79-e459e6b26d90"
+      }
+    ],
+    "relationships": [
+      {
+        "name": "d1cd5db2-d939-41ee-a9da-f9f71ff3084c",
+        "fromColumn": "日期",
+        "fromTable": "每日",
+        "joinOnDateBehavior": "datePartOnly",
+        "toColumn": "Date",
+        "toTable": "LocalDateTable_88506f0d-3f41-4738-a0f1-f030cf4324ad"
+      }
+    ],
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "全期",
+        "columns": [
+          {
+            "name": "成交金额",
+            "dataType": "double",
+            "formatString": "#,0.00",
+            "lineageTag": "6b05aee2-fc8a-4a9f-9533-f7ace74aaccd",
+            "sourceColumn": "gmv",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "购买人数",
+            "dataType": "int64",
+            "formatString": "#,0",
+            "lineageTag": "a771bdec-7924-4630-87b7-3ce1d70063bf",
+            "sourceColumn": "paying_users",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "客单价",
+            "dataType": "double",
+            "formatString": "#,0.00",
+            "lineageTag": "724975a5-2580-4960-af38-9af9e82ceb9e",
+            "sourceColumn": "aov",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "active_days",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "907b405c-cacf-487b-984b-3d1b3ed3880c",
+            "sourceColumn": "active_days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "total_users",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "38cdbde1-3824-4dd5-99a0-b34645c2897d",
+            "sourceColumn": "total_users",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "paying_user_rate",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "86d975c6-7f18-4638-b005-02cbb859e421",
+            "sourceColumn": "paying_user_rate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "orders",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "b7fef346-355e-4f25-aeb3-c4c570cad0ee",
+            "sourceColumn": "orders",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "avg_daily_gmv",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "1f513180-01ae-4d1d-8b90-409cca5d4b34",
+            "sourceColumn": "avg_daily_gmv",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "arppu",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "515e6424-ecea-4b16-8387-126ea60d953b",
+            "sourceColumn": "arppu",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "repeat_buyers",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "fc2cb9a3-55a7-485f-884c-6fc698020ae6",
+            "sourceColumn": "repeat_buyers",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "repurchase_rate",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "067d8a65-26d8-45ac-87fc-f4ea40b6abb8",
+            "sourceColumn": "repurchase_rate",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "2736dfc1-3a22-4ee7-a1f4-2fcdf8038c46",
+        "measures": [
+          {
+            "name": "GMV",
+            "expression": "SELECTEDVALUE('全期'[成交金额])",
+            "formatString": "#,0.00",
+            "lineageTag": "5daae293-f13b-4a2c-aa2e-48b4af305c1e"
+          },
+          {
+            "name": "购买用户",
+            "expression": "SELECTEDVALUE('全期'[购买人数])",
+            "formatString": "#,0",
+            "lineageTag": "e29bb9fa-a04b-4c8c-b678-af3d59c36077"
+          },
+          {
+            "name": "平均客单价",
+            "expression": "SELECTEDVALUE('全期'[客单价])",
+            "formatString": "#,0.00",
+            "lineageTag": "0319888e-acc6-4be0-976f-37df04ddd688"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "全期",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Bytes = if ResultsFolder = \"\" then Binary.FromText(\"YWN0aXZlX2RheXMsdG90YWxfdXNlcnMscGF5aW5nX3VzZXJzLHBheWluZ191c2VyX3JhdGUsb3JkZXJzLGdtdixhdmdfZGFpbHlfZ212LGFvdixhcnBwdSxyZXBlYXRfYnV5ZXJzLHJlcHVyY2hhc2VfcmF0ZQo2MSw1MzI4MCw3MDk2LDAuMTMzMiwxNDQ4MSw1MTcyNDY4LjA4LDg0Nzk0LjU2LDM1Ny4xOSw3MjguOTMsMjY1NCwwLjM3NDAK\", BinaryEncoding.Base64)",
+                "            else File.Contents(ResultsFolder & \"/analysis_metrics_overview.csv\"),",
+                "    Csv = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"gmv\", type number}, {\"paying_users\", Int64.Type}, {\"aov\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "每日",
+        "columns": [
+          {
+            "name": "日期",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "b4a4a1b2-3e4b-464f-9e07-cea41b258b0d",
+            "sourceColumn": "dt",
+            "summarizeBy": "none",
+            "variations": [
+              {
+                "name": "Variation",
+                "defaultHierarchy": {
+                  "hierarchy": "日期层次结构",
+                  "table": "LocalDateTable_88506f0d-3f41-4738-a0f1-f030cf4324ad"
+                },
+                "isDefault": true,
+                "relationship": "d1cd5db2-d939-41ee-a9da-f9f71ff3084c"
+              }
+            ]
+          },
+          {
+            "name": "当日成交金额",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,0.00",
+            "lineageTag": "bc5f49e9-10e7-44b2-9c56-8add3d77630a",
+            "sourceColumn": "gmv",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "当日购买人数",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "#,0",
+            "lineageTag": "d010e2d3-ac0a-4921-af7e-07aa6cdb78f0",
+            "sourceColumn": "purchase_users",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "dau",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "70b74767-a821-45a3-886d-bb2893129181",
+            "sourceColumn": "dau",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "new_users",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "7391f2c5-fc93-4263-85a8-9ea1c37fa1c5",
+            "sourceColumn": "new_users",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "events",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "fff9401f-ff71-422b-a8e4-d39f9a1bc4eb",
+            "sourceColumn": "events",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "view_users",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "98a14698-b563-4442-b0f8-9aecdc17a29a",
+            "sourceColumn": "view_users",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cart_users",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "49147b7a-89ed-4777-b3b7-e7f924f88c5e",
+            "sourceColumn": "cart_users",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "orders",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "80c03a22-e62e-4071-9cf1-36661a7c4bdb",
+            "sourceColumn": "orders",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "paying_user_rate",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "27167b60-ad4b-445d-afa9-a7acce62fa18",
+            "sourceColumn": "paying_user_rate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "add_cart_rate",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "d5f89066-72d6-49c2-8094-7fb3ee744a2a",
+            "sourceColumn": "add_cart_rate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "view_to_cart_rate",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "cec7f020-3c89-4f21-926d-e28531ca6c91",
+            "sourceColumn": "view_to_cart_rate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cart_to_purchase_rate",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "2b438df9-0566-4255-866a-46ce0cc72829",
+            "sourceColumn": "cart_to_purchase_rate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "view_to_purchase_rate",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "9bb1329e-9631-4f50-8636-6a387b3a1564",
+            "sourceColumn": "view_to_purchase_rate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "aov",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "9d8432f7-7233-49a7-992d-8d8584312de9",
+            "sourceColumn": "aov",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "arppu",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "84e50968-ebd7-4d34-94f9-051ba8fa575d",
+            "sourceColumn": "arppu",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "bf0ad263-b3fb-4c01-855a-5a3a0a538bb7",
+        "measures": [
+          {
+            "name": "每日 GMV",
+            "expression": "SUM('每日'[当日成交金额])",
+            "formatString": "#,0.00",
+            "lineageTag": "8e5ad8b1-84a1-4858-b2f7-ffd206f0bbbf"
+          },
+          {
+            "name": "每日购买用户",
+            "expression": "SELECTEDVALUE('每日'[当日购买人数])",
+            "formatString": "#,0",
+            "lineageTag": "000831e9-1766-4c85-8833-e59f6e28443a"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "每日",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Bytes = if ResultsFolder = \"\" then Binary.FromText(\"ZHQsZGF1LG5ld191c2VycyxldmVudHMsdmlld191c2VycyxjYXJ0X3VzZXJzLHB1cmNoYXNlX3VzZXJzLG9yZGVycyxnbXYscGF5aW5nX3VzZXJfcmF0ZSxhZGRfY2FydF9yYXRlLHZpZXdfdG9fY2FydF9yYXRlLGNhcnRfdG9fcHVyY2hhc2VfcmF0ZSx2aWV3X3RvX3B1cmNoYXNlX3JhdGUsYW92LGFycHB1CjIwMTktMTAtMDEsMTkxOSwxOTE5LDEyOTIwLDE5MTksODQsMTQwLDE2MCw2NzI5Ny4xOCwwLjA3MzAsMC4wNDM4LDAuMDQzOCwxLjY2NjcsMC4wNzMwLDQyMC42MSw0ODAuNjkKMjAxOS0xMC0wMiwxODMyLDE0OTEsMTE5MjAsMTgzMSwxMDAsMTU3LDE4MCw3MDU2NS4xOCwwLjA4NTcsMC4wNTQ2LDAuMDU0NiwxLjU3MDAsMC4wODU3LDM5Mi4wMyw0NDkuNDYKMjAxOS0xMC0wMywxNzI0LDEyODEsMTEzNzcsMTcyMiwxMTQsMTM3LDE2OSw2MzU3MC43NCwwLjA3OTUsMC4wNjYxLDAuMDY2MiwxLjIwMTgsMC4wNzk2LDM3Ni4xNiw0NjQuMDIKMjAxOS0xMC0wNCwyMTA2LDE0MjAsMTQwNTksMjEwNiwyMTAsMTg5LDIzMiw5MTk5NC42NywwLjA4OTcsMC4wOTk3LDAuMDk5NywwLjkwMDAsMC4wODk3LDM5Ni41Myw0ODYuNzQKMjAxOS0xMC0wNSwyMDAzLDEyNzYsMTM1NzQsMjAwMiwxOTksMTk0LDI0Miw4MzM3MC43MSwwLjA5NjksMC4wOTk0LDAuMDk5NCwwLjk3NDksMC4wOTY5LDM0NC41MSw0MjkuNzUKMjAxOS0xMC0wNiwxOTQ2LDExNzQsMTI5MzYsMTk0NiwxNjgsMTgzLDIxNSw3MzU2Ny45OSwwLjA5NDAsMC4wODYzLDAuMDg2MywxLjA4OTMsMC4wOTQwLDM0Mi4xOCw0MDIuMDEKMjAxOS0xMC0wNywxODU2LDEwMzIsMTIxNzUsMTg1NiwxMTYsMTYzLDE5OSw3MDQxMC45NiwwLjA4NzgsMC4wNjI1LDAuMDYyNSwxLjQwNTIsMC4wODc4LDM1My44Miw0MzEuOTcKMjAxOS0xMC0wOCwyMjE4LDEyOTIsMTMyMDksMjIxOCwxMDAsMTU0LDE4Miw3MDkwOC4xMywwLjA2OTQsMC4wNDUxLDAuMDQ1MSwxLjU0MDAsMC4wNjk0LDM4OS42MSw0NjAuNDQKMjAxOS0xMC0wOSwyMTAxLDExMzksMTM2NTAsMjEwMSw5MywxNjYsMTg1LDY4Nzg5LjgwLDAuMDc5MCwwLjA0NDMsMC4wNDQzLDEuNzg0OSwwLjA3OTAsMzcxLjg0LDQxNC40MAoyMDE5LTEwLTEwLDIwMzIsMTAyOCwxMjg5NCwyMDMyLDEwMiwxNTUsMTg0LDYyODIxLjc4LDAuMDc2MywwLjA1MDIsMC4wNTAyLDEuNTE5NiwwLjA3NjMsMzQxLjQyLDQwNS4zMAoyMDE5LTEwLTExLDIyMjYsMTA3NiwxNDUzNywyMjI2LDExOSwxODYsMjMyLDY2NDM2LjIxLDAuMDgzNiwwLjA1MzUsMC4wNTM1LDEuNTYzMCwwLjA4MzYsMjg2LjM2LDM1Ny4xOAoyMDE5LTEwLTEyLDIxODksMTAzNCwxNTQ5NSwyMTg5LDExMywxODgsMjE1LDYxNDQ1Ljc0LDAuMDg1OSwwLjA1MTYsMC4wNTE2LDEuNjYzNywwLjA4NTksMjg1Ljc5LDMyNi44NAoyMDE5LTEwLTEzLDIyODMsOTY2LDE3MTU4LDIyODMsMTQyLDIwNCwyNDEsNzk0MjcuMzYsMC4wODk0LDAuMDYyMiwwLjA2MjIsMS40MzY2LDAuMDg5NCwzMjkuNTcsMzg5LjM1CjIwMTktMTAtMTQsMjExNyw4MjAsMTQ2NDUsMjExNywyMjEsMTgzLDIyNSw4NDkzNC43OSwwLjA4NjQsMC4xMDQ0LDAuMTA0NCwwLjgyODEsMC4wODY0LDM3Ny40OSw0NjQuMTIKMjAxOS0xMC0xNSwyMzA2LDkwMiwxNjA4NywyMzA2LDI1MiwxOTAsMjMyLDgzMTUxLjI0LDAuMDgyNCwwLjEwOTMsMC4xMDkzLDAuNzU0MCwwLjA4MjQsMzU4LjQxLDQzNy42NAoyMDE5LTEwLTE2LDIyOTksOTY2LDE1NTUxLDIyOTksMjY4LDI0MSwyODcsOTc4MzQuNjIsMC4xMDQ4LDAuMTE2NiwwLjExNjYsMC44OTkzLDAuMTA0OCwzNDAuODksNDA1Ljk1CjIwMTktMTAtMTcsMjA5Nyw3OTIsMTM1MTgsMjA5NywxOTksMjA1LDI1Nyw4NDUyNi4xMSwwLjA5NzgsMC4wOTQ5LDAuMDk0OSwxLjAzMDIsMC4wOTc4LDMyOC45MCw0MTIuMzIKMjAxOS0xMC0xOCwyMjc4LDg1MSwxNDg5MSwyMjc4LDIwNSwyMDcsMjQ2LDc4MjEwLjg4LDAuMDkwOSwwLjA5MDAsMC4wOTAwLDEuMDA5OCwwLjA5MDksMzE3LjkzLDM3Ny44MwoyMDE5LTEwLTE5LDIyMjIsODYxLDE0Mzc3LDIyMjIsMjI2LDE5OCwyMjgsNzUyMDYuNTgsMC4wODkxLDAuMTAxNywwLjEwMTcsMC44NzYxLDAuMDg5MSwzMjkuODUsMzc5LjgzCjIwMTktMTAtMjAsMjQxNyw5OTQsMTU3MDgsMjQxNiwyMjMsMTk3LDIzMiw2OTI3NS44OCwwLjA4MTUsMC4wOTIzLDAuMDkyMywwLjg4MzQsMC4wODE1LDI5OC42MCwzNTEuNjUKMjAxOS0xMC0yMSwyMzQ0LDk0NSwxNDY0NywyMzQ0LDE4NSwxODcsMjA2LDc3OTIxLjQ3LDAuMDc5OCwwLjA3ODksMC4wNzg5LDEuMDEwOCwwLjA3OTgsMzc4LjI2LDQxNi42OQoyMDE5LTEwLTIyLDIzMTAsODYzLDE0NjU4LDIzMDksMjI3LDIyMywyNTgsODg4MjQuNTksMC4wOTY1LDAuMDk4MywwLjA5ODMsMC45ODI0LDAuMDk2NiwzNDQuMjgsMzk4LjMyCjIwMTktMTAtMjMsMjI4NSw4NTMsMTUwNjksMjI4NSwyMDAsMTY4LDIwMiw3OTU3OS43OCwwLjA3MzUsMC4wODc1LDAuMDg3NSwwLjg0MDAsMC4wNzM1LDM5My45Niw0NzMuNjkKMjAxOS0xMC0yNCwyMTE3LDgwMiwxMzkxMCwyMTE3LDE4NSwxNzAsMjA2LDgwMzExLjEyLDAuMDgwMywwLjA4NzQsMC4wODc0LDAuOTE4OSwwLjA4MDMsMzg5Ljg2LDQ3Mi40MgoyMDE5LTEwLTI1LDIyODksNzUyLDE1ODQxLDIyODksMTkyLDE5MCwyMzAsODE1OTYuNzMsMC4wODMwLDAuMDgzOSwwLjA4MzksMC45ODk2LDAuMDgzMCwzNTQuNzcsNDI5LjQ2CjIwMTktMTAtMjYsMjA0MCw2ODgsMTQxOTUsMjA0MCwxNzcsMTYwLDE5Nyw3NzYzMS4zMywwLjA3ODQsMC4wODY4LDAuMDg2OCwwLjkwNDAsMC4wNzg0LDM5NC4wNyw0ODUuMjAKMjAxOS0xMC0yNywyMDU1LDY2MywxNDQ1MSwyMDU1LDIwNCwxODcsMjIwLDc1MDI0LjU0LDAuMDkxMCwwLjA5OTMsMC4wOTkzLDAuOTE2NywwLjA5MTAsMzQxLjAyLDQwMS4yMAoyMDE5LTEwLTI4LDE5NTIsNTgwLDEyOTUwLDE5NTIsOTAsMTUxLDE3Miw3MTk2MC4wNCwwLjA3NzQsMC4wNDYxLDAuMDQ2MSwxLjY3NzgsMC4wNzc0LDQxOC4zNyw0NzYuNTYKMjAxOS0xMC0yOSwxOTA1LDU5NiwxMTk0OSwxOTA1LDg4LDE1NCwxNjgsNTAxNTEuNTMsMC4wODA4LDAuMDQ2MiwwLjA0NjIsMS43NTAwLDAuMDgwOCwyOTguNTIsMzI1LjY2CjIwMTktMTAtMzAsMTg5NCw2MDcsMTIwNjAsMTg5NCw3MywxNDMsMTYwLDU0NjUxLjUwLDAuMDc1NSwwLjAzODUsMC4wMzg1LDEuOTU4OSwwLjA3NTUsMzQxLjU3LDM4Mi4xOAoyMDE5LTEwLTMxLDE5NjQsNjE5LDEyMTA0LDE5NjMsODgsMTY1LDE4Niw2OTgyNC4xNywwLjA4NDAsMC4wNDQ4LDAuMDQ0OCwxLjg3NTAsMC4wODQxLDM3NS40MCw0MjMuMTgKMjAxOS0xMS0wMSwyMjEyLDYzNSwxNDQzOSwyMjEyLDExNiwxNTcsMTg1LDcwNjE4LjMwLDAuMDcxMCwwLjA1MjQsMC4wNTI0LDEuMzUzNCwwLjA3MTAsMzgxLjcyLDQ0OS44MAoyMDE5LTExLTAyLDIzNjYsODA1LDE2MDUyLDIzNjYsMTEzLDE3MiwyMDksNzIwMjEuMzUsMC4wNzI3LDAuMDQ3OCwwLjA0NzgsMS41MjIxLDAuMDcyNywzNDQuNjAsNDE4LjczCjIwMTktMTEtMDMsMjQ2OCw3MjQsMTU2NTUsMjQ2OCwxMTYsMTg3LDIyNiw3ODU5Ny4xMCwwLjA3NTgsMC4wNDcwLDAuMDQ3MCwxLjYxMjEsMC4wNzU4LDM0Ny43Nyw0MjAuMzEKMjAxOS0xMS0wNCwyNzQ5LDc4NCwxNzU3NiwyNzQ5LDE0MCwxOTcsMjM1LDg0NTk1LjYzLDAuMDcxNywwLjA1MDksMC4wNTA5LDEuNDA3MSwwLjA3MTcsMzU5Ljk4LDQyOS40MgoyMDE5LTExLTA1LDI2MzMsNzgxLDE3MTMzLDI2MzIsMTE0LDE5MiwyMjMsNjk1MzkuNjEsMC4wNzI5LDAuMDQzMywwLjA0MzMsMS42ODQyLDAuMDcyOSwzMTEuODQsMzYyLjE5CjIwMTktMTEtMDYsMjU3OCw3MzgsMTcwNjIsMjU3NywxMDYsMjAyLDI1MSw5NzAzMy42MiwwLjA3ODQsMC4wNDExLDAuMDQxMSwxLjkwNTcsMC4wNzg0LDM4Ni41OSw0ODAuMzYKMjAxOS0xMS0wNywyNzgzLDc4OCwxOTQwOCwyNzgzLDExOSwxOTksMjUyLDg1NjcxLjE1LDAuMDcxNSwwLjA0MjgsMC4wNDI4LDEuNjcyMywwLjA3MTUsMzM5Ljk2LDQzMC41MQoyMDE5LTExLTA4LDI4MzUsODk0LDE4NjU2LDI4MzUsMzY5LDE5NiwyMzUsOTU5NDIuODMsMC4wNjkxLDAuMTMwMiwwLjEzMDIsMC41MzEyLDAuMDY5MSw0MDguMjcsNDg5LjUwCjIwMTktMTEtMDksMjcwMyw4MzYsMTkyNTcsMjcwMiwzNDgsMTY0LDE5MSw2ODU4Ni4xMCwwLjA2MDcsMC4xMjg3LDAuMTI4OCwwLjQ3MTMsMC4wNjA3LDM1OS4wOSw0MTguMjEKMjAxOS0xMS0xMCwyNjcwLDgwNywxOTAzOCwyNjcwLDM1OCwxNjUsMTk3LDc1ODc2LjE4LDAuMDYxOCwwLjEzNDEsMC4xMzQxLDAuNDYwOSwwLjA2MTgsMzg1LjE2LDQ1OS44NgoyMDE5LTExLTExLDI5ODQsOTU1LDE5MzUzLDI5ODQsMzY2LDE3NSwxOTYsODE3MzEuODIsMC4wNTg2LDAuMTIyNywwLjEyMjcsMC40NzgxLDAuMDU4Niw0MTcuMDAsNDY3LjA0CjIwMTktMTEtMTIsMjg0MCw4NTEsMTg1NTgsMjg0MCwzNDksMTg0LDIyMiw4NDIzNy4yOSwwLjA2NDgsMC4xMjI5LDAuMTIyOSwwLjUyNzIsMC4wNjQ4LDM3OS40NSw0NTcuODEKMjAxOS0xMS0xMywyODY5LDgzMSwxOTgxNCwyODY4LDM0OSwxNzEsMjA0LDgxNDE3LjY0LDAuMDU5NiwwLjEyMTYsMC4xMjE3LDAuNDkwMCwwLjA1OTYsMzk5LjExLDQ3Ni4xMwoyMDE5LTExLTE0LDMwNzksNzIwLDMwMjgyLDMwNzgsNjMyLDE4NywyMjcsOTAyOTYuNzksMC4wNjA3LDAuMjA1MywwLjIwNTMsMC4yOTU5LDAuMDYwOCwzOTcuNzgsNDgyLjg3CjIwMTktMTEtMTUsMzg2MSw3NTMsNjM3ODAsMzg2MCwxNjQxLDAsMCwwLjAwLDAuMDAwMCwwLjQyNTAsMC40MjUxLDAuMDAwMCwwLjAwMDAsLAoyMDE5LTExLTE2LDQ5NjMsOTQ4LDY1NDA0LDQ5NTYsMTU0Nyw0OTIsNjE3LDIyODg5NC40NywwLjA5OTEsMC4zMTE3LDAuMzEyMSwwLjMxODAsMC4wOTkzLDM3MC45OCw0NjUuMjMKMjAxOS0xMS0xNyw0OTgwLDg5MCw2NDE2MCw0OTY4LDE1MTEsMTE0MywxNTIzLDU0Njk1Ny40NywwLjIyOTUsMC4zMDM0LDAuMzA0MSwwLjc1NjUsMC4yMzAxLDM1OS4xMyw0NzguNTMKMjAxOS0xMS0xOCwzMTQ0LDc4NSwyMDc2NCwzMTQyLDM3OSwxODEsMjE0LDc3MzAyLjQwLDAuMDU3NiwwLjEyMDUsMC4xMjA2LDAuNDc3NiwwLjA1NzYsMzYxLjIzLDQyNy4wOQoyMDE5LTExLTE5LDI4NTAsODYwLDE2NzgxLDI4NTAsMzU2LDE4MiwyMDksNjkxMjkuMjMsMC4wNjM5LDAuMTI0OSwwLjEyNDksMC41MTEyLDAuMDYzOSwzMzAuNzYsMzc5LjgzCjIwMTktMTEtMjAsMjkzNyw5MjUsMTY0MTAsMjkzNiwzMzksMTg3LDIxNCw3ODYyOS4wMiwwLjA2MzcsMC4xMTU0LDAuMTE1NSwwLjU1MTYsMC4wNjM3LDM2Ny40Myw0MjAuNDgKMjAxOS0xMS0yMSwyNzA0LDg3MCwxNTY0MiwyNzA0LDMzOCwxNzMsMTk3LDY5MjQ0LjI2LDAuMDY0MCwwLjEyNTAsMC4xMjUwLDAuNTExOCwwLjA2NDAsMzUxLjQ5LDQwMC4yNgoyMDE5LTExLTIyLDI2MTEsNjQ4LDE1NjY1LDI2MTEsMzM5LDE3OSwyMTYsOTA4OTcuOTUsMC4wNjg2LDAuMTI5OCwwLjEyOTgsMC41MjgwLDAuMDY4Niw0MjAuODIsNTA3LjgxCjIwMTktMTEtMjMsMjU0Niw3MTksMTYxMDYsMjU0NiwyOTQsMTU5LDE5Miw3MjQ0OC4yOCwwLjA2MjUsMC4xMTU1LDAuMTE1NSwwLjU0MDgsMC4wNjI1LDM3Ny4zMyw0NTUuNjUKMjAxOS0xMS0yNCwyNDkxLDY4MSwxNTk0NCwyNDkxLDM0MywxODEsMjEyLDY0NzUyLjQ1LDAuMDcyNywwLjEzNzcsMC4xMzc3LDAuNTI3NywwLjA3MjcsMzA1LjQ0LDM1Ny43NQoyMDE5LTExLTI1LDI2MjQsNzAwLDE1MzAzLDI2MjMsMzYwLDE3NywxOTEsNTcyODEuODEsMC4wNjc1LDAuMTM3MiwwLjEzNzIsMC40OTE3LDAuMDY3NSwyOTkuOTAsMzIzLjYzCjIwMTktMTEtMjYsMjU1MCw1OTMsMTYzNjMsMjU1MCwzMjksMTY0LDE5OSw2NzI3Ni41OCwwLjA2NDMsMC4xMjkwLDAuMTI5MCwwLjQ5ODUsMC4wNjQzLDMzOC4wNyw0MTAuMjIKMjAxOS0xMS0yNywyNTQ4LDU5MCwxNTU3OSwyNTQ4LDMxOCwxNjgsMTkzLDU4NzI5Ljk0LDAuMDY1OSwwLjEyNDgsMC4xMjQ4LDAuNTI4MywwLjA2NTksMzA0LjMwLDM0OS41OAoyMDE5LTExLTI4LDI1ODgsNjE3LDE3NDQ1LDI1ODgsMzYyLDE4NywyMTIsNzIwMTcuNDgsMC4wNzIzLDAuMTM5OSwwLjEzOTksMC41MTY2LDAuMDcyMywzMzkuNzEsMzg1LjEyCjIwMTktMTEtMjksMjg0Niw2NDcsMTkyNDQsMjg0NCw0NDEsMjE4LDI1OSw5MDIyMC4wNywwLjA3NjYsMC4xNTUwLDAuMTU1MSwwLjQ5NDMsMC4wNzY3LDM0OC4zNCw0MTMuODUKMjAxOS0xMS0zMCwyNjA3LDYyMywxODY2MiwyNjA2LDQwOCwxOTksMjM1LDgxMjk3LjkxLDAuMDc2MywwLjE1NjUsMC4xNTY2LDAuNDg3NywwLjA3NjQsMzQ1Ljk1LDQwOC41Mwo=\", BinaryEncoding.Base64)",
+                "            else File.Contents(ResultsFolder & \"/analysis_metrics_daily.csv\"),",
+                "    Csv = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"dt\", type date}, {\"gmv\", type number}, {\"purchase_users\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "漏斗",
+        "columns": [
+          {
+            "name": "顺序",
+            "dataType": "int64",
+            "formatString": "#,0",
+            "lineageTag": "ee26a667-0861-4895-842c-1e0cdd86d296",
+            "sourceColumn": "stage_order",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "阶段",
+            "dataType": "string",
+            "lineageTag": "35414b77-2c5c-4386-ad87-0a6d42dd912f",
+            "sortByColumn": "顺序",
+            "sourceColumn": "stage",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "用户数",
+            "dataType": "int64",
+            "formatString": "#,0",
+            "lineageTag": "79796c6e-4509-4ccf-8200-46b660e6c063",
+            "sourceColumn": "users",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "上一步转化率",
+            "dataType": "double",
+            "formatString": "0.00%",
+            "lineageTag": "92237028-e10d-4c76-b895-800482b1db9e",
+            "sourceColumn": "previous_stage_rate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "浏览至本步转化率",
+            "dataType": "double",
+            "formatString": "0.00%",
+            "lineageTag": "babb8705-a8e2-4005-8bdb-12e3796d972f",
+            "sourceColumn": "view_to_stage_rate",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "00837d71-6d8d-4055-a3c4-027315ebaae7",
+        "measures": [
+          {
+            "name": "阶段人数",
+            "expression": "SELECTEDVALUE('漏斗'[用户数])",
+            "formatString": "#,0",
+            "lineageTag": "bcdf1270-e442-467c-b2a1-bf99ae484b79"
+          },
+          {
+            "name": "环节转化率",
+            "expression": "SELECTEDVALUE('漏斗'[上一步转化率])",
+            "formatString": "0.00%",
+            "lineageTag": "313cbb18-1d67-42f4-a488-e135e050de12"
+          },
+          {
+            "name": "累计转化率",
+            "expression": "SELECTEDVALUE('漏斗'[浏览至本步转化率])",
+            "formatString": "0.00%",
+            "lineageTag": "7215a7c9-bae6-444d-9393-0536445c417f"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "漏斗",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Bytes = if ResultsFolder = \"\" then Binary.FromText(\"c3RhZ2Vfb3JkZXIsc3RhZ2UsdXNlcnMscHJldmlvdXNfc3RhZ2VfcmF0ZSx2aWV3X3RvX3N0YWdlX3JhdGUKMSx2aWV3LDUzMjc0LDEuMDAwMCwxLjAwMDAKMixjYXJ0X2FmdGVyX3ZpZXcsMTA1ODUsMC4xOTg3LDAuMTk4NwozLHB1cmNoYXNlX2FmdGVyX2NhcnQsNTQ5MywwLjUxODksMC4xMDMxCg==\", BinaryEncoding.Base64)",
+                "            else File.Contents(ResultsFolder & \"/analysis_funnel_user.csv\"),",
+                "    Csv = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"stage_order\", Int64.Type}, {\"stage\", type text}, {\"users\", Int64.Type}, {\"previous_stage_rate\", type number}, {\"view_to_stage_rate\", type number}}, \"en-US\")",
+                "in",
+                "    Table.TransformColumns(Typed, {{\"stage\", each Record.Field([view=\"浏览\", cart_after_view=\"浏览后加购\", purchase_after_cart=\"加购后购买\"], _), type text}})"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DateTableTemplate_0b575359-b62f-47c5-b23a-b1aae18284dd",
+        "annotations": [
+          {
+            "name": "__PBI_TemplateDateTable",
+            "value": "true"
+          },
+          {
+            "name": "DefaultItem",
+            "value": "DateHierarchy"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "59b480f3-8aff-4973-b237-21a28b9d3cad",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "年",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "53bc000c-f8f8-4f95-9b00-2769ec11c8aa",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "MonthNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "a517f6e6-7a71-4203-9991-ca8635f3a76e",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "月份",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "7ce37c45-eb0d-47de-be4d-011600c603f7",
+            "sortByColumn": "MonthNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "QuarterNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "89492d31-723f-424d-967a-38ffc8f0c323",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "季度",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"季度 \" & [QuarterNo]",
+            "isHidden": true,
+            "lineageTag": "ae6f7817-7c9b-4a44-982d-e6ee2c35cc94",
+            "sortByColumn": "QuarterNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "日",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "6a179342-2dbe-422d-9960-f017c2f83103",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "日期层次结构",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "年",
+                "column": "年",
+                "lineageTag": "3872e8ad-6e4f-45ca-abc8-22f72bcd978f",
+                "ordinal": 0
+              },
+              {
+                "name": "季度",
+                "column": "季度",
+                "lineageTag": "0f613ede-b29e-450a-abf7-9a2a89117e73",
+                "ordinal": 1
+              },
+              {
+                "name": "月份",
+                "column": "月份",
+                "lineageTag": "1377d123-2bc4-41b7-9275-14a3d31c8cd2",
+                "ordinal": 2
+              },
+              {
+                "name": "日",
+                "column": "日",
+                "lineageTag": "2f993968-4a0d-4dc1-a1d1-1c2935c8edc6",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "055e3870-be6a-4ec0-941a-9d7abc03a7a0"
+          }
+        ],
+        "isHidden": true,
+        "isPrivate": true,
+        "lineageTag": "3ed642d4-83e1-4985-a0f7-073f986b96fd",
+        "partitions": [
+          {
+            "name": "DateTableTemplate_0b575359-b62f-47c5-b23a-b1aae18284dd",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(2015,1,1), Date(2015,1,1))",
+              "type": "calculated"
+            }
+          }
+        ]
+      },
+      {
+        "name": "LocalDateTable_88506f0d-3f41-4738-a0f1-f030cf4324ad",
+        "annotations": [
+          {
+            "name": "__PBI_LocalDateTable",
+            "value": "true"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "2ea82a5e-b958-4878-b99f-f61340c46520",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "年",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "37f92758-d5b5-4d1a-866f-638705d099a4",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "MonthNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "687ab4e7-0845-47d0-a757-a360a09eb077",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "月份",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "56b596de-c925-4639-83e7-5b4c617ed2f8",
+            "sortByColumn": "MonthNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "QuarterNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "3df95d33-868e-4854-96ef-cc4d884007b1",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "季度",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"季度 \" & [QuarterNo]",
+            "isHidden": true,
+            "lineageTag": "b3cf1130-21ce-4522-831f-5badd89ba188",
+            "sortByColumn": "QuarterNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "日",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "9c4358ce-6426-4690-99c4-225ef5ba6644",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "日期层次结构",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "年",
+                "column": "年",
+                "lineageTag": "a1ea31af-be5f-4d08-91d3-8d00db6a3aa5",
+                "ordinal": 0
+              },
+              {
+                "name": "季度",
+                "column": "季度",
+                "lineageTag": "3a562423-c3af-4c31-a614-c4b3fec013d9",
+                "ordinal": 1
+              },
+              {
+                "name": "月份",
+                "column": "月份",
+                "lineageTag": "651b1e69-e252-44a2-a9e9-0278109a9f79",
+                "ordinal": 2
+              },
+              {
+                "name": "日",
+                "column": "日",
+                "lineageTag": "77fedecb-7d34-4a73-aa06-1ce8e1694b74",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "b25ea86a-d4f8-4e46-9667-3e2f2385209c"
+          }
+        ],
+        "isHidden": true,
+        "lineageTag": "2aa5d638-0ace-4259-99f5-265f6a3d3982",
+        "partitions": [
+          {
+            "name": "LocalDateTable_88506f0d-3f41-4738-a0f1-f030cf4324ad",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(Year(MIN('每日'[日期])), 1, 1), Date(Year(MAX('每日'[日期])), 12, 31))",
+              "type": "calculated"
+            }
+          }
+        ],
+        "showAsVariationsOnly": true
+      }
+    ]
+  }
+}

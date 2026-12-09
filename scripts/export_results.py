@@ -21,28 +21,14 @@ import argparse
 import csv
 import getpass
 import os
+import sys
 from pathlib import Path
 
 import pymysql
 
-
-# The 12 small result tables worth archiving (one CSV each).
-RESULT_TABLES = [
-    "analysis_event_distribution",
-    "analysis_funnel_overview",
-    "analysis_funnel_user",
-    "analysis_funnel_session",
-    "analysis_cart_remove_summary",
-    "analysis_brand_funnel_top",
-    "analysis_retention_cohort_summary",
-    "analysis_retention_matrix_30d",
-    "analysis_repurchase_retention",
-    "analysis_rfm_segment_summary",
-    "analysis_rfm_metric_summary",
-    "analysis_rfm_top_users",
-    "analysis_metrics_overview",
-    "analysis_metrics_daily",
-]
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts.snapshot import RESULT_TABLES, export_snapshot
 
 
 def parse_args() -> argparse.Namespace:
@@ -112,12 +98,15 @@ def main() -> None:
 
     try:
         with connection.cursor() as cursor:
-            for table in RESULT_TABLES:
-                export_table(cursor, table, out_dir)
+            export_snapshot(cursor, out_dir, source={
+                "kind": "mysql_export", "database": args.database,
+                "detail": "仅导出已有表，未验证这些表是否由当前 SQL 重算。",
+            })
     finally:
         connection.close()
 
     print(f"\nDone. {len(RESULT_TABLES)} tables exported to {out_dir}")
+    print("Marked legacy_snapshot. Use rebuild_analysis.py for a verified recomputation.")
 
 
 if __name__ == "__main__":

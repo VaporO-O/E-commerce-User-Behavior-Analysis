@@ -1,0 +1,499 @@
+{
+  "schema_version": 1,
+  "run_id": "20261206T095050103481Z",
+  "status": "snapshot",
+  "data_recomputed": true,
+  "generated_at": "2026-12-06T09:50:50+00:00",
+  "fixture_validation_only": false,
+  "metric_version": "strict-funnel-v2",
+  "source": {
+    "kind": "sample_csv",
+    "database": "codex_ecommerce_20261206_091154",
+    "synthetic": false,
+    "file": "user_behavior_sample.csv",
+    "sha256": "3903c2cc7a41fe24d3952ce08fe7e2b11ff0108da332db9263cd51e888891739",
+    "raw_rows": 1112300,
+    "sampling": {
+      "method": "stable_hash_by_user_id",
+      "rate": 0.01,
+      "seed": "stage-0-sampling",
+      "dry_run": false,
+      "max_rows": null,
+      "input_files": [
+        {
+          "month": "2019-Oct",
+          "file": "D:\\study\\1\\sqltest\\data\\raw\\2019-Oct.csv.gz",
+          "url": "https://data.rees46.com/datasets/marketplace/2019-Oct.csv.gz",
+          "compressed_bytes": 1741928540,
+          "compressed_sha256": "8ebca1ad741295297368f2cf0315e3f36853a1a11768fb16babf8c9b83838147",
+          "rows": 42448764,
+          "sampled_rows": 433555,
+          "gzip_validated": true,
+          "etag": "\"646b587b-67d3b85c\"",
+          "last_modified": "Mon, 22 May 2023 11:56:43 GMT"
+        },
+        {
+          "month": "2019-Nov",
+          "file": "D:\\study\\1\\sqltest\\data\\raw\\2019-Nov.csv.gz",
+          "url": "https://data.rees46.com/datasets/marketplace/2019-Nov.csv.gz",
+          "compressed_bytes": 2890421023,
+          "compressed_sha256": "7d9932fdf2667f3d800655f55a623d7f71b22ff8d606da55bf93cfc307ebf213",
+          "rows": 67501979,
+          "sampled_rows": 678745,
+          "gzip_validated": true,
+          "etag": "\"646b57e5-ac48531f\"",
+          "last_modified": "Mon, 22 May 2023 11:54:13 GMT"
+        }
+      ],
+      "output": "D:\\study\\1\\sqltest\\data\\sample\\user_behavior_sample.csv",
+      "total_rows": 109950743,
+      "sampled_rows": 1112300,
+      "sampled_users": 53293,
+      "sample_sha256": "3903c2cc7a41fe24d3952ce08fe7e2b11ff0108da332db9263cd51e888891739",
+      "elapsed_seconds": 457.53,
+      "generated_at": "2026-12-06T09:11:45+00:00",
+      "gzip_validation": "all_months_passed",
+      "source_complete": true,
+      "original_sample_reproduced": true,
+      "previous_summary_backup": "D:\\study\\1\\sqltest\\data\\sample\\user_behavior_sample_summary.json.backup-20261206T091145753540Z",
+      "previous_sample_backup": null
+    },
+    "clean_rows": 1108050,
+    "users": 53280,
+    "date_range": {
+      "start": "2019-10-01",
+      "end": "2019-11-30"
+    }
+  },
+  "date_range": {
+    "start": "2019-10-01",
+    "end": "2019-11-30"
+  },
+  "validation": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "funnel_boundary",
+        "passed": true,
+        "detail": [
+          {
+            "view_users": 1,
+            "cart_users": 1,
+            "purchase_users": 1,
+            "test_status": "PASS"
+          }
+        ]
+      },
+      {
+        "name": "analysis_funnel_user_monotonic",
+        "passed": true,
+        "detail": [
+          53274,
+          10585,
+          5493
+        ]
+      },
+      {
+        "name": "analysis_funnel_session_monotonic",
+        "passed": true,
+        "detail": [
+          231394,
+          23160,
+          9594
+        ]
+      },
+      {
+        "name": "nonempty_source",
+        "passed": true,
+        "detail": {
+          "clean_rows": 1108050,
+          "users": 53280
+        }
+      },
+      {
+        "name": "purchase_counts_reconcile",
+        "passed": true,
+        "detail": {
+          "buyers": 7096,
+          "orders": 14481,
+          "repeat_buyers": 2654
+        }
+      },
+      {
+        "name": "purchase_rates_reconcile",
+        "passed": true,
+        "detail": {
+          "aov": "357.19",
+          "expected_aov": "357.19",
+          "arppu": "728.93",
+          "expected_arppu": "728.93"
+        }
+      },
+      {
+        "name": "gmv_reconciles",
+        "passed": true,
+        "detail": {
+          "source": "5172468.08",
+          "daily": "5172468.08",
+          "overview": "5172468.08",
+          "rfm": "5172468.08"
+        }
+      },
+      {
+        "name": "events_users_reconcile",
+        "passed": true,
+        "detail": {
+          "source_events": 1108050,
+          "daily_events": 1108050,
+          "users": 53280
+        }
+      },
+      {
+        "name": "quality_metrics_reconcile",
+        "passed": true,
+        "detail": {
+          "matching_days": 61,
+          "days": 61
+        }
+      },
+      {
+        "name": "gmv_decomposition",
+        "passed": true,
+        "detail": "5172468.079999999999999999999"
+      }
+    ],
+    "source_stats": {
+      "clean_rows": 1108050,
+      "users": 53280,
+      "date_range": {
+        "start": "2019-10-01",
+        "end": "2019-11-30"
+      }
+    }
+  },
+  "files": {
+    "analysis_event_distribution.csv": {
+      "status": "snapshot",
+      "generated_at": "2026-12-06T09:50:50+00:00",
+      "metric_version": "strict-funnel-v2",
+      "row_count": 3,
+      "sha256": "dfa24d15456c86ca9aeb7650203c28a5141b336dabb41b78270c43f51963d1c3",
+      "columns": [
+        "event_type",
+        "events",
+        "users",
+        "sessions"
+      ],
+      "sources": [
+        "sample_csv"
+      ]
+    },
+    "analysis_funnel_overview.csv": {
+      "status": "snapshot",
+      "generated_at": "2026-12-06T09:50:50+00:00",
+      "metric_version": "strict-funnel-v2",
+      "row_count": 3,
+      "sha256": "0dcf3ad0edfa860b37e880c0b6a7f44830e2ceaca4716572be0d1836f85a0068",
+      "columns": [
+        "stage_order",
+        "stage",
+        "users",
+        "share_of_all_users"
+      ],
+      "sources": [
+        "sample_csv"
+      ]
+    },
+    "analysis_funnel_user.csv": {
+      "status": "snapshot",
+      "generated_at": "2026-12-06T09:50:50+00:00",
+      "metric_version": "strict-funnel-v2",
+      "row_count": 3,
+      "sha256": "6370c84c2beda43d92e99d57f3c41f9822340f23cb380aa9c52a81243e6dc4a3",
+      "columns": [
+        "stage_order",
+        "stage",
+        "users",
+        "previous_stage_rate",
+        "view_to_stage_rate"
+      ],
+      "sources": [
+        "sample_csv"
+      ]
+    },
+    "analysis_funnel_session.csv": {
+      "status": "snapshot",
+      "generated_at": "2026-12-06T09:50:50+00:00",
+      "metric_version": "strict-funnel-v2",
+      "row_count": 3,
+      "sha256": "4ccbb281c9d7d79fa992a6848faf7881a4e522f9bdbed46833da840fd71f445e",
+      "columns": [
+        "stage_order",
+        "stage",
+        "sessions",
+        "previous_stage_rate",
+        "view_to_stage_rate"
+      ],
+      "sources": [
+        "sample_csv"
+      ]
+    },
+    "analysis_cart_remove_summary.csv": {
+      "status": "snapshot",
+      "generated_at": "2026-12-06T09:50:50+00:00",
+      "metric_version": "strict-funnel-v2",
+      "row_count": 1,
+      "sha256": "171064a52804fe6fd7cbc337e9ea51b5b634a2c8525e068306e0f4c0cf5fcc67",
+      "columns": [
+        "cart_users",
+        "cart_users_with_remove",
+        "remove_among_cart_users_rate",
+        "removed_but_purchased_users"
+      ],
+      "sources": [
+        "sample_csv"
+      ]
+    },
+    "analysis_brand_funnel_top.csv": {
+      "status": "snapshot",
+      "generated_at": "2026-12-06T09:50:50+00:00",
+      "metric_version": "strict-funnel-v2",
+      "row_count": 30,
+      "sha256": "1fbdf0e7d950107e90dce2f8405514005566ac84f97c110b4fa4d6ea9a146730",
+      "columns": [
+        "brand",
+        "view_users",
+        "cart_users",
+        "purchase_users",
+        "view_to_cart_rate",
+        "cart_to_purchase_rate",
+        "view_to_purchase_rate"
+      ],
+      "sources": [
+        "sample_csv"
+      ]
+    },
+    "analysis_retention_cohort_summary.csv": {
+      "status": "snapshot",
+      "generated_at": "2026-12-06T09:50:50+00:00",
+      "metric_version": "strict-funnel-v2",
+      "row_count": 61,
+      "sha256": "a89e012fa7a647849c00f0c918ff2d597268a097c2405660347498ba99d7e7ee",
+      "columns": [
+        "cohort_date",
+        "cohort_users",
+        "d1_users",
+        "d1_retention",
+        "d7_users",
+        "d7_retention",
+        "d30_users",
+        "d30_retention"
+      ],
+      "sources": [
+        "sample_csv"
+      ]
+    },
+    "analysis_retention_matrix_30d.csv": {
+      "status": "snapshot",
+      "generated_at": "2026-12-06T09:50:50+00:00",
+      "metric_version": "strict-funnel-v2",
+      "row_count": 1426,
+      "sha256": "3e9b7a31527cafba972f7dd68734a4b0da232fbee5ff130ed614607fddabff3d",
+      "columns": [
+        "cohort_date",
+        "retention_day",
+        "cohort_users",
+        "retained_users",
+        "retention_rate"
+      ],
+      "sources": [
+        "sample_csv"
+      ]
+    },
+    "analysis_repurchase_retention.csv": {
+      "status": "snapshot",
+      "generated_at": "2026-12-06T09:50:50+00:00",
+      "metric_version": "strict-funnel-v2",
+      "row_count": 60,
+      "sha256": "a0ae1cc0dc2dcf61ab3db14746d0d0732e3b5282c40c3dfa375f09214d1c9453",
+      "columns": [
+        "purchase_cohort_date",
+        "purchase_users",
+        "d1_repurchase_users",
+        "d1_repurchase_rate",
+        "d7_repurchase_users",
+        "d7_repurchase_rate",
+        "d30_repurchase_users",
+        "d30_repurchase_rate"
+      ],
+      "sources": [
+        "sample_csv"
+      ]
+    },
+    "analysis_rfm_segment_summary.csv": {
+      "status": "snapshot",
+      "generated_at": "2026-12-06T09:50:50+00:00",
+      "metric_version": "strict-funnel-v2",
+      "row_count": 6,
+      "sha256": "1e117c8baed1b8d216edf0e458a1313c98e6afe96d959278348e224ba1b70bf2",
+      "columns": [
+        "user_segment",
+        "users",
+        "user_ratio",
+        "segment_monetary",
+        "monetary_ratio",
+        "avg_recency_days",
+        "avg_frequency",
+        "avg_monetary"
+      ],
+      "sources": [
+        "sample_csv"
+      ]
+    },
+    "analysis_rfm_metric_summary.csv": {
+      "status": "snapshot",
+      "generated_at": "2026-12-06T09:50:50+00:00",
+      "metric_version": "strict-funnel-v2",
+      "row_count": 1,
+      "sha256": "81bfa9ff8cffee3e0b79a6f18bc9e2d78876fc975902060100e6597e488f23fb",
+      "columns": [
+        "purchase_users",
+        "min_recency_days",
+        "avg_recency_days",
+        "max_recency_days",
+        "min_frequency",
+        "avg_frequency",
+        "max_frequency",
+        "min_monetary",
+        "avg_monetary",
+        "max_monetary"
+      ],
+      "sources": [
+        "sample_csv"
+      ]
+    },
+    "analysis_rfm_top_users.csv": {
+      "status": "snapshot",
+      "generated_at": "2026-12-06T09:50:50+00:00",
+      "metric_version": "strict-funnel-v2",
+      "row_count": 50,
+      "sha256": "438974777c827baa5e7572d0221344495767a43a5e011ae8220ac30cbead964e",
+      "columns": [
+        "user_id",
+        "user_segment",
+        "rfm_score",
+        "recency_days",
+        "frequency",
+        "monetary",
+        "last_purchase_date"
+      ],
+      "sources": [
+        "sample_csv"
+      ]
+    },
+    "analysis_metrics_overview.csv": {
+      "status": "snapshot",
+      "generated_at": "2026-12-06T09:50:50+00:00",
+      "metric_version": "strict-funnel-v2",
+      "row_count": 1,
+      "sha256": "b6975f2dd75e62eaa073b4713ad0ae1ea286a710cbe6420c6454ed32d9aa639c",
+      "columns": [
+        "active_days",
+        "total_users",
+        "paying_users",
+        "paying_user_rate",
+        "orders",
+        "gmv",
+        "avg_daily_gmv",
+        "aov",
+        "arppu",
+        "repeat_buyers",
+        "repurchase_rate"
+      ],
+      "sources": [
+        "sample_csv"
+      ]
+    },
+    "analysis_metrics_daily.csv": {
+      "status": "snapshot",
+      "generated_at": "2026-12-06T09:50:50+00:00",
+      "metric_version": "strict-funnel-v2",
+      "row_count": 61,
+      "sha256": "ed13367270d56f86d6af194b54b8f60468dd68cbab823ef5f66eaf1ee224b592",
+      "columns": [
+        "dt",
+        "dau",
+        "new_users",
+        "events",
+        "view_users",
+        "cart_users",
+        "purchase_users",
+        "orders",
+        "gmv",
+        "paying_user_rate",
+        "add_cart_rate",
+        "view_to_cart_rate",
+        "cart_to_purchase_rate",
+        "view_to_purchase_rate",
+        "aov",
+        "arppu"
+      ],
+      "sources": [
+        "sample_csv"
+      ]
+    },
+    "analysis_data_quality_daily.csv": {
+      "status": "snapshot",
+      "generated_at": "2026-12-06T09:50:50+00:00",
+      "metric_version": "strict-funnel-v2",
+      "row_count": 61,
+      "sha256": "60c0ad16faad0d0808a77c22c3485530b407f81bd0627979a2a7392d6b2abb59",
+      "columns": [
+        "dt",
+        "events",
+        "active_users",
+        "purchase_events",
+        "purchase_users",
+        "gmv",
+        "orders",
+        "aov",
+        "quality_status",
+        "review_window"
+      ],
+      "sources": [
+        "sample_csv"
+      ]
+    },
+    "churn_high_risk_users.csv": {
+      "status": "snapshot",
+      "generated_at": "2026-12-09T12:50:44+00:00",
+      "metric_version": "churn-oof-platt-v1",
+      "row_count": 200,
+      "sha256": "7cdea77249c479b1d076443df3e455c602da260dce338d09811b29a2f51cbb5f",
+      "columns": [
+        "user_id",
+        "churn_proba",
+        "monetary",
+        "orders",
+        "recency_days",
+        "has_purchase",
+        "value_x_risk"
+      ],
+      "sources": [
+        "3903c2cc7a41fe24d3952ce08fe7e2b11ff0108da332db9263cd51e888891739"
+      ]
+    }
+  },
+  "sql_sha256": {
+    "01_create_table.sql": "8f4beab76cdc192d538a1eb2ee7ebb177bf0434d51f3f7ec9454210152883ad3",
+    "02_import_sample.sql": "94a401e3cb7442278077f2668e36900cee53d10490f0ec24db47c528d4d46d2c",
+    "03_cleaning.sql": "29f67c0c2a569c682438eff3b7de8634dd5a9c1a5fe85960ac5894a763cd3002",
+    "04_eda.sql": "5cb1757dddac202b26e4ee03871ac7be058b217d1f79861d6c8ce99d5864aeed",
+    "05_funnel.sql": "325726ac68e91ab8e5fbe55505ceb1ec25fbd2210145c35f786eff90720e44d9",
+    "06_retention.sql": "85372d0bc13d234940cb561db65051b6492abfdd97a43b45846d7210968d8ed6",
+    "07_rfm.sql": "93da65f419712952c497ad570b93b6aa66b0367e21c17abc242991a06a4f0663",
+    "08_metrics.sql": "f51e96bb2f3a86f501262e694b1c7b799575853a71564690a2cb49021bd93036",
+    "09_data_quality.sql": "1cb87668d87b0351e5b708ca867719ab55e8f6fe1cd99ef2938806f8e257d66d",
+    "10_funnel_test.sql": "e320057302216e44380938ea302e13432ef1aa97808bab57e4a3cca8ff5b2911"
+  }
+}

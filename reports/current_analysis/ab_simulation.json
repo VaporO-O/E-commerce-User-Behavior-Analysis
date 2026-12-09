@@ -1,0 +1,12 @@
+{
+  "source_generated_at": "2026-12-06T09:50:50+00:00",
+  "metric_version": "strict-funnel-v2",
+  "baseline": 0.19868979239403836,
+  "target": 0.21868979239403835,
+  "n_per_arm": 6480,
+  "simulations_per_condition": 20000,
+  "closed_form_power": 0.8000256243711588,
+  "type1_error": 0.05055,
+  "empirical_power": 0.8016,
+  "is_real_experiment": false
+}

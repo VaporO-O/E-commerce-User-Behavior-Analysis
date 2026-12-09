@@ -1,0 +1,51 @@
+{
+  "status": "snapshot",
+  "data_recomputed": true,
+  "generated_at": "2026-12-09T12:50:49+00:00",
+  "source_generated_at": "2026-12-06T09:50:50+00:00",
+  "metric_version": "strict-funnel-v2",
+  "baseline": 0.19868979239403836,
+  "target_rate": 0.21868979239403835,
+  "mde": 0.02,
+  "alpha": 0.05,
+  "power": 0.8,
+  "n_per_arm": 6480,
+  "source_files": [
+    {
+      "file": "analysis_funnel_user.csv",
+      "sha256": "6370c84c2beda43d92e99d57f3c41f9822340f23cb380aa9c52a81243e6dc4a3"
+    },
+    {
+      "file": "analysis_funnel_session.csv",
+      "sha256": "4ccbb281c9d7d79fa992a6848faf7881a4e522f9bdbed46833da840fd71f445e"
+    },
+    {
+      "file": "analysis_metrics_overview.csv",
+      "sha256": "b6975f2dd75e62eaa073b4713ad0ae1ea286a710cbe6420c6454ed32d9aa639c"
+    },
+    {
+      "file": "analysis_metrics_daily.csv",
+      "sha256": "ed13367270d56f86d6af194b54b8f60468dd68cbab823ef5f66eaf1ee224b592"
+    },
+    {
+      "file": "analysis_data_quality_daily.csv",
+      "sha256": "60c0ad16faad0d0808a77c22c3485530b407f81bd0627979a2a7392d6b2abb59"
+    },
+    {
+      "file": "analysis_retention_cohort_summary.csv",
+      "sha256": "a89e012fa7a647849c00f0c918ff2d597268a097c2405660347498ba99d7e7ee"
+    },
+    {
+      "file": "analysis_rfm_segment_summary.csv",
+      "sha256": "1e117c8baed1b8d216edf0e458a1313c98e6afe96d959278348e224ba1b70bf2"
+    }
+  ],
+  "baseline_definition": "严格用户漏斗 cart_after_view / view；全观察期用户口径",
+  "experiment_unit": "user",
+  "allocation": "50/50",
+  "method": "two-sided two-proportion normal approximation",
+  "is_experiment_result": false,
+  "planning_error": null,
+  "issues": [],
+  "warning": "仅为实验规划，未实施随机实验，不能作为提升效果。"
+}

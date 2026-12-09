@@ -44,9 +44,10 @@ SELECT
 FROM (
   SELECT
     rfm.*,
-    NTILE(5) OVER (ORDER BY rfm.recency_days DESC) AS recency_score,
-    NTILE(5) OVER (ORDER BY rfm.frequency ASC) AS frequency_score,
-    NTILE(5) OVER (ORDER BY rfm.monetary ASC) AS monetary_score
+    -- 固定同分用户的次序，保证同一份明细重跑时分层一致。
+    NTILE(5) OVER (ORDER BY rfm.recency_days DESC, rfm.user_id) AS recency_score,
+    NTILE(5) OVER (ORDER BY rfm.frequency ASC, rfm.user_id) AS frequency_score,
+    NTILE(5) OVER (ORDER BY rfm.monetary ASC, rfm.user_id) AS monetary_score
   FROM (
     SELECT
       b.user_id,
