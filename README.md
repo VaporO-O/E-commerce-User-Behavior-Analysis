@@ -1,4 +1,4 @@
-# 电商用户行为分析 · 端到端项目
+# 电商用户行为分析 
 
 > **当前数据状态：已于 2026-12-06 完成真实样本恢复、SQL 重算和独立核对。** 原 1% 用户样本为 1,112,300 行、53,293 名用户；清洗后 1,108,050 行、53,280 名用户。严格漏斗更新为 **53,274 → 10,585 → 5,493**。
 > 2026-12-14 增加 LangGraph 工具工作流、受限 Text-to-SQL 和本地真实模型评测。[当前分析](reports/current_analysis/index.md) · [数据核对](reports/evaluation/data_reconciliation.md) · [Agent 评测说明](evals/README.md) · [流失模型评测](reports/evaluation/churn_evaluation.md)
