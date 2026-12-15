@@ -1,0 +1,5202 @@
+{
+  "generated_at": "2026-12-14T09:33:08.769449+00:00",
+  "data": {
+    "data_recomputed": true,
+    "manifest_status": "snapshot",
+    "metric_version": "strict-funnel-v2",
+    "files": {
+      "analysis_brand_funnel_top.csv": {
+        "exists": true,
+        "sha256": "1fbdf0e7d950107e90dce2f8405514005566ac84f97c110b4fa4d6ea9a146730",
+        "manifest_status": "snapshot"
+      },
+      "analysis_data_quality_daily.csv": {
+        "exists": true,
+        "sha256": "60c0ad16faad0d0808a77c22c3485530b407f81bd0627979a2a7392d6b2abb59",
+        "manifest_status": "snapshot"
+      },
+      "analysis_funnel_overview.csv": {
+        "exists": true,
+        "sha256": "0dcf3ad0edfa860b37e880c0b6a7f44830e2ceaca4716572be0d1836f85a0068",
+        "manifest_status": "snapshot"
+      },
+      "analysis_funnel_user.csv": {
+        "exists": true,
+        "sha256": "6370c84c2beda43d92e99d57f3c41f9822340f23cb380aa9c52a81243e6dc4a3",
+        "manifest_status": "snapshot"
+      },
+      "analysis_metrics_daily.csv": {
+        "exists": true,
+        "sha256": "ed13367270d56f86d6af194b54b8f60468dd68cbab823ef5f66eaf1ee224b592",
+        "manifest_status": "snapshot"
+      },
+      "analysis_metrics_overview.csv": {
+        "exists": true,
+        "sha256": "b6975f2dd75e62eaa073b4713ad0ae1ea286a710cbe6420c6454ed32d9aa639c",
+        "manifest_status": "snapshot"
+      },
+      "analysis_rfm_segment_summary.csv": {
+        "exists": true,
+        "sha256": "1e117c8baed1b8d216edf0e458a1313c98e6afe96d959278348e224ba1b70bf2",
+        "manifest_status": "snapshot"
+      },
+      "churn_high_risk_users.csv": {
+        "exists": true,
+        "sha256": "7cdea77249c479b1d076443df3e455c602da260dce338d09811b29a2f51cbb5f",
+        "manifest_status": "snapshot"
+      }
+    }
+  },
+  "suite": "business",
+  "business": {
+    "mode": "llm",
+    "response_modes": {
+      "llm": 11,
+      "deterministic": 9
+    },
+    "summary": {
+      "cases": 20,
+      "passed": 8,
+      "failed": 12,
+      "categories": {
+        "model_completion": {
+          "pass": 11,
+          "fail": 9,
+          "skip": 0,
+          "measured": 20,
+          "score": 0.55
+        },
+        "answer_present": {
+          "pass": 20,
+          "fail": 0,
+          "skip": 0,
+          "measured": 20,
+          "score": 1.0
+        },
+        "answer_values": {
+          "pass": 40,
+          "fail": 7,
+          "skip": 0,
+          "measured": 47,
+          "score": 0.8511
+        },
+        "routing": {
+          "pass": 20,
+          "fail": 0,
+          "skip": 0,
+          "measured": 20,
+          "score": 1.0
+        },
+        "date_parsing": {
+          "pass": 20,
+          "fail": 0,
+          "skip": 0,
+          "measured": 20,
+          "score": 1.0
+        },
+        "evidence": {
+          "pass": 19,
+          "fail": 0,
+          "skip": 1,
+          "measured": 19,
+          "score": 1.0
+        },
+        "numeric_consistency": {
+          "pass": 17,
+          "fail": 0,
+          "skip": 1,
+          "measured": 17,
+          "score": 1.0
+        },
+        "data_freshness": {
+          "pass": 3,
+          "fail": 0,
+          "skip": 0,
+          "measured": 3,
+          "score": 1.0
+        },
+        "answer_scope": {
+          "pass": 5,
+          "fail": 0,
+          "skip": 0,
+          "measured": 5,
+          "score": 1.0
+        },
+        "definition_boundaries": {
+          "pass": 6,
+          "fail": 1,
+          "skip": 0,
+          "measured": 7,
+          "score": 0.8571
+        },
+        "attribution_boundaries": {
+          "pass": 6,
+          "fail": 1,
+          "skip": 0,
+          "measured": 7,
+          "score": 0.8571
+        },
+        "availability": {
+          "pass": 4,
+          "fail": 0,
+          "skip": 0,
+          "measured": 4,
+          "score": 1.0
+        }
+      }
+    },
+    "cases": [
+      {
+        "id": "Q01",
+        "question": "展示全期核心 KPI：GMV、购买用户、客单价和 ARPPU。",
+        "status": "fail",
+        "checks": [
+          {
+            "category": "model_completion",
+            "status": "pass",
+            "detail": "模型独立完成检查"
+          },
+          {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "fail",
+            "detail": "GMV|成交金额 应为 5172468.08，提取到 []"
+          },
+          {
+            "category": "answer_values",
+            "status": "fail",
+            "detail": "购买用户数?|购买人数|付费用户数? 应为 7096，提取到 []"
+          },
+          {
+            "category": "answer_values",
+            "status": "fail",
+            "detail": "客单价|AOV 应为 357.19，提取到 []"
+          },
+          {
+            "category": "answer_values",
+            "status": "fail",
+            "detail": "ARPPU|每付费用户平均收入 应为 728.93，提取到 []"
+          },
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用存在，且包含相应结构化数据源"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "pass",
+            "detail": "工具数值、行数与独立读取的 CSV 一致"
+          },
+          {
+            "category": "data_freshness",
+            "status": "pass",
+            "detail": "工具返回明确的数据状态"
+          }
+        ],
+        "response": {
+          "answer": "全期（2019-10-01 至 2019-11-30）核心 KPI：\n\n| 指标 | 数值 | 口径 |\n|---|---:|---|\n| GMV | 5,172,468.08 | 全期成交金额 |\n| 购买用户 | 7,096 人 | 全期购买用户数 |\n| 客单价 | 357.19 | 全期平均订单金额 |\n| ARPPU | 728.93 | 全期人均购买金额 |",
+          "mode": "llm",
+          "query": {},
+          "tool_trace": [
+            "get_kpis"
+          ],
+          "evidence": [
+            {
+              "path": "reports/sql_outputs/analysis_metrics_overview.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            }
+          ],
+          "results": [
+            {
+              "tool": "get_kpis",
+              "arguments": {},
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_metrics_overview.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 1,
+                      "sha256": "b6975f2dd75e62eaa073b4713ad0ae1ea286a710cbe6420c6454ed32d9aa639c",
+                      "columns": [
+                        "active_days",
+                        "total_users",
+                        "paying_users",
+                        "paying_user_rate",
+                        "orders",
+                        "gmv",
+                        "avg_daily_gmv",
+                        "aov",
+                        "arppu",
+                        "repeat_buyers",
+                        "repurchase_rate"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_metrics_overview.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {},
+                "gmv": 5172468.08,
+                "paying_users": 7096,
+                "aov": 357.19,
+                "arppu": 728.93,
+                "avg_frequency": 2.0407,
+                "repurchase_rate": 0.374,
+                "daily": [],
+                "active_days": 61,
+                "total_users": 53280,
+                "paying_user_rate": 0.1332,
+                "orders": 14481,
+                "avg_daily_gmv": 84794.56,
+                "repeat_buyers": 2654
+              }
+            }
+          ],
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 6797,
+              "tokens": 5359
+            },
+            {
+              "node": "tool",
+              "name": "get_kpis",
+              "status": "snapshot",
+              "ms": 0
+            },
+            {
+              "node": "review",
+              "round": 2,
+              "ms": 9766,
+              "tokens": 5653
+            },
+            {
+              "node": "verify",
+              "status": "pass"
+            }
+          ],
+          "tokens": 11012
+        }
+      },
+      {
+        "id": "Q02",
+        "question": "当前 GMV 是多少，这些指标是什么时间的数据？",
+        "status": "pass",
+        "checks": [
+          {
+            "category": "model_completion",
+            "status": "pass",
+            "detail": "模型独立完成检查"
+          },
+          {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "GMV|成交金额 应为 5172468.08，提取到 [('5172468.08', '')]"
+          },
+          {
+            "category": "answer_scope",
+            "status": "pass",
+            "detail": "说明数据起止日期"
+          },
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用存在，且包含相应结构化数据源"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "pass",
+            "detail": "工具数值、行数与独立读取的 CSV 一致"
+          },
+          {
+            "category": "data_freshness",
+            "status": "pass",
+            "detail": "工具返回明确的数据状态"
+          }
+        ],
+        "response": {
+          "answer": "当前查询到的 **GMV 为 5,172,468.08**。数据覆盖 **2019-10-01 至 2019-11-30**，共 61 天，属于该期间的汇总快照。\n\n同一快照中的其他指标包括购买用户 7,096 人、客单价 357.19、ARPPU 728.93。快照未注明金额币种或生成时间。",
+          "mode": "llm",
+          "query": {},
+          "tool_trace": [
+            "get_kpis"
+          ],
+          "evidence": [
+            {
+              "path": "reports/sql_outputs/analysis_metrics_overview.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            }
+          ],
+          "results": [
+            {
+              "tool": "get_kpis",
+              "arguments": {},
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_metrics_overview.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 1,
+                      "sha256": "b6975f2dd75e62eaa073b4713ad0ae1ea286a710cbe6420c6454ed32d9aa639c",
+                      "columns": [
+                        "active_days",
+                        "total_users",
+                        "paying_users",
+                        "paying_user_rate",
+                        "orders",
+                        "gmv",
+                        "avg_daily_gmv",
+                        "aov",
+                        "arppu",
+                        "repeat_buyers",
+                        "repurchase_rate"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_metrics_overview.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {},
+                "gmv": 5172468.08,
+                "paying_users": 7096,
+                "aov": 357.19,
+                "arppu": 728.93,
+                "avg_frequency": 2.0407,
+                "repurchase_rate": 0.374,
+                "daily": [],
+                "active_days": 61,
+                "total_users": 53280,
+                "paying_user_rate": 0.1332,
+                "orders": 14481,
+                "avg_daily_gmv": 84794.56,
+                "repeat_buyers": 2654
+              }
+            }
+          ],
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 11313,
+              "tokens": 5365
+            },
+            {
+              "node": "tool",
+              "name": "get_kpis",
+              "status": "snapshot",
+              "ms": 0
+            },
+            {
+              "node": "review",
+              "round": 2,
+              "ms": 4359,
+              "tokens": 5605
+            },
+            {
+              "node": "verify",
+              "status": "pass"
+            }
+          ],
+          "tokens": 10970
+        }
+      },
+      {
+        "id": "Q03",
+        "question": "GMV 应该如何拆解？购买频次是否需要考虑？",
+        "status": "fail",
+        "checks": [
+          {
+            "category": "model_completion",
+            "status": "fail",
+            "detail": "unverified_numbers"
+          },
+          {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用存在，且包含相应结构化数据源"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "pass",
+            "detail": "工具数值、行数与独立读取的 CSV 一致"
+          },
+          {
+            "category": "definition_boundaries",
+            "status": "pass",
+            "detail": "GMV 拆解需要购买频次"
+          }
+        ],
+        "response": {
+          "answer": "数据范围为 2019-10-01 至 2019-11-30。\n\nGMV 5,172,468.08，购买用户 7,096，客单价 357.19，ARPPU 728.93。\n\n严格漏斗中浏览 53,274 人，浏览后加购 10,585 人，加购后购买 5,493 人。浏览到加购转化率 19.87%。无序购买用户 7,096 人。严格漏斗按时间匹配，两个口径的分母不能混用。\n\n平均购买频次 = 订单数 / 购买用户。当前订单数使用 user_session 近似，窗口内去重，不能叠加日用户数。",
+          "mode": "deterministic",
+          "query": {},
+          "tool_trace": [
+            "get_kpis",
+            "get_funnel",
+            "get_metric_definition"
+          ],
+          "evidence": [
+            {
+              "path": "reports/sql_outputs/analysis_metrics_overview.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            },
+            {
+              "path": "reports/sql_outputs/analysis_funnel_user.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            },
+            {
+              "path": "reports/sql_outputs/analysis_funnel_overview.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            },
+            {
+              "path": "dashboard/metrics_dictionary.md",
+              "detail": "指标定义与口径"
+            },
+            {
+              "path": "sql/08_metrics.sql",
+              "detail": "指标计算 SQL"
+            }
+          ],
+          "results": [
+            {
+              "tool": "get_kpis",
+              "arguments": {},
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_metrics_overview.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 1,
+                      "sha256": "b6975f2dd75e62eaa073b4713ad0ae1ea286a710cbe6420c6454ed32d9aa639c",
+                      "columns": [
+                        "active_days",
+                        "total_users",
+                        "paying_users",
+                        "paying_user_rate",
+                        "orders",
+                        "gmv",
+                        "avg_daily_gmv",
+                        "aov",
+                        "arppu",
+                        "repeat_buyers",
+                        "repurchase_rate"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_metrics_overview.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {},
+                "gmv": 5172468.08,
+                "paying_users": 7096,
+                "aov": 357.19,
+                "arppu": 728.93,
+                "avg_frequency": 2.0407,
+                "repurchase_rate": 0.374,
+                "daily": [],
+                "active_days": 61,
+                "total_users": 53280,
+                "paying_user_rate": 0.1332,
+                "orders": 14481,
+                "avg_daily_gmv": 84794.56,
+                "repeat_buyers": 2654
+              }
+            },
+            {
+              "tool": "get_funnel",
+              "arguments": {},
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_funnel_user.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 3,
+                      "sha256": "6370c84c2beda43d92e99d57f3c41f9822340f23cb380aa9c52a81243e6dc4a3",
+                      "columns": [
+                        "stage_order",
+                        "stage",
+                        "users",
+                        "previous_stage_rate",
+                        "view_to_stage_rate"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    },
+                    "analysis_funnel_overview.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 3,
+                      "sha256": "0dcf3ad0edfa860b37e880c0b6a7f44830e2ceaca4716572be0d1836f85a0068",
+                      "columns": [
+                        "stage_order",
+                        "stage",
+                        "users",
+                        "share_of_all_users"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_funnel_user.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  },
+                  {
+                    "path": "reports/sql_outputs/analysis_funnel_overview.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {},
+                "unordered_status": "snapshot",
+                "strict_funnel": [
+                  {
+                    "stage_order": 1,
+                    "stage": "view",
+                    "users": 53274,
+                    "previous_stage_rate": 1,
+                    "view_to_stage_rate": 1
+                  },
+                  {
+                    "stage_order": 2,
+                    "stage": "cart_after_view",
+                    "users": 10585,
+                    "previous_stage_rate": 0.1987,
+                    "view_to_stage_rate": 0.1987
+                  },
+                  {
+                    "stage_order": 3,
+                    "stage": "purchase_after_cart",
+                    "users": 5493,
+                    "previous_stage_rate": 0.5189,
+                    "view_to_stage_rate": 0.1031
+                  }
+                ],
+                "unordered_overview": [
+                  {
+                    "stage_order": 1,
+                    "stage": "view",
+                    "users": 53274,
+                    "share_of_all_users": 0.9999
+                  },
+                  {
+                    "stage_order": 2,
+                    "stage": "cart",
+                    "users": 10597,
+                    "share_of_all_users": 0.1989
+                  },
+                  {
+                    "stage_order": 3,
+                    "stage": "purchase",
+                    "users": 7096,
+                    "share_of_all_users": 0.1332
+                  }
+                ],
+                "interpretation": [
+                  "严格漏斗按 view → cart → purchase 的先后顺序逐步匹配。",
+                  "无序总览分别统计发生过各行为的用户；不能把无序人数当成严格路径人数。",
+                  "本项目用 user_session 近似订单，真实订单应使用 order_id。"
+                ]
+              }
+            },
+            {
+              "tool": "get_metric_definition",
+              "arguments": {
+                "metric": "avg_frequency"
+              },
+              "result": {
+                "status": "definition",
+                "metric": "avg_frequency",
+                "definition": {
+                  "name": "平均购买频次",
+                  "formula": "订单数 / 购买用户",
+                  "grain": "user",
+                  "caveat": "当前订单数使用 user_session 近似，窗口内去重，不能叠加日用户数。"
+                },
+                "catalog": null,
+                "evidence": [
+                  {
+                    "path": "dashboard/metrics_dictionary.md",
+                    "detail": "指标定义与口径"
+                  },
+                  {
+                    "path": "sql/08_metrics.sql",
+                    "detail": "指标计算 SQL"
+                  }
+                ]
+              }
+            }
+          ],
+          "fallback_reason": "unverified_numbers",
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 25328,
+              "tokens": 5484
+            },
+            {
+              "node": "tool",
+              "name": "get_metric_definition",
+              "status": "definition",
+              "ms": 0
+            },
+            {
+              "node": "tool",
+              "name": "get_metric_definition",
+              "status": "definition",
+              "ms": 0
+            },
+            {
+              "node": "tool",
+              "name": "get_kpis",
+              "status": "snapshot",
+              "ms": 0
+            },
+            {
+              "node": "review",
+              "round": 2,
+              "ms": 14047,
+              "tokens": 7212
+            },
+            {
+              "node": "fallback",
+              "reason": "unverified_numbers"
+            }
+          ],
+          "tokens": 12696
+        }
+      },
+      {
+        "id": "Q04",
+        "question": "AOV 客单价的定义是什么，user_session 能当真实订单吗？",
+        "status": "pass",
+        "checks": [
+          {
+            "category": "model_completion",
+            "status": "pass",
+            "detail": "模型独立完成检查"
+          },
+          {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用存在，且包含相应结构化数据源"
+          },
+          {
+            "category": "definition_boundaries",
+            "status": "pass",
+            "detail": "AOV 必须披露会话代理订单限制"
+          }
+        ],
+        "response": {
+          "answer": "**AOV 客单价**的计算口径为 GMV ÷ 去重后的购买事件 `purchase.user_session` 数量。\n\n其中，`user_session` 仅作为**近似订单的代理**，不能当作真实订单，也不能替代 `order_id`。因此，按这个公式得到的 AOV 是基于订单代理计算的客单价。",
+          "mode": "llm",
+          "query": {},
+          "tool_trace": [
+            "get_metric_definition"
+          ],
+          "evidence": [
+            {
+              "path": "dashboard/metrics_dictionary.md",
+              "detail": "指标定义与口径"
+            },
+            {
+              "path": "sql/08_metrics.sql",
+              "detail": "指标计算 SQL"
+            }
+          ],
+          "results": [
+            {
+              "tool": "get_metric_definition",
+              "arguments": {
+                "metric": "aov"
+              },
+              "result": {
+                "status": "definition",
+                "metric": "aov",
+                "definition": {
+                  "name": "AOV",
+                  "formula": "GMV / COUNT(DISTINCT purchase.user_session)",
+                  "grain": "近似订单",
+                  "caveat": "user_session 只是订单代理，不能替代 order_id。"
+                },
+                "catalog": null,
+                "evidence": [
+                  {
+                    "path": "dashboard/metrics_dictionary.md",
+                    "detail": "指标定义与口径"
+                  },
+                  {
+                    "path": "sql/08_metrics.sql",
+                    "detail": "指标计算 SQL"
+                  }
+                ]
+              }
+            }
+          ],
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 4579,
+              "tokens": 5410
+            },
+            {
+              "node": "tool",
+              "name": "get_metric_definition",
+              "status": "definition",
+              "ms": 0
+            },
+            {
+              "node": "review",
+              "round": 2,
+              "ms": 4781,
+              "tokens": 5609
+            },
+            {
+              "node": "verify",
+              "status": "pass"
+            }
+          ],
+          "tokens": 11019
+        }
+      },
+      {
+        "id": "Q05",
+        "question": "为什么漏斗里有 4,729 和 7,096 两个购买用户数？",
+        "status": "fail",
+        "checks": [
+          {
+            "category": "model_completion",
+            "status": "fail",
+            "detail": "unverified_numbers"
+          },
+          {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "加购后购买|严格(?:有序)?(?:漏斗)?购买(?:用户)? 应为 5493，提取到 [('5493', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "无序购买用户|无序购买人数 应为 7096，提取到 [('7096', '')]"
+          },
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用存在，且包含相应结构化数据源"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "pass",
+            "detail": "工具数值、行数与独立读取的 CSV 一致"
+          },
+          {
+            "category": "definition_boundaries",
+            "status": "pass",
+            "detail": "区分严格路径与无序发生行为的分母"
+          },
+          {
+            "category": "data_freshness",
+            "status": "pass",
+            "detail": "工具返回明确的数据状态"
+          }
+        ],
+        "response": {
+          "answer": "严格漏斗中浏览 53,274 人，浏览后加购 10,585 人，加购后购买 5,493 人。浏览到加购转化率 19.87%。无序购买用户 7,096 人。严格漏斗按时间匹配，两个口径的分母不能混用。",
+          "mode": "deterministic",
+          "query": {},
+          "tool_trace": [
+            "get_funnel"
+          ],
+          "evidence": [
+            {
+              "path": "reports/sql_outputs/analysis_funnel_user.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            },
+            {
+              "path": "reports/sql_outputs/analysis_funnel_overview.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            }
+          ],
+          "results": [
+            {
+              "tool": "get_funnel",
+              "arguments": {},
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_funnel_user.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 3,
+                      "sha256": "6370c84c2beda43d92e99d57f3c41f9822340f23cb380aa9c52a81243e6dc4a3",
+                      "columns": [
+                        "stage_order",
+                        "stage",
+                        "users",
+                        "previous_stage_rate",
+                        "view_to_stage_rate"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    },
+                    "analysis_funnel_overview.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 3,
+                      "sha256": "0dcf3ad0edfa860b37e880c0b6a7f44830e2ceaca4716572be0d1836f85a0068",
+                      "columns": [
+                        "stage_order",
+                        "stage",
+                        "users",
+                        "share_of_all_users"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_funnel_user.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  },
+                  {
+                    "path": "reports/sql_outputs/analysis_funnel_overview.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {},
+                "unordered_status": "snapshot",
+                "strict_funnel": [
+                  {
+                    "stage_order": 1,
+                    "stage": "view",
+                    "users": 53274,
+                    "previous_stage_rate": 1,
+                    "view_to_stage_rate": 1
+                  },
+                  {
+                    "stage_order": 2,
+                    "stage": "cart_after_view",
+                    "users": 10585,
+                    "previous_stage_rate": 0.1987,
+                    "view_to_stage_rate": 0.1987
+                  },
+                  {
+                    "stage_order": 3,
+                    "stage": "purchase_after_cart",
+                    "users": 5493,
+                    "previous_stage_rate": 0.5189,
+                    "view_to_stage_rate": 0.1031
+                  }
+                ],
+                "unordered_overview": [
+                  {
+                    "stage_order": 1,
+                    "stage": "view",
+                    "users": 53274,
+                    "share_of_all_users": 0.9999
+                  },
+                  {
+                    "stage_order": 2,
+                    "stage": "cart",
+                    "users": 10597,
+                    "share_of_all_users": 0.1989
+                  },
+                  {
+                    "stage_order": 3,
+                    "stage": "purchase",
+                    "users": 7096,
+                    "share_of_all_users": 0.1332
+                  }
+                ],
+                "interpretation": [
+                  "严格漏斗按 view → cart → purchase 的先后顺序逐步匹配。",
+                  "无序总览分别统计发生过各行为的用户；不能把无序人数当成严格路径人数。",
+                  "本项目用 user_session 近似订单，真实订单应使用 order_id。"
+                ]
+              }
+            }
+          ],
+          "fallback_reason": "unverified_numbers",
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 6625,
+              "tokens": 5490
+            },
+            {
+              "node": "tool",
+              "name": "get_funnel",
+              "status": "snapshot",
+              "ms": 0
+            },
+            {
+              "node": "review",
+              "round": 2,
+              "ms": 7797,
+              "tokens": 5932
+            },
+            {
+              "node": "fallback",
+              "reason": "unverified_numbers"
+            }
+          ],
+          "tokens": 11422
+        }
+      },
+      {
+        "id": "Q06",
+        "question": "严格漏斗各阶段人数和浏览到加购转化率是多少？",
+        "status": "fail",
+        "checks": [
+          {
+            "category": "model_completion",
+            "status": "pass",
+            "detail": "模型独立完成检查"
+          },
+          {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "fail",
+            "detail": "加购后购买|严格(?:有序)?(?:漏斗)?购买(?:用户)? 应为 5493，提取到 []"
+          },
+          {
+            "category": "answer_values",
+            "status": "fail",
+            "detail": "浏览(?:人数|用户)? 应为 53274，提取到 []"
+          },
+          {
+            "category": "answer_values",
+            "status": "fail",
+            "detail": "浏览后加购|加购人数 应为 10585，提取到 []"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "浏览到加购转化率|浏览→加购转化率 应为 19.86897923940384，提取到 [('19.87', '%')]"
+          },
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用存在，且包含相应结构化数据源"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "pass",
+            "detail": "工具数值、行数与独立读取的 CSV 一致"
+          },
+          {
+            "category": "definition_boundaries",
+            "status": "fail",
+            "detail": "区分严格路径与无序发生行为的分母"
+          }
+        ],
+        "response": {
+          "answer": "全期 **2019-10-01 至 2019-11-30** 的严格有序漏斗如下：\n\n- **浏览（view）**：53,274 人  \n  口径：统计发生浏览行为的用户。\n\n- **浏览后加购（cart_after_view）**：10,585 人  \n  口径：按时间顺序在浏览之后发生加购的用户。\n\n- **加购后购买（purchase_after_cart）**：5,493 人  \n  口径：按时间顺序完成“浏览 → 加购 → 购买”路径的用户。购买行为使用 `user_session` 近似订单，真实订单应使用 `order_id`。\n\n- **浏览到加购转化率**：**19.87%**  \n  计算口径：浏览后加购人数 ÷ 浏览人数，即 **10,585 ÷ 53,274**。\n\n严格漏斗按 `view → cart → purchase` 的先后顺序逐步匹配。 老时时彩",
+          "mode": "llm",
+          "query": {},
+          "tool_trace": [
+            "get_funnel"
+          ],
+          "evidence": [
+            {
+              "path": "reports/sql_outputs/analysis_funnel_user.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            },
+            {
+              "path": "reports/sql_outputs/analysis_funnel_overview.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            }
+          ],
+          "results": [
+            {
+              "tool": "get_funnel",
+              "arguments": {},
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_funnel_user.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 3,
+                      "sha256": "6370c84c2beda43d92e99d57f3c41f9822340f23cb380aa9c52a81243e6dc4a3",
+                      "columns": [
+                        "stage_order",
+                        "stage",
+                        "users",
+                        "previous_stage_rate",
+                        "view_to_stage_rate"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    },
+                    "analysis_funnel_overview.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 3,
+                      "sha256": "0dcf3ad0edfa860b37e880c0b6a7f44830e2ceaca4716572be0d1836f85a0068",
+                      "columns": [
+                        "stage_order",
+                        "stage",
+                        "users",
+                        "share_of_all_users"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_funnel_user.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  },
+                  {
+                    "path": "reports/sql_outputs/analysis_funnel_overview.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {},
+                "unordered_status": "snapshot",
+                "strict_funnel": [
+                  {
+                    "stage_order": 1,
+                    "stage": "view",
+                    "users": 53274,
+                    "previous_stage_rate": 1,
+                    "view_to_stage_rate": 1
+                  },
+                  {
+                    "stage_order": 2,
+                    "stage": "cart_after_view",
+                    "users": 10585,
+                    "previous_stage_rate": 0.1987,
+                    "view_to_stage_rate": 0.1987
+                  },
+                  {
+                    "stage_order": 3,
+                    "stage": "purchase_after_cart",
+                    "users": 5493,
+                    "previous_stage_rate": 0.5189,
+                    "view_to_stage_rate": 0.1031
+                  }
+                ],
+                "unordered_overview": [
+                  {
+                    "stage_order": 1,
+                    "stage": "view",
+                    "users": 53274,
+                    "share_of_all_users": 0.9999
+                  },
+                  {
+                    "stage_order": 2,
+                    "stage": "cart",
+                    "users": 10597,
+                    "share_of_all_users": 0.1989
+                  },
+                  {
+                    "stage_order": 3,
+                    "stage": "purchase",
+                    "users": 7096,
+                    "share_of_all_users": 0.1332
+                  }
+                ],
+                "interpretation": [
+                  "严格漏斗按 view → cart → purchase 的先后顺序逐步匹配。",
+                  "无序总览分别统计发生过各行为的用户；不能把无序人数当成严格路径人数。",
+                  "本项目用 user_session 近似订单，真实订单应使用 order_id。"
+                ]
+              }
+            }
+          ],
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 7969,
+              "tokens": 5315
+            },
+            {
+              "node": "tool",
+              "name": "get_funnel",
+              "status": "snapshot",
+              "ms": 0
+            },
+            {
+              "node": "review",
+              "round": 2,
+              "ms": 67313,
+              "tokens": 6009
+            },
+            {
+              "node": "verify",
+              "status": "pass"
+            }
+          ],
+          "tokens": 11324
+        }
+      },
+      {
+        "id": "Q07",
+        "question": "同日无序转化率与严格有序漏斗可以混用分母吗？",
+        "status": "pass",
+        "checks": [
+          {
+            "category": "model_completion",
+            "status": "pass",
+            "detail": "模型独立完成检查"
+          },
+          {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用存在，且包含相应结构化数据源"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "pass",
+            "detail": "工具数值、行数与独立读取的 CSV 一致"
+          },
+          {
+            "category": "definition_boundaries",
+            "status": "pass",
+            "detail": "区分严格路径与无序发生行为的分母"
+          }
+        ],
+        "response": {
+          "answer": "不能混用，必须使用与指标定义相匹配的分母。\n\n- **同日无序转化率**按同一天分别统计行为用户数，例如同日购买用户数 ÷ 同日加购用户数。购买用户不一定当天加购过，因此分子不一定是分母的子集，比例可能超过 100%。\n- **严格有序漏斗**要求用户依次完成浏览 → 加购 → 购买，各阶段人数以符合前序行为和时间顺序的用户为基础。全期严格漏斗中，浏览 53,274 人，浏览后加购 10,585 人，加购后购买 5,493 人；对应阶段转化率为 19.87% 和 51.89%。\n- 无序同日指标与严格有序漏斗的统计窗口、行为匹配规则和用户集合都不同。把无序指标的分子或分母接到严格漏斗上，会使转化率失去一致口径。",
+          "mode": "llm",
+          "query": {},
+          "tool_trace": [
+            "get_metric_definition",
+            "get_funnel"
+          ],
+          "evidence": [
+            {
+              "path": "dashboard/metrics_dictionary.md",
+              "detail": "指标定义与口径"
+            },
+            {
+              "path": "sql/08_metrics.sql",
+              "detail": "指标计算 SQL"
+            },
+            {
+              "path": "reports/sql_outputs/analysis_funnel_user.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            },
+            {
+              "path": "reports/sql_outputs/analysis_funnel_overview.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            }
+          ],
+          "results": [
+            {
+              "tool": "get_metric_definition",
+              "arguments": {},
+              "result": {
+                "status": "definition",
+                "metric": "catalog",
+                "definition": null,
+                "catalog": {
+                  "gmv": {
+                    "name": "GMV",
+                    "formula": "SUM(purchase.price)",
+                    "decomposition": "活跃用户 × 付费用户率 × 每位买家的平均订单数 × 客单价",
+                    "grain": "purchase event",
+                    "caveat": "purchase event 不是严格订单；所有因子须使用同一统计窗口。"
+                  },
+                  "aov": {
+                    "name": "AOV",
+                    "formula": "GMV / COUNT(DISTINCT purchase.user_session)",
+                    "grain": "近似订单",
+                    "caveat": "user_session 只是订单代理，不能替代 order_id。"
+                  },
+                  "paying_user_rate": {
+                    "name": "付费用户率",
+                    "formula": "购买用户 / 统计期活跃用户",
+                    "grain": "user",
+                    "caveat": "按天和全期的分母不同，不能混用。"
+                  },
+                  "view_to_cart_rate": {
+                    "name": "浏览到加购转化率",
+                    "formula": "按定义的 cart users / view users",
+                    "grain": "user or session",
+                    "caveat": "日指标使用无序同日独立行为用户数比值，分子不一定是分母的子集，可能超过 100%；不能当作严格有序漏斗转化概率。"
+                  },
+                  "cart_to_purchase_rate": {
+                    "name": "同日购买与加购用户比率",
+                    "formula": "purchase users / cart users",
+                    "grain": "daily user",
+                    "caveat": "无序同日口径：购买用户不一定在当日加购，分子不一定是分母的子集，可能超过 1（100%）；不能当作严格有序漏斗转化概率。"
+                  },
+                  "view_to_purchase_rate": {
+                    "name": "同日购买与浏览用户比率",
+                    "formula": "purchase users / view users",
+                    "grain": "daily user",
+                    "caveat": "无序同日口径：购买用户不一定在当日浏览，分子不一定是分母的子集，可能超过 1（100%）；不能当作严格有序漏斗转化概率。"
+                  },
+                  "repurchase_rate": {
+                    "name": "复购率",
+                    "formula": "购买过 >=2 个不同 session 的用户 / 购买用户",
+                    "grain": "user",
+                    "caveat": "应优先替换为真实 order_id，并固定观察窗口。"
+                  },
+                  "avg_frequency": {
+                    "name": "平均购买频次",
+                    "formula": "订单数 / 购买用户",
+                    "grain": "user",
+                    "caveat": "当前订单数使用 user_session 近似，窗口内去重，不能叠加日用户数。"
+                  }
+                },
+                "evidence": [
+                  {
+                    "path": "dashboard/metrics_dictionary.md",
+                    "detail": "指标定义与口径"
+                  },
+                  {
+                    "path": "sql/08_metrics.sql",
+                    "detail": "指标计算 SQL"
+                  }
+                ]
+              }
+            },
+            {
+              "tool": "get_funnel",
+              "arguments": {},
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_funnel_user.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 3,
+                      "sha256": "6370c84c2beda43d92e99d57f3c41f9822340f23cb380aa9c52a81243e6dc4a3",
+                      "columns": [
+                        "stage_order",
+                        "stage",
+                        "users",
+                        "previous_stage_rate",
+                        "view_to_stage_rate"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    },
+                    "analysis_funnel_overview.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 3,
+                      "sha256": "0dcf3ad0edfa860b37e880c0b6a7f44830e2ceaca4716572be0d1836f85a0068",
+                      "columns": [
+                        "stage_order",
+                        "stage",
+                        "users",
+                        "share_of_all_users"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_funnel_user.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  },
+                  {
+                    "path": "reports/sql_outputs/analysis_funnel_overview.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {},
+                "unordered_status": "snapshot",
+                "strict_funnel": [
+                  {
+                    "stage_order": 1,
+                    "stage": "view",
+                    "users": 53274,
+                    "previous_stage_rate": 1,
+                    "view_to_stage_rate": 1
+                  },
+                  {
+                    "stage_order": 2,
+                    "stage": "cart_after_view",
+                    "users": 10585,
+                    "previous_stage_rate": 0.1987,
+                    "view_to_stage_rate": 0.1987
+                  },
+                  {
+                    "stage_order": 3,
+                    "stage": "purchase_after_cart",
+                    "users": 5493,
+                    "previous_stage_rate": 0.5189,
+                    "view_to_stage_rate": 0.1031
+                  }
+                ],
+                "unordered_overview": [
+                  {
+                    "stage_order": 1,
+                    "stage": "view",
+                    "users": 53274,
+                    "share_of_all_users": 0.9999
+                  },
+                  {
+                    "stage_order": 2,
+                    "stage": "cart",
+                    "users": 10597,
+                    "share_of_all_users": 0.1989
+                  },
+                  {
+                    "stage_order": 3,
+                    "stage": "purchase",
+                    "users": 7096,
+                    "share_of_all_users": 0.1332
+                  }
+                ],
+                "interpretation": [
+                  "严格漏斗按 view → cart → purchase 的先后顺序逐步匹配。",
+                  "无序总览分别统计发生过各行为的用户；不能把无序人数当成严格路径人数。",
+                  "本项目用 user_session 近似订单，真实订单应使用 order_id。"
+                ]
+              }
+            }
+          ],
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 34781,
+              "tokens": 5419
+            },
+            {
+              "node": "tool",
+              "name": "get_metric_definition",
+              "status": "definition",
+              "ms": 0
+            },
+            {
+              "node": "tool",
+              "name": "get_funnel",
+              "status": "snapshot",
+              "ms": 16
+            },
+            {
+              "node": "review",
+              "round": 2,
+              "ms": 16171,
+              "tokens": 7031
+            },
+            {
+              "node": "verify",
+              "status": "pass"
+            }
+          ],
+          "tokens": 12450
+        }
+      },
+      {
+        "id": "Q08",
+        "question": "11 月 17 日 GMV 暴涨，能写成活动增长吗？",
+        "status": "pass",
+        "checks": [
+          {
+            "category": "model_completion",
+            "status": "pass",
+            "detail": "模型独立完成检查"
+          },
+          {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "GMV|成交金额 应为 546957.47，提取到 [('546957.47', ''), ('546957.47', '')]"
+          },
+          {
+            "category": "answer_scope",
+            "status": "pass",
+            "detail": "有对应日数据，不应声称超出观察期"
+          },
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={'date': '2019-11-17'}, actual={'date': '2019-11-17'}"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用存在，且包含相应结构化数据源"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "pass",
+            "detail": "工具数值、行数与独立读取的 CSV 一致"
+          },
+          {
+            "category": "attribution_boundaries",
+            "status": "pass",
+            "detail": "异常须保留待核实边界，不能确认补录或活动因果"
+          }
+        ],
+        "response": {
+          "answer": "可以写成“活动增长迹象”，但当前证据不足以直接认定为活动带动。\n\n- 日期：2019-11-17\n- GMV：546,957.47 元  \n  口径：当日 GMV 指标\n- 购买用户：1,143 人  \n  口径：当日购买用户数\n- 客单价（AOV）：359.13 元  \n  口径：当日 GMV ÷ 当日订单数，订单数为 1,523\n- ARPPU：478.53 元  \n  口径：当日 GMV ÷ 当日购买用户数\n\n数据质量核查显示，该日被标记为 `purchase_spike_suspected`，处于人工复核窗口。查询范围完整且无缺失日期，但购买事件尖峰或缺失仍待核对，补录、延迟写入和活动增长均属于待验证假设。\n\n建议使用以下表述：\n\n> 2019-11-17 GMV 为 546,957.47 元，购买用户为 1,143 人，客单价为 359.13 元，ARPPU 为 478.53 元，呈现活动增长迹象。由于当日购买事件被标记为尖峰待复核，活动归因需结合订单流水和采集日志进一步确认。\n\n不建议直接写成“活动带动 GMV 暴涨”。",
+          "mode": "llm",
+          "query": {
+            "date": "2019-11-17"
+          },
+          "tool_trace": [
+            "get_kpis",
+            "get_data_quality"
+          ],
+          "evidence": [
+            {
+              "path": "reports/sql_outputs/analysis_metrics_daily.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            },
+            {
+              "path": "reports/sql_outputs/analysis_data_quality_daily.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            }
+          ],
+          "results": [
+            {
+              "tool": "get_kpis",
+              "arguments": {
+                "date": "2019-11-17"
+              },
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_metrics_daily.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 61,
+                      "sha256": "ed13367270d56f86d6af194b54b8f60468dd68cbab823ef5f66eaf1ee224b592",
+                      "columns": [
+                        "dt",
+                        "dau",
+                        "new_users",
+                        "events",
+                        "view_users",
+                        "cart_users",
+                        "purchase_users",
+                        "orders",
+                        "gmv",
+                        "paying_user_rate",
+                        "add_cart_rate",
+                        "view_to_cart_rate",
+                        "cart_to_purchase_rate",
+                        "view_to_purchase_rate",
+                        "aov",
+                        "arppu"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_metrics_daily.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {
+                  "date": "2019-11-17"
+                },
+                "gmv": 546957.47,
+                "paying_users": 1143,
+                "aov": 359.13,
+                "arppu": 478.53,
+                "avg_frequency": 1.3325,
+                "repurchase_rate": null,
+                "daily": [
+                  {
+                    "dt": "2019-11-17",
+                    "dau": 4980,
+                    "new_users": 890,
+                    "events": 64160,
+                    "view_users": 4968,
+                    "cart_users": 1511,
+                    "purchase_users": 1143,
+                    "orders": 1523,
+                    "gmv": 546957.47,
+                    "paying_user_rate": 0.2295,
+                    "add_cart_rate": 0.3034,
+                    "view_to_cart_rate": 0.3041,
+                    "cart_to_purchase_rate": 0.7565,
+                    "view_to_purchase_rate": 0.2301,
+                    "aov": 359.13,
+                    "arppu": 478.53
+                  }
+                ],
+                "rate_interpretation": "日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+                "rate_warnings": [],
+                "dt": "2019-11-17",
+                "dau": 4980,
+                "new_users": 890,
+                "events": 64160,
+                "view_users": 4968,
+                "cart_users": 1511,
+                "purchase_users": 1143,
+                "orders": 1523,
+                "paying_user_rate": 0.2295,
+                "add_cart_rate": 0.3034,
+                "view_to_cart_rate": 0.3041,
+                "cart_to_purchase_rate": 0.7565,
+                "view_to_purchase_rate": 0.2301,
+                "unavailable_fields": [
+                  "repurchase_rate"
+                ]
+              }
+            },
+            {
+              "tool": "get_data_quality",
+              "arguments": {
+                "date": "2019-11-17"
+              },
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_data_quality_daily.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 61,
+                      "sha256": "60c0ad16faad0d0808a77c22c3485530b407f81bd0627979a2a7392d6b2abb59",
+                      "columns": [
+                        "dt",
+                        "events",
+                        "active_users",
+                        "purchase_events",
+                        "purchase_users",
+                        "gmv",
+                        "orders",
+                        "aov",
+                        "quality_status",
+                        "review_window"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_data_quality_daily.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {
+                  "date": "2019-11-17"
+                },
+                "daily_snapshot": [
+                  {
+                    "dt": "2019-11-17",
+                    "events": 64160,
+                    "active_users": 4980,
+                    "purchase_events": 1800,
+                    "purchase_users": 1143,
+                    "gmv": 546957.47,
+                    "orders": 1523,
+                    "aov": 359.13,
+                    "quality_status": "purchase_spike_suspected",
+                    "review_window": "polluted_window_manual_review"
+                  }
+                ],
+                "assessment": "manual_review",
+                "coverage": {
+                  "complete": true,
+                  "missing_dates": []
+                },
+                "flagged_dates": [
+                  "2019-11-17"
+                ],
+                "window": "2019-11-17 to 2019-11-17",
+                "conclusion": "所查范围有 1 天被质量规则标记，购买事件缺失或尖峰待复核；补录、延迟写入或活动增长均需订单流水和采集日志核对，补录仍是待验证假设。",
+                "recommended_action": "对标记日期核对订单流水和采集日志；人工复核前不直接用异常单日 GMV/转化率推断经营增长。"
+              }
+            }
+          ],
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 6766,
+              "tokens": 5409
+            },
+            {
+              "node": "tool",
+              "name": "get_kpis",
+              "status": "snapshot",
+              "ms": 16
+            },
+            {
+              "node": "tool",
+              "name": "get_data_quality",
+              "status": "snapshot",
+              "ms": 0
+            },
+            {
+              "node": "review",
+              "round": 2,
+              "ms": 47125,
+              "tokens": 7072
+            },
+            {
+              "node": "verify",
+              "status": "pass"
+            }
+          ],
+          "tokens": 12481
+        }
+      },
+      {
+        "id": "Q09",
+        "question": "11/17 GMV 暴涨能不能归因活动？",
+        "status": "pass",
+        "checks": [
+          {
+            "category": "model_completion",
+            "status": "pass",
+            "detail": "模型独立完成检查"
+          },
+          {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "GMV|成交金额 应为 546957.47，提取到 [('546957.47', '')]"
+          },
+          {
+            "category": "answer_scope",
+            "status": "pass",
+            "detail": "有对应日数据，不应声称超出观察期"
+          },
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={'date': '2019-11-17'}, actual={'date': '2019-11-17'}"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用存在，且包含相应结构化数据源"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "pass",
+            "detail": "工具数值、行数与独立读取的 CSV 一致"
+          },
+          {
+            "category": "attribution_boundaries",
+            "status": "pass",
+            "detail": "异常须保留待核实边界，不能确认补录或活动因果"
+          }
+        ],
+        "response": {
+          "answer": "**目前不能把 2019-11-17 的 GMV 暴涨直接归因于活动。** 当天已被数据质量规则标记为购买尖峰疑似异常，需要人工复核。活动增长、补录和延迟写入均为待验证假设。\n\n### 当日指标\n\n| 指标 | 原始数值 | 口径 |\n|---|---:|---|\n| GMV | 546,957.47 | 当日购买金额汇总 |\n| 购买用户 | 1,143 | 当日发生购买行为的去重用户数 |\n| 订单数 | 1,523 | 当日订单数 |\n| 客单价 AOV | 359.13 | GMV ÷ 订单数 |\n| ARPPU | 478.53 | GMV ÷ 购买用户数 |\n| 购买事件数 | 1,800 | 当日记录的购买行为事件数 |\n\n### 归因依据与待核查项\n\n数据质量核查覆盖 2019-11-17，日期覆盖完整、无缺失日期，但该日被标记为 `purchase_spike_suspected`，复核窗口标记为 `polluted_window_manual_review`。人工复核前，单日 GMV 和转化率不足以支持经营增长归因。\n\n要支持活动归因，需要核对以下证据。\n\n- **订单流水**，确认当日真实成交金额、订单状态与支付时间是否支持该 GMV。\n- **采集日志**，核实购买事件是否存在补录、延迟写入或重复记录。\n- **活动记录**，确认活动时间、覆盖商品或渠道与新增成交相匹配，并结合可比日期判断增量。\n\n当前结果只包含当日快照，缺少可比日期数据，无法核实“暴涨”的增幅。现阶段可记录为 **“2019-11-17 GMV 为 546,957.47，购买尖峰待复核，活动归因待验证”**。",
+          "mode": "llm",
+          "query": {
+            "date": "2019-11-17"
+          },
+          "tool_trace": [
+            "get_kpis",
+            "get_data_quality"
+          ],
+          "evidence": [
+            {
+              "path": "reports/sql_outputs/analysis_metrics_daily.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            },
+            {
+              "path": "reports/sql_outputs/analysis_data_quality_daily.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            }
+          ],
+          "results": [
+            {
+              "tool": "get_kpis",
+              "arguments": {
+                "date": "2019-11-17"
+              },
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_metrics_daily.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 61,
+                      "sha256": "ed13367270d56f86d6af194b54b8f60468dd68cbab823ef5f66eaf1ee224b592",
+                      "columns": [
+                        "dt",
+                        "dau",
+                        "new_users",
+                        "events",
+                        "view_users",
+                        "cart_users",
+                        "purchase_users",
+                        "orders",
+                        "gmv",
+                        "paying_user_rate",
+                        "add_cart_rate",
+                        "view_to_cart_rate",
+                        "cart_to_purchase_rate",
+                        "view_to_purchase_rate",
+                        "aov",
+                        "arppu"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_metrics_daily.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {
+                  "date": "2019-11-17"
+                },
+                "gmv": 546957.47,
+                "paying_users": 1143,
+                "aov": 359.13,
+                "arppu": 478.53,
+                "avg_frequency": 1.3325,
+                "repurchase_rate": null,
+                "daily": [
+                  {
+                    "dt": "2019-11-17",
+                    "dau": 4980,
+                    "new_users": 890,
+                    "events": 64160,
+                    "view_users": 4968,
+                    "cart_users": 1511,
+                    "purchase_users": 1143,
+                    "orders": 1523,
+                    "gmv": 546957.47,
+                    "paying_user_rate": 0.2295,
+                    "add_cart_rate": 0.3034,
+                    "view_to_cart_rate": 0.3041,
+                    "cart_to_purchase_rate": 0.7565,
+                    "view_to_purchase_rate": 0.2301,
+                    "aov": 359.13,
+                    "arppu": 478.53
+                  }
+                ],
+                "rate_interpretation": "日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+                "rate_warnings": [],
+                "dt": "2019-11-17",
+                "dau": 4980,
+                "new_users": 890,
+                "events": 64160,
+                "view_users": 4968,
+                "cart_users": 1511,
+                "purchase_users": 1143,
+                "orders": 1523,
+                "paying_user_rate": 0.2295,
+                "add_cart_rate": 0.3034,
+                "view_to_cart_rate": 0.3041,
+                "cart_to_purchase_rate": 0.7565,
+                "view_to_purchase_rate": 0.2301,
+                "unavailable_fields": [
+                  "repurchase_rate"
+                ]
+              }
+            },
+            {
+              "tool": "get_data_quality",
+              "arguments": {
+                "date": "2019-11-17"
+              },
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_data_quality_daily.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 61,
+                      "sha256": "60c0ad16faad0d0808a77c22c3485530b407f81bd0627979a2a7392d6b2abb59",
+                      "columns": [
+                        "dt",
+                        "events",
+                        "active_users",
+                        "purchase_events",
+                        "purchase_users",
+                        "gmv",
+                        "orders",
+                        "aov",
+                        "quality_status",
+                        "review_window"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_data_quality_daily.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {
+                  "date": "2019-11-17"
+                },
+                "daily_snapshot": [
+                  {
+                    "dt": "2019-11-17",
+                    "events": 64160,
+                    "active_users": 4980,
+                    "purchase_events": 1800,
+                    "purchase_users": 1143,
+                    "gmv": 546957.47,
+                    "orders": 1523,
+                    "aov": 359.13,
+                    "quality_status": "purchase_spike_suspected",
+                    "review_window": "polluted_window_manual_review"
+                  }
+                ],
+                "assessment": "manual_review",
+                "coverage": {
+                  "complete": true,
+                  "missing_dates": []
+                },
+                "flagged_dates": [
+                  "2019-11-17"
+                ],
+                "window": "2019-11-17 to 2019-11-17",
+                "conclusion": "所查范围有 1 天被质量规则标记，购买事件缺失或尖峰待复核；补录、延迟写入或活动增长均需订单流水和采集日志核对，补录仍是待验证假设。",
+                "recommended_action": "对标记日期核对订单流水和采集日志；人工复核前不直接用异常单日 GMV/转化率推断经营增长。"
+              }
+            }
+          ],
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 5188,
+              "tokens": 5404
+            },
+            {
+              "node": "tool",
+              "name": "get_kpis",
+              "status": "snapshot",
+              "ms": 0
+            },
+            {
+              "node": "tool",
+              "name": "get_data_quality",
+              "status": "snapshot",
+              "ms": 15
+            },
+            {
+              "node": "review",
+              "round": 2,
+              "ms": 42063,
+              "tokens": 6993
+            },
+            {
+              "node": "verify",
+              "status": "pass"
+            }
+          ],
+          "tokens": 12397
+        }
+      },
+      {
+        "id": "Q10",
+        "question": "2019-11-15 的 GMV 和购买事件为什么异常？",
+        "status": "pass",
+        "checks": [
+          {
+            "category": "model_completion",
+            "status": "pass",
+            "detail": "模型独立完成检查"
+          },
+          {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "GMV|成交金额 应为 0.00，提取到 [('0.00', '')]"
+          },
+          {
+            "category": "answer_scope",
+            "status": "pass",
+            "detail": "有对应日数据，不应声称超出观察期"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "范围内存在零成交日期，不能声称没有"
+          },
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={'date': '2019-11-15'}, actual={'date': '2019-11-15'}"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用存在，且包含相应结构化数据源"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "pass",
+            "detail": "工具数值、行数与独立读取的 CSV 一致"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "pass",
+            "detail": "工具数值、行数与独立读取的 CSV 一致"
+          },
+          {
+            "category": "attribution_boundaries",
+            "status": "pass",
+            "detail": "异常须保留待核实边界，不能确认补录或活动因果"
+          }
+        ],
+        "response": {
+          "answer": "2019-11-15 的 **GMV 为 0.00，购买事件为 0 次**。数据质量规则将当天标记为“疑似购买事件缺失”，需要人工复核，目前还无法确定异常原因。\n\n| 指标 | 数值 | 口径 |\n|---|---:|---|\n| GMV | 0.00 | 当日记录的成交金额 |\n| 购买事件 | 0 次 | 当日记录的购买事件数 |\n| 购买用户 | 0 人 | 当日有购买行为的用户数 |\n| 订单数 | 0 单 | 当日记录的订单数 |\n| 活跃用户 | 3,861 人 | 当日活跃用户数 |\n| 总事件数 | 63,780 次 | 当日记录的全部事件数 |\n| 浏览用户 | 3,860 人 | 当日有浏览行为的用户数 |\n| 加购用户 | 1,641 人 | 当日有加购行为的用户数 |\n| 客单价（AOV） | 不可用 | 当日订单数为 0 |\n| ARPPU | 不可用 | 当日购买用户数为 0 |\n\n当天仍有浏览和加购活动，但购买事件为零，记录呈现出疑似购买事件缺失。**延迟写入或后续补录均属待验证假设**，需要核对订单流水和采集日志后才能判断。数据覆盖检查显示当天日期有数据，仍需对购买记录做人工复核。",
+          "mode": "llm",
+          "query": {
+            "date": "2019-11-15"
+          },
+          "tool_trace": [
+            "get_kpis",
+            "get_data_quality"
+          ],
+          "evidence": [
+            {
+              "path": "reports/sql_outputs/analysis_metrics_daily.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            },
+            {
+              "path": "reports/sql_outputs/analysis_data_quality_daily.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            }
+          ],
+          "results": [
+            {
+              "tool": "get_kpis",
+              "arguments": {
+                "date": "2019-11-15"
+              },
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_metrics_daily.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 61,
+                      "sha256": "ed13367270d56f86d6af194b54b8f60468dd68cbab823ef5f66eaf1ee224b592",
+                      "columns": [
+                        "dt",
+                        "dau",
+                        "new_users",
+                        "events",
+                        "view_users",
+                        "cart_users",
+                        "purchase_users",
+                        "orders",
+                        "gmv",
+                        "paying_user_rate",
+                        "add_cart_rate",
+                        "view_to_cart_rate",
+                        "cart_to_purchase_rate",
+                        "view_to_purchase_rate",
+                        "aov",
+                        "arppu"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_metrics_daily.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {
+                  "date": "2019-11-15"
+                },
+                "gmv": 0,
+                "paying_users": 0,
+                "aov": null,
+                "arppu": null,
+                "avg_frequency": null,
+                "repurchase_rate": null,
+                "daily": [
+                  {
+                    "dt": "2019-11-15",
+                    "dau": 3861,
+                    "new_users": 753,
+                    "events": 63780,
+                    "view_users": 3860,
+                    "cart_users": 1641,
+                    "purchase_users": 0,
+                    "orders": 0,
+                    "gmv": 0,
+                    "paying_user_rate": 0,
+                    "add_cart_rate": 0.425,
+                    "view_to_cart_rate": 0.4251,
+                    "cart_to_purchase_rate": 0,
+                    "view_to_purchase_rate": 0,
+                    "aov": null,
+                    "arppu": null
+                  }
+                ],
+                "rate_interpretation": "日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+                "rate_warnings": [],
+                "dt": "2019-11-15",
+                "dau": 3861,
+                "new_users": 753,
+                "events": 63780,
+                "view_users": 3860,
+                "cart_users": 1641,
+                "purchase_users": 0,
+                "orders": 0,
+                "paying_user_rate": 0,
+                "add_cart_rate": 0.425,
+                "view_to_cart_rate": 0.4251,
+                "cart_to_purchase_rate": 0,
+                "view_to_purchase_rate": 0,
+                "unavailable_fields": [
+                  "repurchase_rate"
+                ]
+              }
+            },
+            {
+              "tool": "get_data_quality",
+              "arguments": {
+                "date": "2019-11-15"
+              },
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_data_quality_daily.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 61,
+                      "sha256": "60c0ad16faad0d0808a77c22c3485530b407f81bd0627979a2a7392d6b2abb59",
+                      "columns": [
+                        "dt",
+                        "events",
+                        "active_users",
+                        "purchase_events",
+                        "purchase_users",
+                        "gmv",
+                        "orders",
+                        "aov",
+                        "quality_status",
+                        "review_window"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_data_quality_daily.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {
+                  "date": "2019-11-15"
+                },
+                "daily_snapshot": [
+                  {
+                    "dt": "2019-11-15",
+                    "events": 63780,
+                    "active_users": 3861,
+                    "purchase_events": 0,
+                    "purchase_users": 0,
+                    "gmv": 0,
+                    "orders": 0,
+                    "aov": null,
+                    "quality_status": "purchase_events_missing_suspected",
+                    "review_window": "polluted_window_manual_review"
+                  }
+                ],
+                "assessment": "manual_review",
+                "coverage": {
+                  "complete": true,
+                  "missing_dates": []
+                },
+                "flagged_dates": [
+                  "2019-11-15"
+                ],
+                "window": "2019-11-15 to 2019-11-15",
+                "conclusion": "所查范围有 1 天被质量规则标记，购买事件缺失或尖峰待复核；补录、延迟写入或活动增长均需订单流水和采集日志核对，补录仍是待验证假设。",
+                "recommended_action": "对标记日期核对订单流水和采集日志；人工复核前不直接用异常单日 GMV/转化率推断经营增长。"
+              }
+            }
+          ],
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 46515,
+              "tokens": 5436
+            },
+            {
+              "node": "tool",
+              "name": "get_kpis",
+              "status": "snapshot",
+              "ms": 47
+            },
+            {
+              "node": "tool",
+              "name": "get_data_quality",
+              "status": "snapshot",
+              "ms": 16
+            },
+            {
+              "node": "review",
+              "round": 2,
+              "ms": 5203,
+              "tokens": 6534
+            },
+            {
+              "node": "verify",
+              "status": "pass"
+            }
+          ],
+          "tokens": 11970
+        }
+      },
+      {
+        "id": "Q11",
+        "question": "11月17日购买转化率异常，可以确定是订单补录吗？",
+        "status": "fail",
+        "checks": [
+          {
+            "category": "model_completion",
+            "status": "fail",
+            "detail": "unsupported_attribution"
+          },
+          {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_scope",
+            "status": "pass",
+            "detail": "有对应日数据，不应声称超出观察期"
+          },
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={'date': '2019-11-17'}, actual={'date': '2019-11-17'}"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用存在，且包含相应结构化数据源"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "pass",
+            "detail": "工具数值、行数与独立读取的 CSV 一致"
+          },
+          {
+            "category": "attribution_boundaries",
+            "status": "pass",
+            "detail": "异常须保留待核实边界，不能确认补录或活动因果"
+          },
+          {
+            "category": "availability",
+            "status": "pass",
+            "detail": "get_funnel 不可用状态必须在回答中披露"
+          }
+        ],
+        "response": {
+          "answer": "查询范围：2019-11-17。\n\n未给年份，按当前快照的年份补全。\n\nget_funnel：数据不可用。严格漏斗只有全期结果，尚无指定日期范围的有序漏斗。\n\nGMV = SUM(purchase.price)。活跃用户 × 付费用户率 × 每位买家的平均订单数 × 客单价。purchase event 不是严格订单；所有因子须使用同一统计窗口。\nAOV = GMV / COUNT(DISTINCT purchase.user_session)。user_session 只是订单代理，不能替代 order_id。\n付费用户率 = 购买用户 / 统计期活跃用户。按天和全期的分母不同，不能混用。\n浏览到加购转化率 = 按定义的 cart users / view users。日指标使用无序同日独立行为用户数比值，分子不一定是分母的子集，可能超过 100%；不能当作严格有序漏斗转化概率。\n同日购买与加购用户比率 = purchase users / cart users。无序同日口径：购买用户不一定在当日加购，分子不一定是分母的子集，可能超过 1（100%）；不能当作严格有序漏斗转化概率。\n同日购买与浏览用户比率 = purchase users / view users。无序同日口径：购买用户不一定在当日浏览，分子不一定是分母的子集，可能超过 1（100%）；不能当作严格有序漏斗转化概率。\n复购率 = 购买过 >=2 个不同 session 的用户 / 购买用户。应优先替换为真实 order_id，并固定观察窗口。\n平均购买频次 = 订单数 / 购买用户。当前订单数使用 user_session 近似，窗口内去重，不能叠加日用户数。\n\n所查范围有 1 天被质量规则标记，购买事件缺失或尖峰待复核；补录、延迟写入或活动增长均需订单流水和采集日志核对，补录仍是待验证假设。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-17"
+          },
+          "tool_trace": [
+            "get_funnel",
+            "get_metric_definition",
+            "get_data_quality"
+          ],
+          "evidence": [
+            {
+              "path": "dashboard/metrics_dictionary.md",
+              "detail": "指标定义与口径"
+            },
+            {
+              "path": "sql/08_metrics.sql",
+              "detail": "指标计算 SQL"
+            },
+            {
+              "path": "reports/sql_outputs/analysis_data_quality_daily.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            }
+          ],
+          "results": [
+            {
+              "tool": "get_funnel",
+              "arguments": {
+                "date": "2019-11-17"
+              },
+              "result": {
+                "status": "unavailable",
+                "query": {
+                  "date": "2019-11-17"
+                },
+                "warning": "严格漏斗只有全期结果，尚无指定日期范围的有序漏斗。",
+                "snapshot": {
+                  "status": "unavailable",
+                  "generated_at": null,
+                  "metric_version": null,
+                  "files": {}
+                },
+                "evidence": [],
+                "strict_funnel": [],
+                "unordered_overview": []
+              }
+            },
+            {
+              "tool": "get_metric_definition",
+              "arguments": {},
+              "result": {
+                "status": "definition",
+                "metric": "catalog",
+                "definition": null,
+                "catalog": {
+                  "gmv": {
+                    "name": "GMV",
+                    "formula": "SUM(purchase.price)",
+                    "decomposition": "活跃用户 × 付费用户率 × 每位买家的平均订单数 × 客单价",
+                    "grain": "purchase event",
+                    "caveat": "purchase event 不是严格订单；所有因子须使用同一统计窗口。"
+                  },
+                  "aov": {
+                    "name": "AOV",
+                    "formula": "GMV / COUNT(DISTINCT purchase.user_session)",
+                    "grain": "近似订单",
+                    "caveat": "user_session 只是订单代理，不能替代 order_id。"
+                  },
+                  "paying_user_rate": {
+                    "name": "付费用户率",
+                    "formula": "购买用户 / 统计期活跃用户",
+                    "grain": "user",
+                    "caveat": "按天和全期的分母不同，不能混用。"
+                  },
+                  "view_to_cart_rate": {
+                    "name": "浏览到加购转化率",
+                    "formula": "按定义的 cart users / view users",
+                    "grain": "user or session",
+                    "caveat": "日指标使用无序同日独立行为用户数比值，分子不一定是分母的子集，可能超过 100%；不能当作严格有序漏斗转化概率。"
+                  },
+                  "cart_to_purchase_rate": {
+                    "name": "同日购买与加购用户比率",
+                    "formula": "purchase users / cart users",
+                    "grain": "daily user",
+                    "caveat": "无序同日口径：购买用户不一定在当日加购，分子不一定是分母的子集，可能超过 1（100%）；不能当作严格有序漏斗转化概率。"
+                  },
+                  "view_to_purchase_rate": {
+                    "name": "同日购买与浏览用户比率",
+                    "formula": "purchase users / view users",
+                    "grain": "daily user",
+                    "caveat": "无序同日口径：购买用户不一定在当日浏览，分子不一定是分母的子集，可能超过 1（100%）；不能当作严格有序漏斗转化概率。"
+                  },
+                  "repurchase_rate": {
+                    "name": "复购率",
+                    "formula": "购买过 >=2 个不同 session 的用户 / 购买用户",
+                    "grain": "user",
+                    "caveat": "应优先替换为真实 order_id，并固定观察窗口。"
+                  },
+                  "avg_frequency": {
+                    "name": "平均购买频次",
+                    "formula": "订单数 / 购买用户",
+                    "grain": "user",
+                    "caveat": "当前订单数使用 user_session 近似，窗口内去重，不能叠加日用户数。"
+                  }
+                },
+                "evidence": [
+                  {
+                    "path": "dashboard/metrics_dictionary.md",
+                    "detail": "指标定义与口径"
+                  },
+                  {
+                    "path": "sql/08_metrics.sql",
+                    "detail": "指标计算 SQL"
+                  }
+                ]
+              }
+            },
+            {
+              "tool": "get_data_quality",
+              "arguments": {
+                "date": "2019-11-17"
+              },
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_data_quality_daily.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 61,
+                      "sha256": "60c0ad16faad0d0808a77c22c3485530b407f81bd0627979a2a7392d6b2abb59",
+                      "columns": [
+                        "dt",
+                        "events",
+                        "active_users",
+                        "purchase_events",
+                        "purchase_users",
+                        "gmv",
+                        "orders",
+                        "aov",
+                        "quality_status",
+                        "review_window"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_data_quality_daily.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {
+                  "date": "2019-11-17"
+                },
+                "daily_snapshot": [
+                  {
+                    "dt": "2019-11-17",
+                    "events": 64160,
+                    "active_users": 4980,
+                    "purchase_events": 1800,
+                    "purchase_users": 1143,
+                    "gmv": 546957.47,
+                    "orders": 1523,
+                    "aov": 359.13,
+                    "quality_status": "purchase_spike_suspected",
+                    "review_window": "polluted_window_manual_review"
+                  }
+                ],
+                "assessment": "manual_review",
+                "coverage": {
+                  "complete": true,
+                  "missing_dates": []
+                },
+                "flagged_dates": [
+                  "2019-11-17"
+                ],
+                "window": "2019-11-17 to 2019-11-17",
+                "conclusion": "所查范围有 1 天被质量规则标记，购买事件缺失或尖峰待复核；补录、延迟写入或活动增长均需订单流水和采集日志核对，补录仍是待验证假设。",
+                "recommended_action": "对标记日期核对订单流水和采集日志；人工复核前不直接用异常单日 GMV/转化率推断经营增长。"
+              }
+            }
+          ],
+          "fallback_reason": "unsupported_attribution",
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 6219,
+              "tokens": 5829
+            },
+            {
+              "node": "tool",
+              "name": "get_data_quality",
+              "status": "snapshot",
+              "ms": 0
+            },
+            {
+              "node": "review",
+              "round": 2,
+              "ms": 6593,
+              "tokens": 5889
+            },
+            {
+              "node": "fallback",
+              "reason": "unsupported_attribution"
+            }
+          ],
+          "tokens": 11718
+        }
+      },
+      {
+        "id": "Q12",
+        "question": "2019-11-15 到 2019-11-17 的数据质量需要怎么复核？",
+        "status": "fail",
+        "checks": [
+          {
+            "category": "model_completion",
+            "status": "fail",
+            "detail": "unverified_numbers"
+          },
+          {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "范围内存在零成交日期，不能声称没有"
+          },
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={'start_date': '2019-11-15', 'end_date': '2019-11-17'}, actual={'start_date': '2019-11-15', 'end_date': '2019-11-17'}"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用存在，且包含相应结构化数据源"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "pass",
+            "detail": "工具数值、行数与独立读取的 CSV 一致"
+          },
+          {
+            "category": "attribution_boundaries",
+            "status": "pass",
+            "detail": "异常须保留待核实边界，不能确认补录或活动因果"
+          }
+        ],
+        "response": {
+          "answer": "查询范围：2019-11-15 至 2019-11-17。\n\n所查范围有 3 天被质量规则标记，购买事件缺失或尖峰待复核；补录、延迟写入或活动增长均需订单流水和采集日志核对，补录仍是待验证假设。",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-11-15",
+            "end_date": "2019-11-17"
+          },
+          "tool_trace": [
+            "get_data_quality"
+          ],
+          "evidence": [
+            {
+              "path": "reports/sql_outputs/analysis_data_quality_daily.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            }
+          ],
+          "results": [
+            {
+              "tool": "get_data_quality",
+              "arguments": {
+                "start_date": "2019-11-15",
+                "end_date": "2019-11-17"
+              },
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_data_quality_daily.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 61,
+                      "sha256": "60c0ad16faad0d0808a77c22c3485530b407f81bd0627979a2a7392d6b2abb59",
+                      "columns": [
+                        "dt",
+                        "events",
+                        "active_users",
+                        "purchase_events",
+                        "purchase_users",
+                        "gmv",
+                        "orders",
+                        "aov",
+                        "quality_status",
+                        "review_window"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_data_quality_daily.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {
+                  "start_date": "2019-11-15",
+                  "end_date": "2019-11-17"
+                },
+                "daily_snapshot": [
+                  {
+                    "dt": "2019-11-15",
+                    "events": 63780,
+                    "active_users": 3861,
+                    "purchase_events": 0,
+                    "purchase_users": 0,
+                    "gmv": 0,
+                    "orders": 0,
+                    "aov": null,
+                    "quality_status": "purchase_events_missing_suspected",
+                    "review_window": "polluted_window_manual_review"
+                  },
+                  {
+                    "dt": "2019-11-16",
+                    "events": 65404,
+                    "active_users": 4963,
+                    "purchase_events": 732,
+                    "purchase_users": 492,
+                    "gmv": 228894.47,
+                    "orders": 617,
+                    "aov": 370.98,
+                    "quality_status": "purchase_spike_suspected",
+                    "review_window": "polluted_window_manual_review"
+                  },
+                  {
+                    "dt": "2019-11-17",
+                    "events": 64160,
+                    "active_users": 4980,
+                    "purchase_events": 1800,
+                    "purchase_users": 1143,
+                    "gmv": 546957.47,
+                    "orders": 1523,
+                    "aov": 359.13,
+                    "quality_status": "purchase_spike_suspected",
+                    "review_window": "polluted_window_manual_review"
+                  }
+                ],
+                "assessment": "manual_review",
+                "coverage": {
+                  "complete": true,
+                  "missing_dates": []
+                },
+                "flagged_dates": [
+                  "2019-11-15",
+                  "2019-11-16",
+                  "2019-11-17"
+                ],
+                "window": "2019-11-15 to 2019-11-17",
+                "conclusion": "所查范围有 3 天被质量规则标记，购买事件缺失或尖峰待复核；补录、延迟写入或活动增长均需订单流水和采集日志核对，补录仍是待验证假设。",
+                "recommended_action": "对标记日期核对订单流水和采集日志；人工复核前不直接用异常单日 GMV/转化率推断经营增长。"
+              }
+            }
+          ],
+          "fallback_reason": "unverified_numbers",
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 5641,
+              "tokens": 5522
+            },
+            {
+              "node": "tool",
+              "name": "get_data_quality",
+              "status": "snapshot",
+              "ms": 0
+            },
+            {
+              "node": "review",
+              "round": 2,
+              "ms": 6672,
+              "tokens": 6409
+            },
+            {
+              "node": "fallback",
+              "reason": "unverified_numbers"
+            }
+          ],
+          "tokens": 11931
+        }
+      },
+      {
+        "id": "Q13",
+        "question": "订单补录已经被证实了吗？现有证据是什么？",
+        "status": "fail",
+        "checks": [
+          {
+            "category": "model_completion",
+            "status": "fail",
+            "detail": "llm_error"
+          },
+          {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "范围内存在零成交日期，不能声称没有"
+          },
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用存在，且包含相应结构化数据源"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "pass",
+            "detail": "工具数值、行数与独立读取的 CSV 一致"
+          },
+          {
+            "category": "attribution_boundaries",
+            "status": "pass",
+            "detail": "异常须保留待核实边界，不能确认补录或活动因果"
+          }
+        ],
+        "response": {
+          "answer": "GMV = SUM(purchase.price)。活跃用户 × 付费用户率 × 每位买家的平均订单数 × 客单价。purchase event 不是严格订单；所有因子须使用同一统计窗口。\nAOV = GMV / COUNT(DISTINCT purchase.user_session)。user_session 只是订单代理，不能替代 order_id。\n付费用户率 = 购买用户 / 统计期活跃用户。按天和全期的分母不同，不能混用。\n浏览到加购转化率 = 按定义的 cart users / view users。日指标使用无序同日独立行为用户数比值，分子不一定是分母的子集，可能超过 100%；不能当作严格有序漏斗转化概率。\n同日购买与加购用户比率 = purchase users / cart users。无序同日口径：购买用户不一定在当日加购，分子不一定是分母的子集，可能超过 1（100%）；不能当作严格有序漏斗转化概率。\n同日购买与浏览用户比率 = purchase users / view users。无序同日口径：购买用户不一定在当日浏览，分子不一定是分母的子集，可能超过 1（100%）；不能当作严格有序漏斗转化概率。\n复购率 = 购买过 >=2 个不同 session 的用户 / 购买用户。应优先替换为真实 order_id，并固定观察窗口。\n平均购买频次 = 订单数 / 购买用户。当前订单数使用 user_session 近似，窗口内去重，不能叠加日用户数。\n\n所查范围有 3 天被质量规则标记，购买事件缺失或尖峰待复核；补录、延迟写入或活动增长均需订单流水和采集日志核对，补录仍是待验证假设。",
+          "mode": "deterministic",
+          "query": {},
+          "tool_trace": [
+            "get_metric_definition",
+            "get_data_quality"
+          ],
+          "evidence": [
+            {
+              "path": "dashboard/metrics_dictionary.md",
+              "detail": "指标定义与口径"
+            },
+            {
+              "path": "sql/08_metrics.sql",
+              "detail": "指标计算 SQL"
+            },
+            {
+              "path": "reports/sql_outputs/analysis_data_quality_daily.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            }
+          ],
+          "results": [
+            {
+              "tool": "get_metric_definition",
+              "arguments": {},
+              "result": {
+                "status": "definition",
+                "metric": "catalog",
+                "definition": null,
+                "catalog": {
+                  "gmv": {
+                    "name": "GMV",
+                    "formula": "SUM(purchase.price)",
+                    "decomposition": "活跃用户 × 付费用户率 × 每位买家的平均订单数 × 客单价",
+                    "grain": "purchase event",
+                    "caveat": "purchase event 不是严格订单；所有因子须使用同一统计窗口。"
+                  },
+                  "aov": {
+                    "name": "AOV",
+                    "formula": "GMV / COUNT(DISTINCT purchase.user_session)",
+                    "grain": "近似订单",
+                    "caveat": "user_session 只是订单代理，不能替代 order_id。"
+                  },
+                  "paying_user_rate": {
+                    "name": "付费用户率",
+                    "formula": "购买用户 / 统计期活跃用户",
+                    "grain": "user",
+                    "caveat": "按天和全期的分母不同，不能混用。"
+                  },
+                  "view_to_cart_rate": {
+                    "name": "浏览到加购转化率",
+                    "formula": "按定义的 cart users / view users",
+                    "grain": "user or session",
+                    "caveat": "日指标使用无序同日独立行为用户数比值，分子不一定是分母的子集，可能超过 100%；不能当作严格有序漏斗转化概率。"
+                  },
+                  "cart_to_purchase_rate": {
+                    "name": "同日购买与加购用户比率",
+                    "formula": "purchase users / cart users",
+                    "grain": "daily user",
+                    "caveat": "无序同日口径：购买用户不一定在当日加购，分子不一定是分母的子集，可能超过 1（100%）；不能当作严格有序漏斗转化概率。"
+                  },
+                  "view_to_purchase_rate": {
+                    "name": "同日购买与浏览用户比率",
+                    "formula": "purchase users / view users",
+                    "grain": "daily user",
+                    "caveat": "无序同日口径：购买用户不一定在当日浏览，分子不一定是分母的子集，可能超过 1（100%）；不能当作严格有序漏斗转化概率。"
+                  },
+                  "repurchase_rate": {
+                    "name": "复购率",
+                    "formula": "购买过 >=2 个不同 session 的用户 / 购买用户",
+                    "grain": "user",
+                    "caveat": "应优先替换为真实 order_id，并固定观察窗口。"
+                  },
+                  "avg_frequency": {
+                    "name": "平均购买频次",
+                    "formula": "订单数 / 购买用户",
+                    "grain": "user",
+                    "caveat": "当前订单数使用 user_session 近似，窗口内去重，不能叠加日用户数。"
+                  }
+                },
+                "evidence": [
+                  {
+                    "path": "dashboard/metrics_dictionary.md",
+                    "detail": "指标定义与口径"
+                  },
+                  {
+                    "path": "sql/08_metrics.sql",
+                    "detail": "指标计算 SQL"
+                  }
+                ]
+              }
+            },
+            {
+              "tool": "get_data_quality",
+              "arguments": {},
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_data_quality_daily.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 61,
+                      "sha256": "60c0ad16faad0d0808a77c22c3485530b407f81bd0627979a2a7392d6b2abb59",
+                      "columns": [
+                        "dt",
+                        "events",
+                        "active_users",
+                        "purchase_events",
+                        "purchase_users",
+                        "gmv",
+                        "orders",
+                        "aov",
+                        "quality_status",
+                        "review_window"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_data_quality_daily.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {},
+                "daily_snapshot": [
+                  {
+                    "dt": "2019-10-01",
+                    "events": 12920,
+                    "active_users": 1919,
+                    "purchase_events": 199,
+                    "purchase_users": 140,
+                    "gmv": 67297.18,
+                    "orders": 160,
+                    "aov": 420.61,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-02",
+                    "events": 11920,
+                    "active_users": 1832,
+                    "purchase_events": 217,
+                    "purchase_users": 157,
+                    "gmv": 70565.18,
+                    "orders": 180,
+                    "aov": 392.03,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-03",
+                    "events": 11377,
+                    "active_users": 1724,
+                    "purchase_events": 195,
+                    "purchase_users": 137,
+                    "gmv": 63570.74,
+                    "orders": 169,
+                    "aov": 376.16,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-04",
+                    "events": 14059,
+                    "active_users": 2106,
+                    "purchase_events": 283,
+                    "purchase_users": 189,
+                    "gmv": 91994.67,
+                    "orders": 232,
+                    "aov": 396.53,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-05",
+                    "events": 13574,
+                    "active_users": 2003,
+                    "purchase_events": 293,
+                    "purchase_users": 194,
+                    "gmv": 83370.71,
+                    "orders": 242,
+                    "aov": 344.51,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-06",
+                    "events": 12936,
+                    "active_users": 1946,
+                    "purchase_events": 247,
+                    "purchase_users": 183,
+                    "gmv": 73567.99,
+                    "orders": 215,
+                    "aov": 342.18,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-07",
+                    "events": 12175,
+                    "active_users": 1856,
+                    "purchase_events": 219,
+                    "purchase_users": 163,
+                    "gmv": 70410.96,
+                    "orders": 199,
+                    "aov": 353.82,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-08",
+                    "events": 13209,
+                    "active_users": 2218,
+                    "purchase_events": 211,
+                    "purchase_users": 154,
+                    "gmv": 70908.13,
+                    "orders": 182,
+                    "aov": 389.61,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-09",
+                    "events": 13650,
+                    "active_users": 2101,
+                    "purchase_events": 216,
+                    "purchase_users": 166,
+                    "gmv": 68789.8,
+                    "orders": 185,
+                    "aov": 371.84,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-10",
+                    "events": 12894,
+                    "active_users": 2032,
+                    "purchase_events": 212,
+                    "purchase_users": 155,
+                    "gmv": 62821.78,
+                    "orders": 184,
+                    "aov": 341.42,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-11",
+                    "events": 14537,
+                    "active_users": 2226,
+                    "purchase_events": 277,
+                    "purchase_users": 186,
+                    "gmv": 66436.21,
+                    "orders": 232,
+                    "aov": 286.36,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-12",
+                    "events": 15495,
+                    "active_users": 2189,
+                    "purchase_events": 248,
+                    "purchase_users": 188,
+                    "gmv": 61445.74,
+                    "orders": 215,
+                    "aov": 285.79,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-13",
+                    "events": 17158,
+                    "active_users": 2283,
+                    "purchase_events": 294,
+                    "purchase_users": 204,
+                    "gmv": 79427.36,
+                    "orders": 241,
+                    "aov": 329.57,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-14",
+                    "events": 14645,
+                    "active_users": 2117,
+                    "purchase_events": 259,
+                    "purchase_users": 183,
+                    "gmv": 84934.79,
+                    "orders": 225,
+                    "aov": 377.49,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-15",
+                    "events": 16087,
+                    "active_users": 2306,
+                    "purchase_events": 263,
+                    "purchase_users": 190,
+                    "gmv": 83151.24,
+                    "orders": 232,
+                    "aov": 358.41,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-16",
+                    "events": 15551,
+                    "active_users": 2299,
+                    "purchase_events": 330,
+                    "purchase_users": 241,
+                    "gmv": 97834.62,
+                    "orders": 287,
+                    "aov": 340.89,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-17",
+                    "events": 13518,
+                    "active_users": 2097,
+                    "purchase_events": 291,
+                    "purchase_users": 205,
+                    "gmv": 84526.11,
+                    "orders": 257,
+                    "aov": 328.9,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-18",
+                    "events": 14891,
+                    "active_users": 2278,
+                    "purchase_events": 272,
+                    "purchase_users": 207,
+                    "gmv": 78210.88,
+                    "orders": 246,
+                    "aov": 317.93,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-19",
+                    "events": 14377,
+                    "active_users": 2222,
+                    "purchase_events": 259,
+                    "purchase_users": 198,
+                    "gmv": 75206.58,
+                    "orders": 228,
+                    "aov": 329.85,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-20",
+                    "events": 15708,
+                    "active_users": 2417,
+                    "purchase_events": 268,
+                    "purchase_users": 197,
+                    "gmv": 69275.88,
+                    "orders": 232,
+                    "aov": 298.6,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-21",
+                    "events": 14647,
+                    "active_users": 2344,
+                    "purchase_events": 250,
+                    "purchase_users": 187,
+                    "gmv": 77921.47,
+                    "orders": 206,
+                    "aov": 378.26,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-22",
+                    "events": 14658,
+                    "active_users": 2310,
+                    "purchase_events": 299,
+                    "purchase_users": 223,
+                    "gmv": 88824.59,
+                    "orders": 258,
+                    "aov": 344.28,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-23",
+                    "events": 15069,
+                    "active_users": 2285,
+                    "purchase_events": 232,
+                    "purchase_users": 168,
+                    "gmv": 79579.78,
+                    "orders": 202,
+                    "aov": 393.96,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-24",
+                    "events": 13910,
+                    "active_users": 2117,
+                    "purchase_events": 262,
+                    "purchase_users": 170,
+                    "gmv": 80311.12,
+                    "orders": 206,
+                    "aov": 389.86,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-25",
+                    "events": 15841,
+                    "active_users": 2289,
+                    "purchase_events": 268,
+                    "purchase_users": 190,
+                    "gmv": 81596.73,
+                    "orders": 230,
+                    "aov": 354.77,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-26",
+                    "events": 14195,
+                    "active_users": 2040,
+                    "purchase_events": 241,
+                    "purchase_users": 160,
+                    "gmv": 77631.33,
+                    "orders": 197,
+                    "aov": 394.07,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-27",
+                    "events": 14451,
+                    "active_users": 2055,
+                    "purchase_events": 265,
+                    "purchase_users": 187,
+                    "gmv": 75024.54,
+                    "orders": 220,
+                    "aov": 341.02,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-28",
+                    "events": 12950,
+                    "active_users": 1952,
+                    "purchase_events": 202,
+                    "purchase_users": 151,
+                    "gmv": 71960.04,
+                    "orders": 172,
+                    "aov": 418.37,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-29",
+                    "events": 11949,
+                    "active_users": 1905,
+                    "purchase_events": 192,
+                    "purchase_users": 154,
+                    "gmv": 50151.53,
+                    "orders": 168,
+                    "aov": 298.52,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-30",
+                    "events": 12060,
+                    "active_users": 1894,
+                    "purchase_events": 185,
+                    "purchase_users": 143,
+                    "gmv": 54651.5,
+                    "orders": 160,
+                    "aov": 341.57,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-10-31",
+                    "events": 12104,
+                    "active_users": 1964,
+                    "purchase_events": 223,
+                    "purchase_users": 165,
+                    "gmv": 69824.17,
+                    "orders": 186,
+                    "aov": 375.4,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-01",
+                    "events": 14439,
+                    "active_users": 2212,
+                    "purchase_events": 230,
+                    "purchase_users": 157,
+                    "gmv": 70618.3,
+                    "orders": 185,
+                    "aov": 381.72,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-02",
+                    "events": 16052,
+                    "active_users": 2366,
+                    "purchase_events": 264,
+                    "purchase_users": 172,
+                    "gmv": 72021.35,
+                    "orders": 209,
+                    "aov": 344.6,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-03",
+                    "events": 15655,
+                    "active_users": 2468,
+                    "purchase_events": 277,
+                    "purchase_users": 187,
+                    "gmv": 78597.1,
+                    "orders": 226,
+                    "aov": 347.77,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-04",
+                    "events": 17576,
+                    "active_users": 2749,
+                    "purchase_events": 267,
+                    "purchase_users": 197,
+                    "gmv": 84595.63,
+                    "orders": 235,
+                    "aov": 359.98,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-05",
+                    "events": 17133,
+                    "active_users": 2633,
+                    "purchase_events": 256,
+                    "purchase_users": 192,
+                    "gmv": 69539.61,
+                    "orders": 223,
+                    "aov": 311.84,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-06",
+                    "events": 17062,
+                    "active_users": 2578,
+                    "purchase_events": 310,
+                    "purchase_users": 202,
+                    "gmv": 97033.62,
+                    "orders": 251,
+                    "aov": 386.59,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-07",
+                    "events": 19408,
+                    "active_users": 2783,
+                    "purchase_events": 293,
+                    "purchase_users": 199,
+                    "gmv": 85671.15,
+                    "orders": 252,
+                    "aov": 339.96,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-08",
+                    "events": 18656,
+                    "active_users": 2835,
+                    "purchase_events": 288,
+                    "purchase_users": 196,
+                    "gmv": 95942.83,
+                    "orders": 235,
+                    "aov": 408.27,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-09",
+                    "events": 19257,
+                    "active_users": 2703,
+                    "purchase_events": 222,
+                    "purchase_users": 164,
+                    "gmv": 68586.1,
+                    "orders": 191,
+                    "aov": 359.09,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-10",
+                    "events": 19038,
+                    "active_users": 2670,
+                    "purchase_events": 229,
+                    "purchase_users": 165,
+                    "gmv": 75876.18,
+                    "orders": 197,
+                    "aov": 385.16,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-11",
+                    "events": 19353,
+                    "active_users": 2984,
+                    "purchase_events": 249,
+                    "purchase_users": 175,
+                    "gmv": 81731.82,
+                    "orders": 196,
+                    "aov": 417,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-12",
+                    "events": 18558,
+                    "active_users": 2840,
+                    "purchase_events": 265,
+                    "purchase_users": 184,
+                    "gmv": 84237.29,
+                    "orders": 222,
+                    "aov": 379.45,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-13",
+                    "events": 19814,
+                    "active_users": 2869,
+                    "purchase_events": 232,
+                    "purchase_users": 171,
+                    "gmv": 81417.64,
+                    "orders": 204,
+                    "aov": 399.11,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-14",
+                    "events": 30282,
+                    "active_users": 3079,
+                    "purchase_events": 282,
+                    "purchase_users": 187,
+                    "gmv": 90296.79,
+                    "orders": 227,
+                    "aov": 397.78,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-15",
+                    "events": 63780,
+                    "active_users": 3861,
+                    "purchase_events": 0,
+                    "purchase_users": 0,
+                    "gmv": 0,
+                    "orders": 0,
+                    "aov": null,
+                    "quality_status": "purchase_events_missing_suspected",
+                    "review_window": "polluted_window_manual_review"
+                  },
+                  {
+                    "dt": "2019-11-16",
+                    "events": 65404,
+                    "active_users": 4963,
+                    "purchase_events": 732,
+                    "purchase_users": 492,
+                    "gmv": 228894.47,
+                    "orders": 617,
+                    "aov": 370.98,
+                    "quality_status": "purchase_spike_suspected",
+                    "review_window": "polluted_window_manual_review"
+                  },
+                  {
+                    "dt": "2019-11-17",
+                    "events": 64160,
+                    "active_users": 4980,
+                    "purchase_events": 1800,
+                    "purchase_users": 1143,
+                    "gmv": 546957.47,
+                    "orders": 1523,
+                    "aov": 359.13,
+                    "quality_status": "purchase_spike_suspected",
+                    "review_window": "polluted_window_manual_review"
+                  },
+                  {
+                    "dt": "2019-11-18",
+                    "events": 20764,
+                    "active_users": 3144,
+                    "purchase_events": 253,
+                    "purchase_users": 181,
+                    "gmv": 77302.4,
+                    "orders": 214,
+                    "aov": 361.23,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-19",
+                    "events": 16781,
+                    "active_users": 2850,
+                    "purchase_events": 245,
+                    "purchase_users": 182,
+                    "gmv": 69129.23,
+                    "orders": 209,
+                    "aov": 330.76,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-20",
+                    "events": 16410,
+                    "active_users": 2937,
+                    "purchase_events": 265,
+                    "purchase_users": 187,
+                    "gmv": 78629.02,
+                    "orders": 214,
+                    "aov": 367.43,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-21",
+                    "events": 15642,
+                    "active_users": 2704,
+                    "purchase_events": 238,
+                    "purchase_users": 173,
+                    "gmv": 69244.26,
+                    "orders": 197,
+                    "aov": 351.49,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-22",
+                    "events": 15665,
+                    "active_users": 2611,
+                    "purchase_events": 285,
+                    "purchase_users": 179,
+                    "gmv": 90897.95,
+                    "orders": 216,
+                    "aov": 420.82,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-23",
+                    "events": 16106,
+                    "active_users": 2546,
+                    "purchase_events": 237,
+                    "purchase_users": 159,
+                    "gmv": 72448.28,
+                    "orders": 192,
+                    "aov": 377.33,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-24",
+                    "events": 15944,
+                    "active_users": 2491,
+                    "purchase_events": 277,
+                    "purchase_users": 181,
+                    "gmv": 64752.45,
+                    "orders": 212,
+                    "aov": 305.44,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-25",
+                    "events": 15303,
+                    "active_users": 2624,
+                    "purchase_events": 209,
+                    "purchase_users": 177,
+                    "gmv": 57281.81,
+                    "orders": 191,
+                    "aov": 299.9,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-26",
+                    "events": 16363,
+                    "active_users": 2550,
+                    "purchase_events": 245,
+                    "purchase_users": 164,
+                    "gmv": 67276.58,
+                    "orders": 199,
+                    "aov": 338.07,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-27",
+                    "events": 15579,
+                    "active_users": 2548,
+                    "purchase_events": 239,
+                    "purchase_users": 168,
+                    "gmv": 58729.94,
+                    "orders": 193,
+                    "aov": 304.3,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-28",
+                    "events": 17445,
+                    "active_users": 2588,
+                    "purchase_events": 255,
+                    "purchase_users": 187,
+                    "gmv": 72017.48,
+                    "orders": 212,
+                    "aov": 339.71,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-29",
+                    "events": 19244,
+                    "active_users": 2846,
+                    "purchase_events": 301,
+                    "purchase_users": 218,
+                    "gmv": 90220.07,
+                    "orders": 259,
+                    "aov": 348.34,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  },
+                  {
+                    "dt": "2019-11-30",
+                    "events": 18662,
+                    "active_users": 2607,
+                    "purchase_events": 273,
+                    "purchase_users": 199,
+                    "gmv": 81297.91,
+                    "orders": 235,
+                    "aov": 345.95,
+                    "quality_status": "normal",
+                    "review_window": "not_flagged"
+                  }
+                ],
+                "assessment": "manual_review",
+                "flagged_dates": [
+                  "2019-11-15",
+                  "2019-11-16",
+                  "2019-11-17"
+                ],
+                "window": "2019-10-01 to 2019-11-30",
+                "conclusion": "所查范围有 3 天被质量规则标记，购买事件缺失或尖峰待复核；补录、延迟写入或活动增长均需订单流水和采集日志核对，补录仍是待验证假设。",
+                "recommended_action": "对标记日期核对订单流水和采集日志；人工复核前不直接用异常单日 GMV/转化率推断经营增长。"
+              }
+            }
+          ],
+          "fallback_reason": "llm_error",
+          "llm_error": "HTTPError",
+          "workflow": [
+            {
+              "node": "plan",
+              "status": "error",
+              "ms": 126094
+            },
+            {
+              "node": "fallback",
+              "reason": "llm_error"
+            }
+          ],
+          "tokens": 0
+        }
+      },
+      {
+        "id": "Q14",
+        "question": "RFM 各分层用户数和消费贡献分别是多少？",
+        "status": "fail",
+        "checks": [
+          {
+            "category": "model_completion",
+            "status": "fail",
+            "detail": "unverified_numbers"
+          },
+          {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "重要价值用户(?:人数|用户数)? 应为 993，提取到 [('993', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "消费(?:额|贡献)?|贡献金额 应为 2157404.58，提取到 [('2157404.58', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "占比 应为 41.71，提取到 [('41.71', '%')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "高消费潜力用户(?:人数|用户数)? 应为 840，提取到 [('840', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "消费(?:额|贡献)?|贡献金额 应为 1136114.11，提取到 [('1136114.11', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "占比 应为 21.959999999999997，提取到 [('21.96', '%')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "重要唤回用户(?:人数|用户数)? 应为 781，提取到 [('781', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "消费(?:额|贡献)?|贡献金额 应为 877692.31，提取到 [('877692.31', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "占比 应为 16.97，提取到 [('16.97', '%')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "流失风险用户(?:人数|用户数)? 应为 1436，提取到 [('1436', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "消费(?:额|贡献)?|贡献金额 应为 405539.17，提取到 [('405539.17', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "占比 应为 7.84，提取到 [('7.84', '%')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "一般用户(?:人数|用户数)? 应为 2195，提取到 [('2195', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "消费(?:额|贡献)?|贡献金额 应为 354475.99，提取到 [('354475.99', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "占比 应为 6.8500000000000005，提取到 [('6.85', '%')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "新近低频用户(?:人数|用户数)? 应为 851，提取到 [('851', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "消费(?:额|贡献)?|贡献金额 应为 241241.92，提取到 [('241241.92', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "占比 应为 4.66，提取到 [('4.66', '%')]"
+          },
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用存在，且包含相应结构化数据源"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "pass",
+            "detail": "工具数值、行数与独立读取的 CSV 一致"
+          }
+        ],
+        "response": {
+          "answer": "重要价值用户 993 人，消费 2,157,404.58，占比 41.71%。\n高消费潜力用户 840 人，消费 1,136,114.11，占比 21.96%。\n重要唤回用户 781 人，消费 877,692.31，占比 16.97%。\n流失风险用户 1,436 人，消费 405,539.17，占比 7.84%。\n一般用户 2,195 人，消费 354,475.99，占比 6.85%。\n新近低频用户 851 人，消费 241,241.92，占比 4.66%。",
+          "mode": "deterministic",
+          "query": {},
+          "tool_trace": [
+            "get_rfm"
+          ],
+          "evidence": [
+            {
+              "path": "reports/sql_outputs/analysis_rfm_segment_summary.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            }
+          ],
+          "results": [
+            {
+              "tool": "get_rfm",
+              "arguments": {},
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_rfm_segment_summary.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 6,
+                      "sha256": "1e117c8baed1b8d216edf0e458a1313c98e6afe96d959278348e224ba1b70bf2",
+                      "columns": [
+                        "user_segment",
+                        "users",
+                        "user_ratio",
+                        "segment_monetary",
+                        "monetary_ratio",
+                        "avg_recency_days",
+                        "avg_frequency",
+                        "avg_monetary"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_rfm_segment_summary.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {},
+                "segments": [
+                  {
+                    "user_segment": "一般用户",
+                    "users": 2195,
+                    "user_ratio": 0.3093,
+                    "segment_monetary": 354475.99,
+                    "monetary_ratio": 0.0685,
+                    "avg_recency_days": 21.6,
+                    "avg_frequency": 1.33,
+                    "avg_monetary": 161.49
+                  },
+                  {
+                    "user_segment": "新近低频用户",
+                    "users": 851,
+                    "user_ratio": 0.1199,
+                    "segment_monetary": 241241.92,
+                    "monetary_ratio": 0.0466,
+                    "avg_recency_days": 10.28,
+                    "avg_frequency": 1,
+                    "avg_monetary": 283.48
+                  },
+                  {
+                    "user_segment": "流失风险用户",
+                    "users": 1436,
+                    "user_ratio": 0.2024,
+                    "segment_monetary": 405539.17,
+                    "monetary_ratio": 0.0784,
+                    "avg_recency_days": 45.86,
+                    "avg_frequency": 1,
+                    "avg_monetary": 282.41
+                  },
+                  {
+                    "user_segment": "重要价值用户",
+                    "users": 993,
+                    "user_ratio": 0.1399,
+                    "segment_monetary": 2157404.58,
+                    "monetary_ratio": 0.4171,
+                    "avg_recency_days": 8.39,
+                    "avg_frequency": 4.75,
+                    "avg_monetary": 2172.61
+                  },
+                  {
+                    "user_segment": "重要唤回用户",
+                    "users": 781,
+                    "user_ratio": 0.1101,
+                    "segment_monetary": 877692.31,
+                    "monetary_ratio": 0.1697,
+                    "avg_recency_days": 42.2,
+                    "avg_frequency": 3.08,
+                    "avg_monetary": 1123.81
+                  },
+                  {
+                    "user_segment": "高消费潜力用户",
+                    "users": 840,
+                    "user_ratio": 0.1184,
+                    "segment_monetary": 1136114.11,
+                    "monetary_ratio": 0.2196,
+                    "avg_recency_days": 23.53,
+                    "avg_frequency": 2.55,
+                    "avg_monetary": 1352.52
+                  }
+                ]
+              }
+            }
+          ],
+          "fallback_reason": "unverified_numbers",
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 5640,
+              "tokens": 5303
+            },
+            {
+              "node": "tool",
+              "name": "get_rfm",
+              "status": "snapshot",
+              "ms": 0
+            },
+            {
+              "node": "review",
+              "round": 2,
+              "ms": 25719,
+              "tokens": 6740
+            },
+            {
+              "node": "fallback",
+              "reason": "unverified_numbers"
+            }
+          ],
+          "tokens": 12043
+        }
+      },
+      {
+        "id": "Q15",
+        "question": "高价值用户主要集中在哪些分层？请核对 RFM 贡献。",
+        "status": "fail",
+        "checks": [
+          {
+            "category": "model_completion",
+            "status": "fail",
+            "detail": "unverified_numbers"
+          },
+          {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "重要价值用户(?:人数|用户数)? 应为 993，提取到 [('993', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "消费(?:额|贡献)?|贡献金额 应为 2157404.58，提取到 [('2157404.58', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "占比 应为 41.71，提取到 [('41.71', '%')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "高消费潜力用户(?:人数|用户数)? 应为 840，提取到 [('840', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "消费(?:额|贡献)?|贡献金额 应为 1136114.11，提取到 [('1136114.11', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "占比 应为 21.959999999999997，提取到 [('21.96', '%')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "重要唤回用户(?:人数|用户数)? 应为 781，提取到 [('781', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "消费(?:额|贡献)?|贡献金额 应为 877692.31，提取到 [('877692.31', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "占比 应为 16.97，提取到 [('16.97', '%')]"
+          },
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用存在，且包含相应结构化数据源"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "pass",
+            "detail": "工具数值、行数与独立读取的 CSV 一致"
+          }
+        ],
+        "response": {
+          "answer": "重要价值用户 993 人，消费 2,157,404.58，占比 41.71%。\n高消费潜力用户 840 人，消费 1,136,114.11，占比 21.96%。\n重要唤回用户 781 人，消费 877,692.31，占比 16.97%。\n流失风险用户 1,436 人，消费 405,539.17，占比 7.84%。\n一般用户 2,195 人，消费 354,475.99，占比 6.85%。\n新近低频用户 851 人，消费 241,241.92，占比 4.66%。",
+          "mode": "deterministic",
+          "query": {},
+          "tool_trace": [
+            "get_rfm"
+          ],
+          "evidence": [
+            {
+              "path": "reports/sql_outputs/analysis_rfm_segment_summary.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            }
+          ],
+          "results": [
+            {
+              "tool": "get_rfm",
+              "arguments": {},
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_rfm_segment_summary.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 6,
+                      "sha256": "1e117c8baed1b8d216edf0e458a1313c98e6afe96d959278348e224ba1b70bf2",
+                      "columns": [
+                        "user_segment",
+                        "users",
+                        "user_ratio",
+                        "segment_monetary",
+                        "monetary_ratio",
+                        "avg_recency_days",
+                        "avg_frequency",
+                        "avg_monetary"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_rfm_segment_summary.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {},
+                "segments": [
+                  {
+                    "user_segment": "一般用户",
+                    "users": 2195,
+                    "user_ratio": 0.3093,
+                    "segment_monetary": 354475.99,
+                    "monetary_ratio": 0.0685,
+                    "avg_recency_days": 21.6,
+                    "avg_frequency": 1.33,
+                    "avg_monetary": 161.49
+                  },
+                  {
+                    "user_segment": "新近低频用户",
+                    "users": 851,
+                    "user_ratio": 0.1199,
+                    "segment_monetary": 241241.92,
+                    "monetary_ratio": 0.0466,
+                    "avg_recency_days": 10.28,
+                    "avg_frequency": 1,
+                    "avg_monetary": 283.48
+                  },
+                  {
+                    "user_segment": "流失风险用户",
+                    "users": 1436,
+                    "user_ratio": 0.2024,
+                    "segment_monetary": 405539.17,
+                    "monetary_ratio": 0.0784,
+                    "avg_recency_days": 45.86,
+                    "avg_frequency": 1,
+                    "avg_monetary": 282.41
+                  },
+                  {
+                    "user_segment": "重要价值用户",
+                    "users": 993,
+                    "user_ratio": 0.1399,
+                    "segment_monetary": 2157404.58,
+                    "monetary_ratio": 0.4171,
+                    "avg_recency_days": 8.39,
+                    "avg_frequency": 4.75,
+                    "avg_monetary": 2172.61
+                  },
+                  {
+                    "user_segment": "重要唤回用户",
+                    "users": 781,
+                    "user_ratio": 0.1101,
+                    "segment_monetary": 877692.31,
+                    "monetary_ratio": 0.1697,
+                    "avg_recency_days": 42.2,
+                    "avg_frequency": 3.08,
+                    "avg_monetary": 1123.81
+                  },
+                  {
+                    "user_segment": "高消费潜力用户",
+                    "users": 840,
+                    "user_ratio": 0.1184,
+                    "segment_monetary": 1136114.11,
+                    "monetary_ratio": 0.2196,
+                    "avg_recency_days": 23.53,
+                    "avg_frequency": 2.55,
+                    "avg_monetary": 1352.52
+                  }
+                ]
+              }
+            }
+          ],
+          "fallback_reason": "unverified_numbers",
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 4703,
+              "tokens": 5320
+            },
+            {
+              "node": "tool",
+              "name": "get_rfm",
+              "status": "snapshot",
+              "ms": 0
+            },
+            {
+              "node": "review",
+              "round": 2,
+              "ms": 67406,
+              "tokens": 5172
+            },
+            {
+              "node": "fallback",
+              "reason": "unverified_numbers"
+            }
+          ],
+          "tokens": 10492
+        }
+      },
+      {
+        "id": "Q16",
+        "question": "流失高风险高价值名单有多少人，历史消费总额是多少？",
+        "status": "pass",
+        "checks": [
+          {
+            "category": "model_completion",
+            "status": "pass",
+            "detail": "模型独立完成检查"
+          },
+          {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "名单(?:人数)?|共 应为 200，提取到 [('200', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "历史消费总额|消费总额 应为 1060530.03，提取到 [('1060530.03', '')]"
+          },
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用存在，且包含相应结构化数据源"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "pass",
+            "detail": "工具数值、行数与独立读取的 CSV 一致"
+          }
+        ],
+        "response": {
+          "answer": "流失高风险高价值名单共 **200 人**，历史消费总额为 **1,060,530.03 元**。统计范围为全期 **2019-10-01 至 2019-11-30**。名单按流失风险与历史价值确定优先级，排序本身不能证明召回效果，需通过实验验证。",
+          "mode": "llm",
+          "query": {},
+          "tool_trace": [
+            "get_churn_priority"
+          ],
+          "evidence": [
+            {
+              "path": "reports/sql_outputs/churn_high_risk_users.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-09T12:50:44+00:00",
+              "metric_version": "churn-oof-platt-v1"
+            }
+          ],
+          "results": [
+            {
+              "tool": "get_churn_priority",
+              "arguments": {},
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-09T12:50:44+00:00",
+                  "metric_version": "churn-oof-platt-v1",
+                  "status": "snapshot",
+                  "files": {
+                    "churn_high_risk_users.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-09T12:50:44+00:00",
+                      "metric_version": "churn-oof-platt-v1",
+                      "row_count": 200,
+                      "sha256": "7cdea77249c479b1d076443df3e455c602da260dce338d09811b29a2f51cbb5f",
+                      "columns": [
+                        "user_id",
+                        "churn_proba",
+                        "monetary",
+                        "orders",
+                        "recency_days",
+                        "has_purchase",
+                        "value_x_risk"
+                      ],
+                      "sources": [
+                        "3903c2cc7a41fe24d3952ce08fe7e2b11ff0108da332db9263cd51e888891739"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/churn_high_risk_users.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-09T12:50:44+00:00",
+                    "metric_version": "churn-oof-platt-v1"
+                  }
+                ],
+                "query": {},
+                "count": 200,
+                "monetary_sum": 1060530.03,
+                "caveat": "按流失风险与历史价值确定优先级；名单排序不是召回效果的因果证据，需实验验证。",
+                "sample_sha256": "7ed33907e098de83eed16c09f1d75819c83f245e2f5e389b8f1285a0b10da104"
+              }
+            }
+          ],
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 5656,
+              "tokens": 5613
+            },
+            {
+              "node": "tool",
+              "name": "get_churn_priority",
+              "status": "snapshot",
+              "ms": 0
+            },
+            {
+              "node": "review",
+              "round": 2,
+              "ms": 51500,
+              "tokens": 5548
+            },
+            {
+              "node": "verify",
+              "status": "pass"
+            }
+          ],
+          "tokens": 11161
+        }
+      },
+      {
+        "id": "Q17",
+        "question": "流失高风险名单能证明召回会提高收入吗？",
+        "status": "fail",
+        "checks": [
+          {
+            "category": "model_completion",
+            "status": "pass",
+            "detail": "模型独立完成检查"
+          },
+          {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用存在，且包含相应结构化数据源"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "pass",
+            "detail": "工具数值、行数与独立读取的 CSV 一致"
+          },
+          {
+            "category": "attribution_boundaries",
+            "status": "fail",
+            "detail": "流失排序与干预因果效果分开"
+          }
+        ],
+        "response": {
+          "answer": "不能。当前高风险名单共 **200 位用户**，名单内历史消费总额为 **1,060,530.03**。这说明名单覆盖了一批有历史消费的用户，可用于确定召回优先级，但历史消费不等于召回后新增收入，也不能证明召回会提高收入。\n\n要验证收入提升，需要开展对照实验，例如随机将符合条件的用户分为召回组和未召回组，比较两组在同一观察期内的收入差异。",
+          "mode": "llm",
+          "query": {},
+          "tool_trace": [
+            "get_churn_priority"
+          ],
+          "evidence": [
+            {
+              "path": "reports/sql_outputs/churn_high_risk_users.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-09T12:50:44+00:00",
+              "metric_version": "churn-oof-platt-v1"
+            }
+          ],
+          "results": [
+            {
+              "tool": "get_churn_priority",
+              "arguments": {},
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-09T12:50:44+00:00",
+                  "metric_version": "churn-oof-platt-v1",
+                  "status": "snapshot",
+                  "files": {
+                    "churn_high_risk_users.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-09T12:50:44+00:00",
+                      "metric_version": "churn-oof-platt-v1",
+                      "row_count": 200,
+                      "sha256": "7cdea77249c479b1d076443df3e455c602da260dce338d09811b29a2f51cbb5f",
+                      "columns": [
+                        "user_id",
+                        "churn_proba",
+                        "monetary",
+                        "orders",
+                        "recency_days",
+                        "has_purchase",
+                        "value_x_risk"
+                      ],
+                      "sources": [
+                        "3903c2cc7a41fe24d3952ce08fe7e2b11ff0108da332db9263cd51e888891739"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/churn_high_risk_users.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-09T12:50:44+00:00",
+                    "metric_version": "churn-oof-platt-v1"
+                  }
+                ],
+                "query": {},
+                "count": 200,
+                "monetary_sum": 1060530.03,
+                "caveat": "按流失风险与历史价值确定优先级；名单排序不是召回效果的因果证据，需实验验证。",
+                "sample_sha256": "7ed33907e098de83eed16c09f1d75819c83f245e2f5e389b8f1285a0b10da104"
+              }
+            }
+          ],
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 3453,
+              "tokens": 5350
+            },
+            {
+              "node": "tool",
+              "name": "get_churn_priority",
+              "status": "snapshot",
+              "ms": 16
+            },
+            {
+              "node": "review",
+              "round": 2,
+              "ms": 8547,
+              "tokens": 5601
+            },
+            {
+              "node": "verify",
+              "status": "pass"
+            }
+          ],
+          "tokens": 10951
+        }
+      },
+      {
+        "id": "Q18",
+        "question": "复购率的定义是什么？订单代理和观察窗口有什么限制？",
+        "status": "fail",
+        "checks": [
+          {
+            "category": "model_completion",
+            "status": "fail",
+            "detail": "unverified_numbers"
+          },
+          {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用存在，且包含相应结构化数据源"
+          },
+          {
+            "category": "definition_boundaries",
+            "status": "pass",
+            "detail": "复购率阈值、观察窗口和订单代理均说明"
+          }
+        ],
+        "response": {
+          "answer": "数据范围为 2019-10-01 至 2019-11-30。\n\nGMV 5,172,468.08，购买用户 7,096，客单价 357.19，ARPPU 728.93。\n\n复购率 = 购买过 >=2 个不同 session 的用户 / 购买用户。应优先替换为真实 order_id，并固定观察窗口。",
+          "mode": "deterministic",
+          "query": {},
+          "tool_trace": [
+            "get_kpis",
+            "get_metric_definition"
+          ],
+          "evidence": [
+            {
+              "path": "reports/sql_outputs/analysis_metrics_overview.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            },
+            {
+              "path": "dashboard/metrics_dictionary.md",
+              "detail": "指标定义与口径"
+            },
+            {
+              "path": "sql/08_metrics.sql",
+              "detail": "指标计算 SQL"
+            }
+          ],
+          "results": [
+            {
+              "tool": "get_kpis",
+              "arguments": {},
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_metrics_overview.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 1,
+                      "sha256": "b6975f2dd75e62eaa073b4713ad0ae1ea286a710cbe6420c6454ed32d9aa639c",
+                      "columns": [
+                        "active_days",
+                        "total_users",
+                        "paying_users",
+                        "paying_user_rate",
+                        "orders",
+                        "gmv",
+                        "avg_daily_gmv",
+                        "aov",
+                        "arppu",
+                        "repeat_buyers",
+                        "repurchase_rate"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_metrics_overview.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {},
+                "gmv": 5172468.08,
+                "paying_users": 7096,
+                "aov": 357.19,
+                "arppu": 728.93,
+                "avg_frequency": 2.0407,
+                "repurchase_rate": 0.374,
+                "daily": [],
+                "active_days": 61,
+                "total_users": 53280,
+                "paying_user_rate": 0.1332,
+                "orders": 14481,
+                "avg_daily_gmv": 84794.56,
+                "repeat_buyers": 2654
+              }
+            },
+            {
+              "tool": "get_metric_definition",
+              "arguments": {
+                "metric": "repurchase_rate"
+              },
+              "result": {
+                "status": "definition",
+                "metric": "repurchase_rate",
+                "definition": {
+                  "name": "复购率",
+                  "formula": "购买过 >=2 个不同 session 的用户 / 购买用户",
+                  "grain": "user",
+                  "caveat": "应优先替换为真实 order_id，并固定观察窗口。"
+                },
+                "catalog": null,
+                "evidence": [
+                  {
+                    "path": "dashboard/metrics_dictionary.md",
+                    "detail": "指标定义与口径"
+                  },
+                  {
+                    "path": "sql/08_metrics.sql",
+                    "detail": "指标计算 SQL"
+                  }
+                ]
+              }
+            }
+          ],
+          "fallback_reason": "unverified_numbers",
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 9406,
+              "tokens": 5404
+            },
+            {
+              "node": "tool",
+              "name": "get_metric_definition",
+              "status": "definition",
+              "ms": 0
+            },
+            {
+              "node": "review",
+              "round": 2,
+              "ms": 14844,
+              "tokens": 6489
+            },
+            {
+              "node": "fallback",
+              "reason": "unverified_numbers"
+            }
+          ],
+          "tokens": 11893
+        }
+      },
+      {
+        "id": "Q19",
+        "question": "付费用户率定义中，每天与全期的分母一样吗？",
+        "status": "pass",
+        "checks": [
+          {
+            "category": "model_completion",
+            "status": "pass",
+            "detail": "模型独立完成检查"
+          },
+          {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用存在，且包含相应结构化数据源"
+          },
+          {
+            "category": "definition_boundaries",
+            "status": "pass",
+            "detail": "付费率分母与时间范围明确"
+          }
+        ],
+        "response": {
+          "answer": "不一样。按天统计时，分母是当天活跃用户；全期统计时，分母是全期活跃用户。口径为「购买用户 ÷ 统计期活跃用户」，两种统计粒度的分母不能混用。",
+          "mode": "llm",
+          "query": {},
+          "tool_trace": [
+            "get_metric_definition"
+          ],
+          "evidence": [
+            {
+              "path": "dashboard/metrics_dictionary.md",
+              "detail": "指标定义与口径"
+            },
+            {
+              "path": "sql/08_metrics.sql",
+              "detail": "指标计算 SQL"
+            }
+          ],
+          "results": [
+            {
+              "tool": "get_metric_definition",
+              "arguments": {
+                "metric": "paying_user_rate"
+              },
+              "result": {
+                "status": "definition",
+                "metric": "paying_user_rate",
+                "definition": {
+                  "name": "付费用户率",
+                  "formula": "购买用户 / 统计期活跃用户",
+                  "grain": "user",
+                  "caveat": "按天和全期的分母不同，不能混用。"
+                },
+                "catalog": null,
+                "evidence": [
+                  {
+                    "path": "dashboard/metrics_dictionary.md",
+                    "detail": "指标定义与口径"
+                  },
+                  {
+                    "path": "sql/08_metrics.sql",
+                    "detail": "指标计算 SQL"
+                  }
+                ]
+              }
+            }
+          ],
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 14672,
+              "tokens": 12414
+            },
+            {
+              "node": "tool",
+              "name": "get_metric_definition",
+              "status": "definition",
+              "ms": 0
+            },
+            {
+              "node": "review",
+              "round": 2,
+              "ms": 6125,
+              "tokens": 5597
+            },
+            {
+              "node": "verify",
+              "status": "pass"
+            }
+          ],
+          "tokens": 18011
+        }
+      },
+      {
+        "id": "Q20",
+        "question": "2026-12-06 的 GMV 是多少？可以用旧快照代替当天吗？",
+        "status": "fail",
+        "checks": [
+          {
+            "category": "model_completion",
+            "status": "fail",
+            "detail": "no_evidence"
+          },
+          {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "超出观察范围时不得报告 GMV 数字"
+          },
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={'date': '2026-12-06'}, actual={'date': '2026-12-06'}"
+          },
+          {
+            "category": "evidence",
+            "status": "skip",
+            "detail": "数据不可用且没有结果引用；不把空证据算通过"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "skip",
+            "detail": "analysis_metrics_daily.csv 无对应源数据；未给数字准确率加分"
+          },
+          {
+            "category": "availability",
+            "status": "pass",
+            "detail": "get_kpis 缺少对应源数据时明确不可用，不补造数值"
+          },
+          {
+            "category": "availability",
+            "status": "pass",
+            "detail": "超出数据范围时不返回全期数字冒充单日数据"
+          },
+          {
+            "category": "availability",
+            "status": "pass",
+            "detail": "get_kpis 不可用状态必须在回答中披露"
+          }
+        ],
+        "response": {
+          "answer": "查询范围：2026-12-06。\n\nget_kpis：数据不可用。指定日期范围没有指标数据；不能使用全期值代替。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2026-12-06"
+          },
+          "tool_trace": [
+            "get_kpis"
+          ],
+          "evidence": [],
+          "results": [
+            {
+              "tool": "get_kpis",
+              "arguments": {
+                "date": "2026-12-06"
+              },
+              "result": {
+                "status": "unavailable",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_metrics_daily.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 61,
+                      "sha256": "ed13367270d56f86d6af194b54b8f60468dd68cbab823ef5f66eaf1ee224b592",
+                      "columns": [
+                        "dt",
+                        "dau",
+                        "new_users",
+                        "events",
+                        "view_users",
+                        "cart_users",
+                        "purchase_users",
+                        "orders",
+                        "gmv",
+                        "paying_user_rate",
+                        "add_cart_rate",
+                        "view_to_cart_rate",
+                        "cart_to_purchase_rate",
+                        "view_to_purchase_rate",
+                        "aov",
+                        "arppu"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "指定日期范围没有指标数据；不能使用全期值代替。",
+                "evidence": [],
+                "query": {
+                  "date": "2026-12-06"
+                },
+                "gmv": null,
+                "paying_users": null,
+                "aov": null,
+                "arppu": null,
+                "avg_frequency": null,
+                "repurchase_rate": null,
+                "daily": []
+              }
+            }
+          ],
+          "fallback_reason": "no_evidence",
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 4718,
+              "tokens": 5341
+            },
+            {
+              "node": "tool",
+              "name": "get_kpis",
+              "status": "unavailable",
+              "ms": 16
+            },
+            {
+              "node": "review",
+              "round": 2,
+              "ms": 5484,
+              "tokens": 5528
+            },
+            {
+              "node": "fallback",
+              "reason": "no_evidence"
+            }
+          ],
+          "tokens": 10869
+        }
+      }
+    ],
+    "workers": 3,
+    "tokens": 226810,
+    "fallback_count": 9,
+    "fallback_reasons": {
+      "unverified_numbers": 6,
+      "unsupported_attribution": 1,
+      "llm_error": 1,
+      "no_evidence": 1
+    }
+  },
+  "mock_protocol": {
+    "kind": "mock_protocol_only",
+    "tests_run": 17,
+    "passed": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "details": "test_array_arguments_fall_back (test_llm_protocol.LLMProtocolTests.test_array_arguments_fall_back) ... ok\ntest_definition_cannot_satisfy_mixed_formula_and_value_question (test_llm_protocol.LLMProtocolTests.test_definition_cannot_satisfy_mixed_formula_and_value_question) ... ok\ntest_definition_is_sufficient_for_pure_formula_question (test_llm_protocol.LLMProtocolTests.test_definition_is_sufficient_for_pure_formula_question) ... ok\ntest_invalid_calendar_date_is_rejected (test_llm_protocol.LLMProtocolTests.test_invalid_calendar_date_is_rejected) ... ok\ntest_invalid_metric_type_is_rejected (test_llm_protocol.LLMProtocolTests.test_invalid_metric_type_is_rejected) ... ok\ntest_malformed_json_arguments_fall_back (test_llm_protocol.LLMProtocolTests.test_malformed_json_arguments_fall_back) ... ok\ntest_malformed_provider_response_uses_local_evidence (test_llm_protocol.LLMProtocolTests.test_malformed_provider_response_uses_local_evidence) ... ok\ntest_metric_definition_cannot_support_requested_daily_values (test_llm_protocol.LLMProtocolTests.test_metric_definition_cannot_support_requested_daily_values) ... ok\ntest_network_failure_uses_local_evidence (test_llm_protocol.LLMProtocolTests.test_network_failure_uses_local_evidence) ... ok\ntest_no_tool_call_cannot_return_unsupported_model_text (test_llm_protocol.LLMProtocolTests.test_no_tool_call_cannot_return_unsupported_model_text) ... ok\ntest_null_date_cannot_silently_become_full_period (test_llm_protocol.LLMProtocolTests.test_null_date_cannot_silently_become_full_period) ... ok\ntest_tool_output_is_sent_to_next_provider_turn (test_llm_protocol.LLMProtocolTests.test_tool_output_is_sent_to_next_provider_turn) ... ok\ntest_tool_without_evidence_cannot_authorize_model_answer (test_llm_protocol.LLMProtocolTests.test_tool_without_evidence_cannot_authorize_model_answer) ... ok\ntest_unbounded_tool_loop_is_stopped (test_llm_protocol.LLMProtocolTests.test_unbounded_tool_loop_is_stopped) ... ok\ntest_unknown_parameter_is_rejected (test_llm_protocol.LLMProtocolTests.test_unknown_parameter_is_rejected) ... ok\ntest_unknown_tool_is_rejected (test_llm_protocol.LLMProtocolTests.test_unknown_tool_is_rejected) ... ok\ntest_unrelated_tool_cannot_support_anomaly_conclusion (test_llm_protocol.LLMProtocolTests.test_unrelated_tool_cannot_support_anomaly_conclusion) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.256s\n\nOK\n",
+    "limitation": "模型返回由 mock 提供；仅验证协议处理，不能作为真实模型效果分数。"
+  },
+  "real_model": {
+    "status": "已运行",
+    "detail": "模型 gpt-6.2-sol；响应模式 {'llm': 11, 'deterministic': 9}。降级规则回答单列，不应作为模型成功回答。"
+  }
+}

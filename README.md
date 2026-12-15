@@ -1,7 +1,7 @@
 # 电商用户行为分析 · 端到端项目
 
 > **当前数据状态：已于 2026-12-06 完成真实样本恢复、SQL 重算和独立核对。** 原 1% 用户样本为 1,112,300 行、53,293 名用户；清洗后 1,108,050 行、53,280 名用户。严格漏斗更新为 **53,274 → 10,585 → 5,493**。
-> 2026-12-09 更新了可编辑 Power BI 看板和流失模型。原始样本独立核对 1,840 项通过，规则模式业务题 20/20 通过，真实模型接口暂缓。[当前分析](reports/current_analysis/index.md) · [数据核对](reports/evaluation/data_reconciliation.md) · [业务评测](reports/evaluation/agent_business_eval.md) · [流失模型评测](reports/evaluation/churn_evaluation.md)
+> 2026-12-14 增加 LangGraph 工具工作流、受限 Text-to-SQL 和本地真实模型评测。[当前分析](reports/current_analysis/index.md) · [数据核对](reports/evaluation/data_reconciliation.md) · [Agent 评测说明](evals/README.md) · [流失模型评测](reports/evaluation/churn_evaluation.md)
 
 ## 本轮优化与运行
 
@@ -12,15 +12,17 @@ python -m pip install -r requirements-analysis.txt
 python scripts/reproduce.py
 ```
 
-已有发布快照时，`python scripts/reproduce.py --from-snapshot` 可跳过 MySQL，仍从原始样本独立核对结果。首次缺少样本时需要联网下载 2019 年 10、11 月数据。仅演示 Agent 可直接运行 `python -m agent.app`。
+已有发布快照时，`python scripts/reproduce.py --from-snapshot` 可跳过 MySQL，仍从原始样本独立核对结果。首次缺少样本时需要联网下载 2019 年 10、11 月数据。仅演示 Agent 时按下方命令安装依赖并启动。
 
 ```powershell
-# 本地演示：默认规则模式，不需要模型密钥
+# 未配置模型时使用规则模式
+python -m pip install -r requirements-agent.txt
 python -m agent.app
 
 # 离线单元测试与 20 道固定业务题（不会调用真实模型）
 python -m unittest discover -s tests -v
 python scripts/evaluate_agent.py
+python scripts/evaluate_agent.py --suite sql
 
 # 恢复原来的 1% 用户样本；已下载分片可复用
 python -m pip install -r requirements-agent.txt
@@ -39,7 +41,7 @@ python scripts/sync_analysis.py
 
 数据库连接使用 `MYSQL_HOST`、`MYSQL_PORT`、`MYSQL_USER`、`MYSQL_PWD`，未设置密码时会在终端隐藏输入。重算入口拒绝覆盖已有目标数据库，校验通过后才发布 15 张结果表及 `manifest.json`；CSV 带内容校验值、生成时间和口径版本。原结果保存在本地回滚目录。
 
-Agent 支持中文日期、ISO 日期和明确的日期范围。跨日仅汇总可加的 GMV/事件数；跨日用户、订单和相关比率需要明细去重。严格漏斗、RFM 和流失名单当前只有全期结果。真实模型需自行配置兼容接口，再显式运行 `python scripts/evaluate_agent.py --mode llm`；默认报告中的 mock 测试只验证调用协议。
+Agent 支持中文日期、ISO 日期和明确的日期范围。跨日仅汇总可加的 GMV/事件数；跨日用户、订单和相关比率需要明细去重。严格漏斗、RFM 和流失名单当前只有全期结果。真实模型需显式运行评测，默认报告中的 mock 测试只验证调用协议。
 
 基于多品类电商用户行为数据（千万级，按用户抽样约 110 万行），完成 **数据清洗 → 指标体系 → A/B 实验 → 流失预测** 的端到端分析闭环。
 
@@ -158,17 +160,35 @@ python scripts/export_results.py --user root --password <pwd>
 
 ## 模块 5 · 可追溯经营诊断 Agent
 
-项目新增一个不依赖 API Key 的本地 Agent 演示：
+**2026-12-16 业务问答复测**　同一模型和快照下，20 道固定业务题按同一套更新后的规则评分，通过数从 10 提高到 19，每题模型等待中位数从 27.8 秒降到 9.7 秒。19 题由模型选工具、程序生成报告。余下的 GMV 拆解题经修复后单独复测通过。[查看复测对照、用量和局限](reports/evaluation/optimized/comparison.md)
 
-```bash
-python -m agent.app
-# 浏览器打开 http://127.0.0.1:8787
+| 2026-12-14 回归测试 | 固定业务题 | Text-to-SQL |
+| --- | --- | --- |
+| 规则模式 | [20/20](reports/evaluation/agent_business_eval.md) | [5/5](reports/evaluation/agent_sql_eval.md) |
+| 本地 Qwen3-0.6B | [8/20，原答重评](reports/evaluation/qwen3_06b/agent_real_model_eval.md) | [5/5，实测](reports/evaluation/qwen3_06b/agent_sql_real_model_eval.md) |
+| 兼容 API `gpt-6.2-sol` | [首评 8/20](reports/evaluation/agent_real_model_eval.md) · [原答重评 10/20](reports/evaluation/reviewed/agent_real_model_eval.md) | [5/5，实测](reports/evaluation/agent_sql_real_model_eval.md) |
+
+模型分数将规则回退计为失败。题目参与过调试，分数仅描述固定用例。详见[评分方法](evals/README.md)与[验证记录](docs/OPTIMIZATION_STATUS.md)。
+
+启动后访问 [本机演示页](http://127.0.0.1:8787)。环境变量或项目根目录的 `.env` 中配置 `AGENT_LLM_URL`、`AGENT_MODEL`、`AGENT_API_KEY`，再运行 `python -m agent.app`。接口采用 Chat Completions 工具调用协议。密钥只保存在本机，可参照 [.env.example](.env.example) 填写，也可用 `AGENT_ENV_FILE` 指向已有的 dotenv 文件。外部模型会收到问题与聚合工具结果，流失名单中的用户样例不发送给模型。
+
+**模型工作流**使用 [LangGraph](agent/workflow.py) 管理规划、工具执行、复核、答案验证和回退。程序绑定问题中的日期，筛选候选工具。模型在最多三轮内调用工具，异常归因必须获得质量证据。回答中的数字会和工具输出比对，未通过时显示回退原因。展开网页中的执行过程可以查看各节点耗时、模型用量和 SQL。
+
+常规问题由模型选择所需工具，证据齐全后程序直接呈现指标和限制。开放式分析保留多轮复核。网页等待超过 2 秒时尝试展示本地快照预览，最终结果到达后自动替换。5 分钟内重复提交同一问题可复用工具计划，每次重新核对数据。命令行评测不使用这两项加速。
+
+**七个工具**涵盖 KPI、漏斗、指标定义、RFM、流失优先级、数据质量和 [只读 SQL](agent/queries.py)。SQLGlot 解析查询，仅允许单表 SELECT。SQLite 在内存中读取经哈希核验的日指标、头部品牌、RFM 或质量汇总表，单次返回最多 50 行。排名、两日对比和按月汇总有规则基线，模型生成的 SQL 需与相应基线结果一致。查询行由程序渲染。其他探索性问题尚无通用语义校验，需人工核对 SQL 和口径。
+
+**离线模型演示**可在 Windows x64 中使用 Qwen3-0.6B Q8_0 和 llama.cpp b13171 CPU 版。首次添加 `--prepare` 从 Hugging Face 和 GitHub 下载并核验文件，已准备后可离线启动。模型和运行时保存在 Git 忽略的 `tmp/agent_runtime` 下。
+
+```powershell
+python scripts/run_local_agent.py --prepare
+# 退出网页服务后，可单独运行本地模型评测
+python scripts/run_local_agent.py --evaluate
 ```
 
-Agent 目前包含 6 个只读工具：KPI 查询、漏斗口径对比、指标定义、RFM 分层、流失优先级和数据质量诊断。默认使用确定性工具路由；如需接入兼容模型，可设置 `AGENT_LLM_URL`、`AGENT_API_KEY` 和 `AGENT_MODEL`。模型必须调用工具并获得与问题范围相符的证据；不调用、参数错误、缺少数据或请求失败时明确回退。最多进行 3 轮工具调查。
+可用于现场演示的问题
 
-建议现场演示：
-
+- “10 月 GMV 最高的前 3 天是哪几天？”
 - “为什么严格漏斗与无序总览的购买用户数不同？”
 - “11 月 17 日 GMV 暴涨，能直接写成活动增长吗？”
 - “GMV 应该怎么拆解？当前客单价的订单口径是什么？”

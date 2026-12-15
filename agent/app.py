@@ -1,19 +1,26 @@
 #!/usr/bin/env python
 """Read-only commerce diagnosis tools with explicit snapshot provenance."""
 from __future__ import annotations
+import calendar
 import csv
 import hashlib
 import json
 import math
 import os
 import re
+import sys
 from datetime import date as Date, timedelta
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 from urllib.parse import unquote, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import ProxyHandler, Request, build_opener, urlopen
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from agent import queries
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "reports" / "sql_outputs"
@@ -303,9 +310,33 @@ def get_data_quality(date: str | None = None, start_date: str | None = None,
     return result
 
 
+def query_sql(sql: str, **dates) -> dict:
+    query = validate_dates(**dates)
+    table, statement = queries.validated_sql(sql)
+    filename, fields = queries.TABLES[table]
+    if query and "dt" not in fields.split():
+        raise ValueError("品牌和分层表仅支持全期，无法按指定日期筛选")
+    data = dataset(filename, set(fields.split()))
+    metadata = data["snapshot"]["files"][filename]
+    if data["status"] != "snapshot" or not metadata.get("sha256"):
+        return unavailable_scope(query, "查询需要通过哈希校验的当前快照") | {"rows": []}
+    rows = filter_daily(data["rows"], query) if query else data["rows"]
+    if query:
+        start = Date.fromisoformat(query.get("date") or query["start_date"])
+        end = Date.fromisoformat(query.get("date") or query["end_date"])
+        if len({row["dt"] for row in rows}) != (end - start).days + 1:
+            return unavailable_scope(query, "所选时间缺少数据，无法完成查询") | {"rows": []}
+    records = queries.execute(statement, table, rows)
+    result = envelope(data, query) | {"sql": statement, "table": table, "rows": records}
+    if not records or all(value is None for row in records for value in row.values()):
+        result.update(status="unavailable", warning="查询条件下没有匹配数据。")
+    return result
+
+
 TOOLS = {name: (lambda args, fn=fn: fn(**args)) for name, fn in {
     "get_kpis": get_kpis, "get_funnel": get_funnel, "get_metric_definition": get_metric_definition,
     "get_rfm": get_rfm, "get_churn_priority": get_churn_priority, "get_data_quality": get_data_quality,
+    "query_sql": query_sql,
 }.items()}
 
 
@@ -314,6 +345,10 @@ def validate_tool_args(name: str, args: Any) -> dict[str, Any]:
         raise ValueError("unknown tool")
     if not isinstance(args, dict):
         raise ValueError("工具参数必须是 JSON 对象")
+    if name == "query_sql":
+        if not isinstance(args.get("sql"), str) or set(args) - (DATE_KEYS | {"sql"}):
+            raise ValueError("请提供一条只读 SQL")
+        return {"sql": args["sql"], **validate_dates(**{k: v for k, v in args.items() if k != "sql"})}
     allowed = {"metric"} if name == "get_metric_definition" else DATE_KEYS
     if set(args) - allowed:
         raise ValueError("工具参数包含未支持的字段")
@@ -352,6 +387,12 @@ def extract_date_args(question: str) -> dict[str, str]:
     text = text.replace("年", "-").replace("月", "-").replace("日", "").replace("号", "").replace("/", "-")
     matches = list(re.finditer(r"(?<!\d)(?:(\d{4})-)?(\d{1,2})-(\d{1,2})(?!\d)", text))
     if not matches:
+        month = re.search(r"(?:(\d{4})年)?(\d{1,2})月(?!\s*\d)", question)
+        if month:
+            year = int(month[1]) if month[1] else data_year()[0]
+            m = int(month[2])
+            return validate_dates(start_date=Date(year, m, 1).isoformat(),
+                                  end_date=Date(year, m, calendar.monthrange(year, m)[1]).isoformat())
         return {}
     default_year, _ = data_year()
     if len(matches) > 2:
@@ -360,10 +401,12 @@ def extract_date_args(question: str) -> dict[str, str]:
     dates = [Date(int(m[1]) if m[1] else first_year, int(m[2]), int(m[3])).isoformat() for m in matches]
     if len(dates) == 1:
         suffix = text[matches[0].end():]
-        abbreviated = re.match(r"(?:至|到|~|～|—|–|-)(\d{1,2})(?!\d)", suffix)
+        abbreviated = re.match(r"(?:至|到|和|与|、|~|～|—|–|-)(\d{1,2})(?!\d)", suffix)
         if abbreviated:
             begin = Date.fromisoformat(dates[0])
             dates.append(Date(begin.year, begin.month, int(abbreviated[1])).isoformat())
+    if len(dates) == 2 and re.search(r"对比|比较|分别|相差", question):
+        dates.sort()
     return validate_dates(date=dates[0]) if len(dates) == 1 else validate_dates(start_date=dates[0], end_date=dates[1])
 
 
@@ -374,7 +417,7 @@ def choose_tools(question: str) -> list[str]:
         selected.append("get_kpis")
     if any(word in text for word in ("漏斗", "浏览", "加购", "购买", "转化", "4729", "7096", "买家数")):
         selected.append("get_funnel")
-    if any(word in text for word in ("口径", "定义", "公式", "拆解", "aov", "复购率", "分母", "订单", "频次")):
+    if any(word in text for word in ("口径", "定义", "公式", "拆解", "分解", "拆分", "aov", "复购率", "分母", "订单", "频次")):
         selected.append("get_metric_definition")
     if any(word in text for word in ("rfm", "高价值", "分层", "二八")):
         selected.append("get_rfm")
@@ -384,11 +427,13 @@ def choose_tools(question: str) -> list[str]:
         selected.append("get_data_quality")
     elif re.search(r"\d{1,2}\s*(?:月|/|-)\s*\d{1,2}", text) and any(word in text for word in ("怎么回事", "发生了什么", "原因", "为什么")):
         selected.append("get_data_quality")
-    return list(dict.fromkeys(selected or ["get_kpis", "get_funnel"]))
+    return list(dict.fromkeys(selected))
 
 
 def metric_from_question(question: str) -> dict[str, str]:
     text = question.lower()
+    if re.search("gmv|成交额", text) and re.search("拆解|分解|拆分", text):
+        return {"metric": "gmv"}
     for metric in ("cart_to_purchase_rate", "view_to_purchase_rate", "view_to_cart_rate"):
         if metric in text:
             return {"metric": metric}
@@ -420,23 +465,49 @@ def summarize_result(name: str, result: dict[str, Any]) -> str:
         return f"{name}：数据不可用。{result.get('warning', '')} {result.get('conclusion', '')}".strip()
     prefix = "历史快照（尚未验证为修复后结果）：" if result.get("status") == "legacy_snapshot" else ""
     if name == "get_kpis":
-        text = f"GMV {format_number(result.get('gmv'))}；购买用户 {format_number(result.get('paying_users'))}；客单价 {format_number(result.get('aov'))}。"
+        text = (f"GMV {format_number(result.get('gmv'))}，购买用户 {format_number(result.get('paying_users'))}，"
+                f"客单价 {format_number(result.get('aov'))}，ARPPU {format_number(result.get('arppu'))}。")
         rate_note = " " + result["rate_interpretation"] if result.get("rate_warnings") else ""
         return prefix + text + result.get("aggregation_note", "") + rate_note + (" " + result["warning"] if result.get("warning") else "")
     if name == "get_funnel":
         strict = next((row["users"] for row in result["strict_funnel"] if row["stage"] == "purchase_after_cart"), None)
         unordered = next((row["users"] for row in result["unordered_overview"] if row["stage"] == "purchase"), None)
-        return prefix + f"严格有序漏斗购买用户 {format_number(strict)}，无序购买用户 {format_number(unordered)}。严格漏斗按浏览→加购→购买逐步匹配，无序总览只统计发生过购买的用户；两者口径、分母不能混用。"
+        stages = {row["stage"]: row["users"] for row in result["strict_funnel"]}
+        views, carts = stages.get("view"), stages.get("cart_after_view")
+        rate = f"{carts / views:.2%}" if views and carts is not None else "不可用"
+        return prefix + (f"严格漏斗中浏览 {format_number(views)} 人，浏览后加购 {format_number(carts)} 人，"
+                         f"加购后购买 {format_number(strict)} 人。浏览到加购转化率 {rate}。"
+                         f"无序购买用户 {format_number(unordered)} 人。严格漏斗按时间匹配，两个口径的分母不能混用。")
     if name == "get_data_quality":
         return prefix + result["conclusion"]
     if name == "get_metric_definition":
         definitions = [result["definition"]] if result.get("definition") else list((result.get("catalog") or {}).values())
         return "\n".join(f"{d['name']} = {d['formula']}。{d.get('decomposition', '')}。{d['caveat']}".replace("。。", "。") for d in definitions)
     if name == "get_rfm":
-        return prefix + f"当前 RFM 快照包含 {len(result['segments'])} 个用户分层；各层规模和价值贡献见工具结果。"
+        segments = sorted(result["segments"], key=lambda row: row["segment_monetary"], reverse=True)
+        return prefix + "\n".join(f"{row['user_segment']} {row['users']:,} 人，消费 {row['segment_monetary']:,.2f}，"
+                                   f"占比 {row['monetary_ratio']:.2%}。" for row in segments)
     if name == "get_churn_priority":
-        return prefix + f"当前高风险名单共 {format_number(result['count'])} 位用户。{result['caveat']}"
+        return prefix + (f"当前高风险名单共 {format_number(result['count'])} 位用户，"
+                         f"历史消费总额 {format_number(result['monetary_sum'])}。{result['caveat']}")
+    if name == "query_sql":
+        labels = {"dt": "日期", "brand": "品牌", "view_users": "浏览人数", "purchase_users": "购买人数",
+                  "month": "月份", "total_gmv": "月度 GMV", "gmv": "GMV", "view_to_purchase_rate": "浏览购买人数比"}
+        title = "全期头部品牌样本" if result["table"] == "brands" else "查询结果"
+        lines = ["，".join(f"{labels.get(key, key)} {format_number(value)}" for key, value in row.items())
+                 for row in result["rows"]]
+        return title + "\n" + "\n".join(lines)
     return "没有可用证据。"
+
+
+def clarification(question):
+    if re.search(r"同比|去年|环比", question):
+        return "当前快照未提供该对照口径，请明确要比较的两个日期。"
+    if re.search(r"退款|退货|利润|物流|广告费|投放成本", question):
+        return "当前快照缺少该业务指标，无法据此计算。可查询成交金额、购买用户和转化漏斗。"
+    if re.search(r"上周|上个月|本周|昨天|今天|前一天|昨日|最近|上月|本月|上星期|近\d+天", question):
+        return "请提供具体的基准日期或起止日期，当前数据覆盖 2019 年 10 月至 11 月。"
+    return ""
 
 
 def deterministic_answer(question: str) -> dict[str, Any]:
@@ -445,32 +516,70 @@ def deterministic_answer(question: str) -> dict[str, Any]:
     except ValueError as exc:
         return {"answer": f"日期无效：{exc}。请使用有效的 YYYY-MM-DD 日期或起止范围。", "mode": "deterministic",
                 "query": {}, "tool_trace": [], "evidence": [], "results": [], "input_error": "invalid_date"}
-    names = choose_tools(question)
+    reason = clarification(question)
+    sql = queries.suggested_sql(question, query)
+    names = ["query_sql"] if sql else choose_tools(question)
+    unsupported = re.search(r"品牌|高于|低于|大于|小于|超过|各天|每天的", question) and not sql
+    if reason or not names or unsupported:
+        return {"answer": reason or "当前问题无法用现有规则查询，请说明指标和日期，或启用模型进行自定义汇总查询。",
+                "mode": "deterministic", "query": query, "tool_trace": [], "results": [], "evidence": [],
+                "input_error": "clarification_required"}
     results = []
     for name in names:
         args = metric_from_question(question) if name == "get_metric_definition" else query
-        results.append({"tool": name, "arguments": args, "result": dispatch_tool(name, args)})
+        if name == "query_sql":
+            args = {"sql": sql, **query}
+        try:
+            result = dispatch_tool(name, args)
+        except ValueError as exc:
+            result = unavailable_scope(query, str(exc))
+        results.append({"tool": name, "arguments": args, "result": result})
     parts = []
     if query:
         parts.append("查询范围：" + (query.get("date") or f"{query['start_date']} 至 {query['end_date']}") + "。")
         if not re.search(r"\d{4}[-/年]", question):
             parts.append(data_year()[1])
+    elif "get_kpis" in names:
+        window = read_manifest().get("date_range") or {}
+        if window.get("start") and window.get("end"):
+            parts.append(f"数据范围为 {window['start']} 至 {window['end']}。")
     parts.extend(summarize_result(item["tool"], item["result"]) for item in results)
     return {"answer": "\n\n".join(parts), "mode": "deterministic", "query": query,
             "tool_trace": names, "evidence": merge_evidence(results), "results": results}
 
 
 def tool_schemas() -> list[dict[str, Any]]:
-    return [{"type": "function", "function": {"name": name, "description": "只读证据工具；遵守结果 status 与 query，unavailable 不可当作业务事实。",
-             "parameters": {"type": "object", "properties": {"metric": {"type": "string"}} if name == "get_metric_definition" else {
-                 key: {"type": "string", "description": "YYYY-MM-DD；date 与 start_date/end_date 互斥，范围必须同时给起止。"} for key in sorted(DATE_KEYS)},
-                            "additionalProperties": False}}} for name in TOOLS]
+    descriptions = {
+        "get_kpis": "查询全期、单日、日期范围的 GMV、购买用户、AOV、ARPPU。区间只加总金额和事件数。",
+        "get_metric_definition": "查询指标定义、计算公式、分母或订单代理限制。",
+        "get_funnel": "查询全期严格有序转化漏斗各阶段，以及无序购买人数。",
+        "get_rfm": "查询全期 RFM 用户分层、消费金额和贡献比例。",
+        "get_churn_priority": "查询流失高风险名单人数及历史消费总额。",
+        "get_data_quality": "核查异常增长、零成交、补录假设及数据质量复核窗口。",
+        "query_sql": queries.DESCRIPTION,
+    }
+    schemas = []
+    for name, description in descriptions.items():
+        properties = {}
+        if name == "query_sql":
+            properties["sql"] = {"type": "string", "maxLength": 2000}
+        elif name == "get_metric_definition":
+            properties["metric"] = {"type": "string", "enum": list(DEFINITIONS)}
+        params = {"type": "object", "properties": properties, "additionalProperties": False}
+        if name == "query_sql":
+            params["required"] = ["sql"]
+        schemas.append({"type": "function", "function": {"name": name, "description": description, "parameters": params}})
+    return schemas
 
 
 def call_llm(url: str, key: str, payload: dict[str, Any]) -> dict[str, Any]:
-    request = Request(url, data=json.dumps(payload).encode("utf-8"),
-                      headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"}, method="POST")
-    with urlopen(request, timeout=30) as response:
+    headers = {"Content-Type": "application/json"}
+    if key:
+        headers["Authorization"] = f"Bearer {key}"
+    request = Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
+    local = urlsplit(url).hostname in {"127.0.0.1", "localhost", "::1"}
+    send = build_opener(ProxyHandler({})).open if local else urlopen
+    with send(request, timeout=150) as response:
         return json.loads(response.read().decode("utf-8"))
 
 
@@ -492,8 +601,12 @@ def has_relevant_evidence(question: str, query: dict[str, str], results: list[di
     value_request = any(word in text for word in (
         "多少", "数值", "金额", "查询", "查看", "展示", "统计", "趋势", "表现", "具体值", "实际值",
     ))
-    if "get_data_quality" in selected:
+    if queries.suggested_sql(question, query):
+        required = {"query_sql"}
+    elif "get_data_quality" in selected:
         required = {"get_data_quality"}
+    elif "get_funnel" in selected and "漏斗" in text:
+        required = {"get_funnel"}
     elif "get_metric_definition" in selected and concept_request and not value_request:
         required = {"get_metric_definition"}
     elif "get_churn_priority" in selected:
@@ -502,81 +615,80 @@ def has_relevant_evidence(question: str, query: dict[str, str], results: list[di
         required = {"get_kpis"}
     else:
         required = set(selected) - {"get_metric_definition"}
+        if not required:
+            required = {"query_sql"}
+    if queries.is_exploratory(question) and "get_data_quality" not in selected:
+        required.add("query_sql")
     for item in results:
         result = item["result"]
         if item["tool"] not in required or not result.get("evidence") or result.get("status") == "unavailable":
             continue
+        if item["tool"] == "query_sql":
+            expected = queries.suggested_sql(question, query)
+            if expected:
+                reference = query_sql(expected, **query)
+                if result["rows"] != reference["rows"] or result["table"] != reference["table"]:
+                    continue
         if item["tool"] == "get_metric_definition" or result.get("query", {}) == query:
             return True
     return False
 
 
+def valid_claims(answer, results):
+    """Reject unsupported numeric literals, including known KPIs assigned to another field."""
+    numbers = set()
+    def collect(value):
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            numbers.add(value)
+        elif isinstance(value, dict):
+            for key, child in value.items():
+                if key not in {"sample", "snapshot", "evidence"}:
+                    collect(child)
+        elif isinstance(value, list):
+            for child in value:
+                collect(child)
+
+    for item in results:
+        collect(item["result"])
+    clean = re.sub(r"\d{4}[-年/]\d{1,2}[-月/]\d{1,2}日?|\d{1,2}月\d{1,2}日", "", answer.replace(",", ""))
+    for value, percent in re.findall(r"(?<![\w.])(\d+(?:\.\d+)?)(%?)", clean, re.ASCII):
+        actual = float(value)
+        if actual in (0, 1, 2, 3) and not percent:
+            continue
+        if not any(math.isclose(actual, n * (100 if percent else 1), abs_tol=.0051) for n in numbers):
+            return False
+    kpis = [item["result"] for item in results if item["tool"] == "get_kpis"]
+    if len(kpis) == 1:
+        for label, key in (("GMV", "gmv"), ("客单价|AOV", "aov"), ("ARPPU", "arppu"),
+                           ("购买用户数?|付费用户数?", "paying_users")):
+            for match in re.finditer(rf"(?:{label})[\s为是约共:：¥￥*]*([0-9]+(?:\.[0-9]+)?)", clean, re.I):
+                expected = kpis[0].get(key)
+                if expected is None or not math.isclose(float(match[1]), expected, abs_tol=.005):
+                    return False
+    return True
+
+
+def model_configured() -> bool:
+    url = os.getenv("AGENT_LLM_URL", "")
+    try:
+        parsed = urlsplit(url)
+        return bool(parsed.scheme in {"http", "https"} and parsed.hostname
+                    and (os.getenv("AGENT_API_KEY") or parsed.hostname in {"localhost", "127.0.0.1", "::1"}))
+    except ValueError:
+        return False
+
+
 def llm_answer(question: str) -> dict[str, Any] | None:
-    url, key = os.environ.get("AGENT_LLM_URL"), os.environ.get("AGENT_API_KEY")
-    if not url or not key:
+    if not model_configured():
         return None
+    if clarification(question):
+        return llm_fallback(question, "clarification_required")
     try:
         query = extract_date_args(question)
     except ValueError:
         return llm_fallback(question, "invalid_tool_arguments")
-    payload = {"model": os.environ.get("AGENT_MODEL", "gpt-4o-mini"), "messages": [
-        {"role": "system", "content": "你是电商经营诊断 Agent。先调用只读工具，再用中文基于工具证据回答。禁止凭模型记忆编造数据；status=unavailable 不可用于事实判断，legacy_snapshot 必须说明历史快照。区间用户不能按日相加。可多轮调查，但没有证据时明确不可用。回答注明日期、证据范围和待验证假设。"},
-        {"role": "user", "content": question + ("\n已解析查询日期：" + json.dumps(query, ensure_ascii=False) if query else "")}],
-        "tools": tool_schemas(), "tool_choice": "required", "temperature": 0.1}
-    results, traces = [], []
-    try:
-        for round_index in range(MAX_TOOL_ROUNDS + 1):
-            message = call_llm(url, key, payload)["choices"][0]["message"]
-            calls = message.get("tool_calls") or []
-            if not calls:
-                if not results:
-                    return llm_fallback(question, "no_tool_calls")
-                if not has_relevant_evidence(question, query, results):
-                    return llm_fallback(question, "no_evidence")
-                answer = message.get("content")
-                if not isinstance(answer, str) or not answer.strip():
-                    return llm_fallback(question, "empty_answer")
-                notices = []
-                if any(item["result"].get("status") == "legacy_snapshot" for item in results):
-                    notices.append("数据边界：本次含历史快照，尚未验证为修复后重算结果。")
-                if any(item["result"].get("status") == "unavailable" for item in results):
-                    notices.append("数据边界：部分工具在所查范围无数据，其结论不可推断。")
-                for item in results:
-                    if item["tool"] == "get_data_quality" and item["result"].get("assessment") == "incomplete":
-                        notices.append("数据边界：" + item["result"]["conclusion"])
-                return {"answer": "\n\n".join([*notices, answer.strip()]), "mode": "llm", "query": query,
-                        "tool_trace": traces, "evidence": merge_evidence(results), "results": results}
-            if round_index >= MAX_TOOL_ROUNDS:
-                return llm_fallback(question, "round_limit")
-            if not isinstance(calls, list) or len(calls) > 8:
-                return llm_fallback(question, "invalid_tool_call")
-            payload["messages"].append(message)
-            ids = set()
-            for call in calls:
-                function = call.get("function", {})
-                name, call_id = function.get("name"), call.get("id")
-                if name not in TOOLS or not isinstance(call_id, str) or not call_id or call_id in ids:
-                    return llm_fallback(question, "invalid_tool_call")
-                ids.add(call_id)
-                try:
-                    raw = function.get("arguments", "{}")
-                    if not isinstance(raw, str):
-                        raise ValueError("arguments must be JSON text")
-                    args = validate_tool_args(name, json.loads(raw))
-                    if name != "get_metric_definition" and not args and query:
-                        args = query.copy()
-                    result = dispatch_tool(name, args)
-                except (ValueError, TypeError):
-                    return llm_fallback(question, "invalid_tool_arguments")
-                traces.append(name)
-                results.append({"tool": name, "arguments": args, "result": result})
-                payload["messages"].append({"role": "tool", "tool_call_id": call_id, "name": name,
-                                            "content": json.dumps(result, ensure_ascii=False)})
-            payload["tool_choice"] = "none" if round_index == MAX_TOOL_ROUNDS - 1 else "auto"
-        return llm_fallback(question, "round_limit")
-    except Exception as exc:
-        # Return only an exception type, never an endpoint, response body, or key.
-        return llm_fallback(question, "llm_error", type(exc).__name__)
+    from agent.workflow import investigate
+    return investigate(question, query)
 
 
 def dashboard() -> dict[str, Any]:
@@ -607,7 +719,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         path = unquote(urlsplit(self.path).path)
         if path == "/api/health":
-            self.send_json({"ok": True, "llm_enabled": bool(os.environ.get("AGENT_LLM_URL") and os.environ.get("AGENT_API_KEY")),
+            self.send_json({"ok": True, "llm_enabled": model_configured(),
                             "snapshot_status": read_manifest().get("status", "legacy_snapshot")})
             return
         if path == "/api/dashboard":
@@ -632,7 +744,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_POST(self) -> None:
-        if self.path != "/api/ask":
+        if self.path not in {"/api/ask", "/api/preview"}:
             self.send_error(HTTPStatus.NOT_FOUND)
             return
         try:
@@ -645,13 +757,20 @@ class Handler(BaseHTTPRequestHandler):
             question = body["question"].strip()
             if not question or len(question) > 4000:
                 raise ValueError("question 必须为 1–4000 字符")
-            self.send_json(llm_answer(question) or deterministic_answer(question))
+            if self.path == "/api/preview":
+                from agent.briefs import preview
+                self.send_json(preview(question))
+                return
+            from agent.plan_cache import web_plans
+            self.send_json(web_plans.answer(question))
         except (ValueError, UnicodeDecodeError) as exc:
             self.send_json({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
         except Exception as exc:
             self.send_json({"error": type(exc).__name__}, HTTPStatus.INTERNAL_SERVER_ERROR)
 
 def main() -> None:
+    from agent.config import load_provider
+    load_provider()
     host, port = os.environ.get("AGENT_HOST", "127.0.0.1"), int(os.environ.get("AGENT_PORT", "8787"))
     server = ThreadingHTTPServer((host, port), Handler)
     print(f"E-commerce diagnosis agent: http://{host}:{port}")

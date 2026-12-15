@@ -53,6 +53,7 @@ def main():
             print("Executed", name, flush=True)
     run("-m", "unittest", "discover", "-s", "tests")
     run("scripts/evaluate_agent.py")
+    run("scripts/evaluate_agent.py", "--suite", "sql")
 
 
 if __name__ == "__main__":

@@ -20,3 +20,8 @@ reports/.snapshot-*/
 reports/snapshot_history/
 dashboard/Commerce/**/.pbi/
 reports/.sql_outputs.publish.lock
+.venv/
+.env
+.env.*
+!.env.example
+tmp/agent_runtime/

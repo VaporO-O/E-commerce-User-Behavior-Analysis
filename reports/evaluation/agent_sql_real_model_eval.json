@@ -1,0 +1,840 @@
+{
+  "generated_at": "2026-12-14T09:34:21.537664+00:00",
+  "data": {
+    "data_recomputed": true,
+    "manifest_status": "snapshot",
+    "metric_version": "strict-funnel-v2",
+    "files": {
+      "analysis_brand_funnel_top.csv": {
+        "exists": true,
+        "sha256": "1fbdf0e7d950107e90dce2f8405514005566ac84f97c110b4fa4d6ea9a146730",
+        "manifest_status": "snapshot"
+      },
+      "analysis_data_quality_daily.csv": {
+        "exists": true,
+        "sha256": "60c0ad16faad0d0808a77c22c3485530b407f81bd0627979a2a7392d6b2abb59",
+        "manifest_status": "snapshot"
+      },
+      "analysis_funnel_overview.csv": {
+        "exists": true,
+        "sha256": "0dcf3ad0edfa860b37e880c0b6a7f44830e2ceaca4716572be0d1836f85a0068",
+        "manifest_status": "snapshot"
+      },
+      "analysis_funnel_user.csv": {
+        "exists": true,
+        "sha256": "6370c84c2beda43d92e99d57f3c41f9822340f23cb380aa9c52a81243e6dc4a3",
+        "manifest_status": "snapshot"
+      },
+      "analysis_metrics_daily.csv": {
+        "exists": true,
+        "sha256": "ed13367270d56f86d6af194b54b8f60468dd68cbab823ef5f66eaf1ee224b592",
+        "manifest_status": "snapshot"
+      },
+      "analysis_metrics_overview.csv": {
+        "exists": true,
+        "sha256": "b6975f2dd75e62eaa073b4713ad0ae1ea286a710cbe6420c6454ed32d9aa639c",
+        "manifest_status": "snapshot"
+      },
+      "analysis_rfm_segment_summary.csv": {
+        "exists": true,
+        "sha256": "1e117c8baed1b8d216edf0e458a1313c98e6afe96d959278348e224ba1b70bf2",
+        "manifest_status": "snapshot"
+      },
+      "churn_high_risk_users.csv": {
+        "exists": true,
+        "sha256": "7cdea77249c479b1d076443df3e455c602da260dce338d09811b29a2f51cbb5f",
+        "manifest_status": "snapshot"
+      }
+    }
+  },
+  "suite": "sql",
+  "business": {
+    "mode": "llm",
+    "response_modes": {
+      "llm": 5
+    },
+    "summary": {
+      "cases": 5,
+      "passed": 5,
+      "failed": 0,
+      "categories": {
+        "routing": {
+          "pass": 5,
+          "fail": 0,
+          "skip": 0,
+          "measured": 5,
+          "score": 1.0
+        },
+        "numeric_consistency": {
+          "pass": 5,
+          "fail": 0,
+          "skip": 0,
+          "measured": 5,
+          "score": 1.0
+        },
+        "evidence": {
+          "pass": 5,
+          "fail": 0,
+          "skip": 0,
+          "measured": 5,
+          "score": 1.0
+        },
+        "answer_values": {
+          "pass": 5,
+          "fail": 0,
+          "skip": 0,
+          "measured": 5,
+          "score": 1.0
+        },
+        "model_completion": {
+          "pass": 5,
+          "fail": 0,
+          "skip": 0,
+          "measured": 5,
+          "score": 1.0
+        }
+      }
+    },
+    "cases": [
+      {
+        "id": "S01",
+        "question": "GMV 最高的是哪一天？金额是多少？",
+        "checks": [
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "需要调用 query_sql"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "pass",
+            "detail": "预期行 [{'dt': '2019-11-17', 'gmv': 546957.47}]"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用查询来源"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "核对展示的分组及金额"
+          },
+          {
+            "category": "model_completion",
+            "status": "pass",
+            "detail": "模型独立生成 SQL"
+          }
+        ],
+        "response": {
+          "answer": "查询结果\n日期 2019-11-17，GMV 546,957.47",
+          "mode": "llm",
+          "query": {},
+          "tool_trace": [
+            "query_sql"
+          ],
+          "evidence": [
+            {
+              "path": "reports/sql_outputs/analysis_metrics_daily.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            }
+          ],
+          "results": [
+            {
+              "tool": "query_sql",
+              "arguments": {
+                "sql": "SELECT dt, gmv FROM daily ORDER BY gmv DESC LIMIT 1"
+              },
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_metrics_daily.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 61,
+                      "sha256": "ed13367270d56f86d6af194b54b8f60468dd68cbab823ef5f66eaf1ee224b592",
+                      "columns": [
+                        "dt",
+                        "dau",
+                        "new_users",
+                        "events",
+                        "view_users",
+                        "cart_users",
+                        "purchase_users",
+                        "orders",
+                        "gmv",
+                        "paying_user_rate",
+                        "add_cart_rate",
+                        "view_to_cart_rate",
+                        "cart_to_purchase_rate",
+                        "view_to_purchase_rate",
+                        "aov",
+                        "arppu"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_metrics_daily.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {},
+                "sql": "SELECT dt, gmv FROM daily ORDER BY gmv DESC LIMIT 1",
+                "table": "daily",
+                "rows": [
+                  {
+                    "dt": "2019-11-17",
+                    "gmv": 546957.47
+                  }
+                ],
+                "display_columns": [
+                  "dt",
+                  "gmv"
+                ]
+              }
+            }
+          ],
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 4406,
+              "tokens": 7120
+            },
+            {
+              "node": "tool",
+              "name": "query_sql",
+              "status": "snapshot",
+              "ms": 219,
+              "detail": "SELECT dt, gmv FROM daily ORDER BY gmv DESC LIMIT 1"
+            },
+            {
+              "node": "verify",
+              "status": "pass"
+            }
+          ],
+          "tokens": 7120
+        },
+        "status": "pass"
+      },
+      {
+        "id": "S02",
+        "question": "10月 GMV 最高的前3天是哪几天？",
+        "checks": [
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "需要调用 query_sql"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "pass",
+            "detail": "预期行 [{'dt': '2019-10-16', 'gmv': 97834.62}, {'dt': '2019-10-04', 'gmv': 91994.67}, {'dt': '2019-10-22', 'gmv': 88824.59}]"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用查询来源"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "核对展示的分组及金额"
+          },
+          {
+            "category": "model_completion",
+            "status": "pass",
+            "detail": "模型独立生成 SQL"
+          }
+        ],
+        "response": {
+          "answer": "查询结果\n日期 2019-10-16，GMV 97,834.62\n日期 2019-10-04，GMV 91,994.67\n日期 2019-10-22，GMV 88,824.59",
+          "mode": "llm",
+          "query": {
+            "start_date": "2019-10-01",
+            "end_date": "2019-10-31"
+          },
+          "tool_trace": [
+            "query_sql"
+          ],
+          "evidence": [
+            {
+              "path": "reports/sql_outputs/analysis_metrics_daily.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            }
+          ],
+          "results": [
+            {
+              "tool": "query_sql",
+              "arguments": {
+                "sql": "SELECT dt, gmv FROM daily ORDER BY gmv DESC LIMIT 3",
+                "start_date": "2019-10-01",
+                "end_date": "2019-10-31"
+              },
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_metrics_daily.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 61,
+                      "sha256": "ed13367270d56f86d6af194b54b8f60468dd68cbab823ef5f66eaf1ee224b592",
+                      "columns": [
+                        "dt",
+                        "dau",
+                        "new_users",
+                        "events",
+                        "view_users",
+                        "cart_users",
+                        "purchase_users",
+                        "orders",
+                        "gmv",
+                        "paying_user_rate",
+                        "add_cart_rate",
+                        "view_to_cart_rate",
+                        "cart_to_purchase_rate",
+                        "view_to_purchase_rate",
+                        "aov",
+                        "arppu"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_metrics_daily.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {
+                  "start_date": "2019-10-01",
+                  "end_date": "2019-10-31"
+                },
+                "sql": "SELECT dt, gmv FROM daily ORDER BY gmv DESC LIMIT 3",
+                "table": "daily",
+                "rows": [
+                  {
+                    "dt": "2019-10-16",
+                    "gmv": 97834.62
+                  },
+                  {
+                    "dt": "2019-10-04",
+                    "gmv": 91994.67
+                  },
+                  {
+                    "dt": "2019-10-22",
+                    "gmv": 88824.59
+                  }
+                ],
+                "display_columns": [
+                  "dt",
+                  "gmv"
+                ]
+              }
+            }
+          ],
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 5109,
+              "tokens": 5329
+            },
+            {
+              "node": "tool",
+              "name": "query_sql",
+              "status": "snapshot",
+              "ms": 16,
+              "detail": "SELECT dt, gmv FROM daily ORDER BY gmv DESC LIMIT 3"
+            },
+            {
+              "node": "verify",
+              "status": "pass"
+            }
+          ],
+          "tokens": 5329
+        },
+        "status": "pass"
+      },
+      {
+        "id": "S03",
+        "question": "对比11月15日和11月17日的GMV，分别是多少？",
+        "checks": [
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "需要调用 query_sql"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "pass",
+            "detail": "预期行 [{'dt': '2019-11-15', 'gmv': 0.0}, {'dt': '2019-11-17', 'gmv': 546957.47}]"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用查询来源"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "核对展示的分组及金额"
+          },
+          {
+            "category": "model_completion",
+            "status": "pass",
+            "detail": "模型独立生成 SQL"
+          }
+        ],
+        "response": {
+          "answer": "查询结果\n日期 2019-11-15，GMV 0\n日期 2019-11-17，GMV 546,957.47",
+          "mode": "llm",
+          "query": {
+            "start_date": "2019-11-15",
+            "end_date": "2019-11-17"
+          },
+          "tool_trace": [
+            "query_sql"
+          ],
+          "evidence": [
+            {
+              "path": "reports/sql_outputs/analysis_metrics_daily.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            }
+          ],
+          "results": [
+            {
+              "tool": "query_sql",
+              "arguments": {
+                "sql": "SELECT dt, gmv FROM daily WHERE dt IN ('2019-11-15', '2019-11-17') ORDER BY dt ASC LIMIT 50",
+                "start_date": "2019-11-15",
+                "end_date": "2019-11-17"
+              },
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_metrics_daily.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 61,
+                      "sha256": "ed13367270d56f86d6af194b54b8f60468dd68cbab823ef5f66eaf1ee224b592",
+                      "columns": [
+                        "dt",
+                        "dau",
+                        "new_users",
+                        "events",
+                        "view_users",
+                        "cart_users",
+                        "purchase_users",
+                        "orders",
+                        "gmv",
+                        "paying_user_rate",
+                        "add_cart_rate",
+                        "view_to_cart_rate",
+                        "cart_to_purchase_rate",
+                        "view_to_purchase_rate",
+                        "aov",
+                        "arppu"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_metrics_daily.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {
+                  "start_date": "2019-11-15",
+                  "end_date": "2019-11-17"
+                },
+                "sql": "SELECT dt, gmv FROM daily WHERE dt IN ('2019-11-15', '2019-11-17') ORDER BY dt ASC LIMIT 50",
+                "table": "daily",
+                "rows": [
+                  {
+                    "dt": "2019-11-15",
+                    "gmv": 0
+                  },
+                  {
+                    "dt": "2019-11-17",
+                    "gmv": 546957.47
+                  }
+                ],
+                "display_columns": [
+                  "dt",
+                  "gmv"
+                ]
+              }
+            }
+          ],
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 59797,
+              "tokens": 5330
+            },
+            {
+              "node": "tool",
+              "name": "query_sql",
+              "status": "snapshot",
+              "ms": 15,
+              "detail": "SELECT dt, gmv FROM daily WHERE dt IN ('2019-11-15', '2019-11-17') ORDER BY dt ASC LIMIT 50"
+            },
+            {
+              "node": "verify",
+              "status": "pass"
+            }
+          ],
+          "tokens": 5330
+        },
+        "status": "pass"
+      },
+      {
+        "id": "S04",
+        "question": "购买人数最多的前3个品牌有哪些？",
+        "checks": [
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "需要调用 query_sql"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "pass",
+            "detail": "预期行 [{'brand': 'samsung', 'purchase_users': 1765}, {'brand': 'apple', 'purchase_users': 1176}, {'brand': 'xiaomi', 'purchase_users': 624}]"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用查询来源"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "核对展示的分组及金额"
+          },
+          {
+            "category": "model_completion",
+            "status": "pass",
+            "detail": "模型独立生成 SQL"
+          }
+        ],
+        "response": {
+          "answer": "全期头部品牌样本\n品牌 samsung，购买人数 1,765\n品牌 apple，购买人数 1,176\n品牌 xiaomi，购买人数 624",
+          "mode": "llm",
+          "query": {},
+          "tool_trace": [
+            "query_sql"
+          ],
+          "evidence": [
+            {
+              "path": "reports/sql_outputs/analysis_brand_funnel_top.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            }
+          ],
+          "results": [
+            {
+              "tool": "query_sql",
+              "arguments": {
+                "sql": "SELECT brand, purchase_users FROM brands ORDER BY purchase_users DESC LIMIT 3"
+              },
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_brand_funnel_top.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 30,
+                      "sha256": "1fbdf0e7d950107e90dce2f8405514005566ac84f97c110b4fa4d6ea9a146730",
+                      "columns": [
+                        "brand",
+                        "view_users",
+                        "cart_users",
+                        "purchase_users",
+                        "view_to_cart_rate",
+                        "cart_to_purchase_rate",
+                        "view_to_purchase_rate"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_brand_funnel_top.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {},
+                "sql": "SELECT brand, purchase_users FROM brands ORDER BY purchase_users DESC LIMIT 3",
+                "table": "brands",
+                "rows": [
+                  {
+                    "brand": "samsung",
+                    "purchase_users": 1765
+                  },
+                  {
+                    "brand": "apple",
+                    "purchase_users": 1176
+                  },
+                  {
+                    "brand": "xiaomi",
+                    "purchase_users": 624
+                  }
+                ],
+                "display_columns": [
+                  "brand",
+                  "purchase_users"
+                ]
+              }
+            }
+          ],
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 7844,
+              "tokens": 5468
+            },
+            {
+              "node": "tool",
+              "name": "query_sql",
+              "status": "snapshot",
+              "ms": 16,
+              "detail": "SELECT brand, purchase_users FROM brands ORDER BY purchase_users DESC LIMIT 3"
+            },
+            {
+              "node": "verify",
+              "status": "pass"
+            }
+          ],
+          "tokens": 5468
+        },
+        "status": "pass"
+      },
+      {
+        "id": "S05",
+        "question": "按月汇总 GMV，给出每月金额。",
+        "checks": [
+          {
+            "category": "routing",
+            "status": "pass",
+            "detail": "需要调用 query_sql"
+          },
+          {
+            "category": "numeric_consistency",
+            "status": "pass",
+            "detail": "预期行 [{'month': '2019-10', 'total_gmv': 2311223.35}, {'month': '2019-11', 'total_gmv': 2861244.73}]"
+          },
+          {
+            "category": "evidence",
+            "status": "pass",
+            "detail": "引用查询来源"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "核对展示的分组及金额"
+          },
+          {
+            "category": "model_completion",
+            "status": "pass",
+            "detail": "模型独立生成 SQL"
+          }
+        ],
+        "response": {
+          "answer": "查询结果\n月份 2019-10，月度 GMV 2,311,223.35\n月份 2019-11，月度 GMV 2,861,244.73",
+          "mode": "llm",
+          "query": {},
+          "tool_trace": [
+            "query_sql"
+          ],
+          "evidence": [
+            {
+              "path": "reports/sql_outputs/analysis_metrics_daily.csv",
+              "detail": "结构化结果快照",
+              "status": "snapshot",
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2"
+            }
+          ],
+          "results": [
+            {
+              "tool": "query_sql",
+              "arguments": {
+                "sql": "SELECT substr(dt,1,7) AS month, round(sum(gmv),2) AS total_gmv FROM daily GROUP BY month ORDER BY month LIMIT 50"
+              },
+              "result": {
+                "status": "snapshot",
+                "snapshot": {
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "status": "snapshot",
+                  "files": {
+                    "analysis_metrics_daily.csv": {
+                      "status": "snapshot",
+                      "generated_at": "2026-12-06T09:50:50+00:00",
+                      "metric_version": "strict-funnel-v2",
+                      "row_count": 61,
+                      "sha256": "ed13367270d56f86d6af194b54b8f60468dd68cbab823ef5f66eaf1ee224b592",
+                      "columns": [
+                        "dt",
+                        "dau",
+                        "new_users",
+                        "events",
+                        "view_users",
+                        "cart_users",
+                        "purchase_users",
+                        "orders",
+                        "gmv",
+                        "paying_user_rate",
+                        "add_cart_rate",
+                        "view_to_cart_rate",
+                        "cart_to_purchase_rate",
+                        "view_to_purchase_rate",
+                        "aov",
+                        "arppu"
+                      ],
+                      "sources": [
+                        "sample_csv"
+                      ]
+                    }
+                  }
+                },
+                "warning": "",
+                "evidence": [
+                  {
+                    "path": "reports/sql_outputs/analysis_metrics_daily.csv",
+                    "detail": "结构化结果快照",
+                    "status": "snapshot",
+                    "generated_at": "2026-12-06T09:50:50+00:00",
+                    "metric_version": "strict-funnel-v2"
+                  }
+                ],
+                "query": {},
+                "sql": "SELECT SUBSTRING(dt, 1, 7) AS month, ROUND(SUM(gmv), 2) AS total_gmv FROM daily GROUP BY month ORDER BY month LIMIT 50",
+                "table": "daily",
+                "rows": [
+                  {
+                    "month": "2019-10",
+                    "total_gmv": 2311223.35
+                  },
+                  {
+                    "month": "2019-11",
+                    "total_gmv": 2861244.73
+                  }
+                ],
+                "display_columns": [
+                  "month",
+                  "total_gmv"
+                ]
+              }
+            }
+          ],
+          "workflow": [
+            {
+              "node": "plan",
+              "round": 1,
+              "ms": 38515,
+              "tokens": 5323
+            },
+            {
+              "node": "tool",
+              "name": "query_sql",
+              "status": "snapshot",
+              "ms": 16,
+              "detail": "SELECT SUBSTRING(dt, 1, 7) AS month, ROUND(SUM(gmv), 2) AS total_gmv FROM daily GROUP BY month ORDER BY month LIMIT 50"
+            },
+            {
+              "node": "verify",
+              "status": "pass"
+            }
+          ],
+          "tokens": 5323
+        },
+        "status": "pass"
+      }
+    ],
+    "workers": 2,
+    "tokens": 28570,
+    "fallback_count": 0,
+    "fallback_reasons": {}
+  },
+  "mock_protocol": {
+    "kind": "mock_protocol_only",
+    "tests_run": 17,
+    "passed": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "details": "test_array_arguments_fall_back (test_llm_protocol.LLMProtocolTests.test_array_arguments_fall_back) ... ok\ntest_definition_cannot_satisfy_mixed_formula_and_value_question (test_llm_protocol.LLMProtocolTests.test_definition_cannot_satisfy_mixed_formula_and_value_question) ... ok\ntest_definition_is_sufficient_for_pure_formula_question (test_llm_protocol.LLMProtocolTests.test_definition_is_sufficient_for_pure_formula_question) ... ok\ntest_invalid_calendar_date_is_rejected (test_llm_protocol.LLMProtocolTests.test_invalid_calendar_date_is_rejected) ... ok\ntest_invalid_metric_type_is_rejected (test_llm_protocol.LLMProtocolTests.test_invalid_metric_type_is_rejected) ... ok\ntest_malformed_json_arguments_fall_back (test_llm_protocol.LLMProtocolTests.test_malformed_json_arguments_fall_back) ... ok\ntest_malformed_provider_response_uses_local_evidence (test_llm_protocol.LLMProtocolTests.test_malformed_provider_response_uses_local_evidence) ... ok\ntest_metric_definition_cannot_support_requested_daily_values (test_llm_protocol.LLMProtocolTests.test_metric_definition_cannot_support_requested_daily_values) ... ok\ntest_network_failure_uses_local_evidence (test_llm_protocol.LLMProtocolTests.test_network_failure_uses_local_evidence) ... ok\ntest_no_tool_call_cannot_return_unsupported_model_text (test_llm_protocol.LLMProtocolTests.test_no_tool_call_cannot_return_unsupported_model_text) ... ok\ntest_null_date_cannot_silently_become_full_period (test_llm_protocol.LLMProtocolTests.test_null_date_cannot_silently_become_full_period) ... ok\ntest_tool_output_is_sent_to_next_provider_turn (test_llm_protocol.LLMProtocolTests.test_tool_output_is_sent_to_next_provider_turn) ... ok\ntest_tool_without_evidence_cannot_authorize_model_answer (test_llm_protocol.LLMProtocolTests.test_tool_without_evidence_cannot_authorize_model_answer) ... ok\ntest_unbounded_tool_loop_is_stopped (test_llm_protocol.LLMProtocolTests.test_unbounded_tool_loop_is_stopped) ... ok\ntest_unknown_parameter_is_rejected (test_llm_protocol.LLMProtocolTests.test_unknown_parameter_is_rejected) ... ok\ntest_unknown_tool_is_rejected (test_llm_protocol.LLMProtocolTests.test_unknown_tool_is_rejected) ... ok\ntest_unrelated_tool_cannot_support_anomaly_conclusion (test_llm_protocol.LLMProtocolTests.test_unrelated_tool_cannot_support_anomaly_conclusion) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.295s\n\nOK\n",
+    "limitation": "模型返回由 mock 提供；仅验证协议处理，不能作为真实模型效果分数。"
+  },
+  "real_model": {
+    "status": "已运行",
+    "detail": "模型 gpt-6.2-sol；响应模式 {'llm': 5}。降级规则回答单列，不应作为模型成功回答。"
+  }
+}

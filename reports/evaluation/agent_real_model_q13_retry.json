@@ -1,0 +1,932 @@
+{
+  "generated_at": "2026-12-14T09:34:29.940190+00:00",
+  "model": "gpt-6.2-sol",
+  "data": {
+    "data_recomputed": true,
+    "manifest_status": "snapshot",
+    "metric_version": "strict-funnel-v2",
+    "files": {
+      "analysis_brand_funnel_top.csv": {
+        "exists": true,
+        "sha256": "1fbdf0e7d950107e90dce2f8405514005566ac84f97c110b4fa4d6ea9a146730",
+        "manifest_status": "snapshot"
+      },
+      "analysis_data_quality_daily.csv": {
+        "exists": true,
+        "sha256": "60c0ad16faad0d0808a77c22c3485530b407f81bd0627979a2a7392d6b2abb59",
+        "manifest_status": "snapshot"
+      },
+      "analysis_funnel_overview.csv": {
+        "exists": true,
+        "sha256": "0dcf3ad0edfa860b37e880c0b6a7f44830e2ceaca4716572be0d1836f85a0068",
+        "manifest_status": "snapshot"
+      },
+      "analysis_funnel_user.csv": {
+        "exists": true,
+        "sha256": "6370c84c2beda43d92e99d57f3c41f9822340f23cb380aa9c52a81243e6dc4a3",
+        "manifest_status": "snapshot"
+      },
+      "analysis_metrics_daily.csv": {
+        "exists": true,
+        "sha256": "ed13367270d56f86d6af194b54b8f60468dd68cbab823ef5f66eaf1ee224b592",
+        "manifest_status": "snapshot"
+      },
+      "analysis_metrics_overview.csv": {
+        "exists": true,
+        "sha256": "b6975f2dd75e62eaa073b4713ad0ae1ea286a710cbe6420c6454ed32d9aa639c",
+        "manifest_status": "snapshot"
+      },
+      "analysis_rfm_segment_summary.csv": {
+        "exists": true,
+        "sha256": "1e117c8baed1b8d216edf0e458a1313c98e6afe96d959278348e224ba1b70bf2",
+        "manifest_status": "snapshot"
+      },
+      "churn_high_risk_users.csv": {
+        "exists": true,
+        "sha256": "7cdea77249c479b1d076443df3e455c602da260dce338d09811b29a2f51cbb5f",
+        "manifest_status": "snapshot"
+      }
+    }
+  },
+  "case": {
+    "id": "Q13",
+    "question": "订单补录已经被证实了吗？现有证据是什么？",
+    "status": "pass",
+    "checks": [
+      {
+        "category": "model_completion",
+        "status": "pass",
+        "detail": "模型独立完成检查"
+      },
+      {
+        "category": "answer_present",
+        "status": "pass",
+        "detail": "最终回答非空"
+      },
+      {
+        "category": "answer_values",
+        "status": "pass",
+        "detail": "范围内存在零成交日期，不能声称没有"
+      },
+      {
+        "category": "routing",
+        "status": "pass",
+        "detail": "所需工具均已调用"
+      },
+      {
+        "category": "date_parsing",
+        "status": "pass",
+        "detail": "expected={}, actual={}"
+      },
+      {
+        "category": "evidence",
+        "status": "pass",
+        "detail": "引用存在，且包含相应结构化数据源"
+      },
+      {
+        "category": "numeric_consistency",
+        "status": "pass",
+        "detail": "工具数值、行数与独立读取的 CSV 一致"
+      },
+      {
+        "category": "attribution_boundaries",
+        "status": "pass",
+        "detail": "异常须保留待核实边界，不能确认补录或活动因果"
+      }
+    ],
+    "response": {
+      "answer": "**订单补录尚未被证实，目前仍是待验证假设。** 现有数据质量核查结论为“需人工复核”。\n\n在 2019-10-01 至 2019-11-30 的核查范围内，以下 3 天被质量规则标记。\n\n| 日期 | 总事件数 | 活跃用户数 | 购买事件数 | 购买用户数 | GMV | 质量标记 |\n|---|---:|---:|---:|---:|---:|---|\n| 2019-11-15 | 63,780 | 3,861 | 0 | 0 | 0.00 | 疑似购买事件缺失 |\n| 2019-11-16 | 65,404 | 4,963 | 732 | 492 | 228,894.47 | 疑似购买尖峰 |\n| 2019-11-17 | 64,160 | 4,980 | 1,800 | 1,143 | 546,957.47 | 疑似购买尖峰 |\n\n表中数值为质量快照按日返回的原始汇总。购买事件数、购买用户数分别沿用快照中的事件计数和用户计数口径，GMV 沿用快照金额口径。本次结果未提供更详细的去重、退款处理及币种说明。\n\n现有证据支持“购买数据存在异常、需要复核”的判断。2019-11-15 仍有事件和活跃用户记录，但购买事件数为 0，随后两天出现疑似购买尖峰。该时间分布使补录或延迟写入成为可能的解释，**活动增长也仍是待验证假设**。\n\n要确认补录，还缺少订单流水与采集日志的核对结果，包括订单实际成交时间、事件产生时间、入库时间，以及补录任务的执行记录。目前核查结果没有提供这些验证证据，因此尚无法确认后两天的购买记录是否包含前一天补入的数据。",
+      "mode": "llm",
+      "query": {},
+      "tool_trace": [
+        "get_data_quality"
+      ],
+      "evidence": [
+        {
+          "path": "reports/sql_outputs/analysis_data_quality_daily.csv",
+          "detail": "结构化结果快照",
+          "status": "snapshot",
+          "generated_at": "2026-12-06T09:50:50+00:00",
+          "metric_version": "strict-funnel-v2"
+        }
+      ],
+      "results": [
+        {
+          "tool": "get_data_quality",
+          "arguments": {},
+          "result": {
+            "status": "snapshot",
+            "snapshot": {
+              "generated_at": "2026-12-06T09:50:50+00:00",
+              "metric_version": "strict-funnel-v2",
+              "status": "snapshot",
+              "files": {
+                "analysis_data_quality_daily.csv": {
+                  "status": "snapshot",
+                  "generated_at": "2026-12-06T09:50:50+00:00",
+                  "metric_version": "strict-funnel-v2",
+                  "row_count": 61,
+                  "sha256": "60c0ad16faad0d0808a77c22c3485530b407f81bd0627979a2a7392d6b2abb59",
+                  "columns": [
+                    "dt",
+                    "events",
+                    "active_users",
+                    "purchase_events",
+                    "purchase_users",
+                    "gmv",
+                    "orders",
+                    "aov",
+                    "quality_status",
+                    "review_window"
+                  ],
+                  "sources": [
+                    "sample_csv"
+                  ]
+                }
+              }
+            },
+            "warning": "",
+            "evidence": [
+              {
+                "path": "reports/sql_outputs/analysis_data_quality_daily.csv",
+                "detail": "结构化结果快照",
+                "status": "snapshot",
+                "generated_at": "2026-12-06T09:50:50+00:00",
+                "metric_version": "strict-funnel-v2"
+              }
+            ],
+            "query": {},
+            "daily_snapshot": [
+              {
+                "dt": "2019-10-01",
+                "events": 12920,
+                "active_users": 1919,
+                "purchase_events": 199,
+                "purchase_users": 140,
+                "gmv": 67297.18,
+                "orders": 160,
+                "aov": 420.61,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-02",
+                "events": 11920,
+                "active_users": 1832,
+                "purchase_events": 217,
+                "purchase_users": 157,
+                "gmv": 70565.18,
+                "orders": 180,
+                "aov": 392.03,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-03",
+                "events": 11377,
+                "active_users": 1724,
+                "purchase_events": 195,
+                "purchase_users": 137,
+                "gmv": 63570.74,
+                "orders": 169,
+                "aov": 376.16,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-04",
+                "events": 14059,
+                "active_users": 2106,
+                "purchase_events": 283,
+                "purchase_users": 189,
+                "gmv": 91994.67,
+                "orders": 232,
+                "aov": 396.53,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-05",
+                "events": 13574,
+                "active_users": 2003,
+                "purchase_events": 293,
+                "purchase_users": 194,
+                "gmv": 83370.71,
+                "orders": 242,
+                "aov": 344.51,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-06",
+                "events": 12936,
+                "active_users": 1946,
+                "purchase_events": 247,
+                "purchase_users": 183,
+                "gmv": 73567.99,
+                "orders": 215,
+                "aov": 342.18,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-07",
+                "events": 12175,
+                "active_users": 1856,
+                "purchase_events": 219,
+                "purchase_users": 163,
+                "gmv": 70410.96,
+                "orders": 199,
+                "aov": 353.82,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-08",
+                "events": 13209,
+                "active_users": 2218,
+                "purchase_events": 211,
+                "purchase_users": 154,
+                "gmv": 70908.13,
+                "orders": 182,
+                "aov": 389.61,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-09",
+                "events": 13650,
+                "active_users": 2101,
+                "purchase_events": 216,
+                "purchase_users": 166,
+                "gmv": 68789.8,
+                "orders": 185,
+                "aov": 371.84,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-10",
+                "events": 12894,
+                "active_users": 2032,
+                "purchase_events": 212,
+                "purchase_users": 155,
+                "gmv": 62821.78,
+                "orders": 184,
+                "aov": 341.42,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-11",
+                "events": 14537,
+                "active_users": 2226,
+                "purchase_events": 277,
+                "purchase_users": 186,
+                "gmv": 66436.21,
+                "orders": 232,
+                "aov": 286.36,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-12",
+                "events": 15495,
+                "active_users": 2189,
+                "purchase_events": 248,
+                "purchase_users": 188,
+                "gmv": 61445.74,
+                "orders": 215,
+                "aov": 285.79,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-13",
+                "events": 17158,
+                "active_users": 2283,
+                "purchase_events": 294,
+                "purchase_users": 204,
+                "gmv": 79427.36,
+                "orders": 241,
+                "aov": 329.57,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-14",
+                "events": 14645,
+                "active_users": 2117,
+                "purchase_events": 259,
+                "purchase_users": 183,
+                "gmv": 84934.79,
+                "orders": 225,
+                "aov": 377.49,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-15",
+                "events": 16087,
+                "active_users": 2306,
+                "purchase_events": 263,
+                "purchase_users": 190,
+                "gmv": 83151.24,
+                "orders": 232,
+                "aov": 358.41,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-16",
+                "events": 15551,
+                "active_users": 2299,
+                "purchase_events": 330,
+                "purchase_users": 241,
+                "gmv": 97834.62,
+                "orders": 287,
+                "aov": 340.89,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-17",
+                "events": 13518,
+                "active_users": 2097,
+                "purchase_events": 291,
+                "purchase_users": 205,
+                "gmv": 84526.11,
+                "orders": 257,
+                "aov": 328.9,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-18",
+                "events": 14891,
+                "active_users": 2278,
+                "purchase_events": 272,
+                "purchase_users": 207,
+                "gmv": 78210.88,
+                "orders": 246,
+                "aov": 317.93,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-19",
+                "events": 14377,
+                "active_users": 2222,
+                "purchase_events": 259,
+                "purchase_users": 198,
+                "gmv": 75206.58,
+                "orders": 228,
+                "aov": 329.85,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-20",
+                "events": 15708,
+                "active_users": 2417,
+                "purchase_events": 268,
+                "purchase_users": 197,
+                "gmv": 69275.88,
+                "orders": 232,
+                "aov": 298.6,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-21",
+                "events": 14647,
+                "active_users": 2344,
+                "purchase_events": 250,
+                "purchase_users": 187,
+                "gmv": 77921.47,
+                "orders": 206,
+                "aov": 378.26,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-22",
+                "events": 14658,
+                "active_users": 2310,
+                "purchase_events": 299,
+                "purchase_users": 223,
+                "gmv": 88824.59,
+                "orders": 258,
+                "aov": 344.28,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-23",
+                "events": 15069,
+                "active_users": 2285,
+                "purchase_events": 232,
+                "purchase_users": 168,
+                "gmv": 79579.78,
+                "orders": 202,
+                "aov": 393.96,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-24",
+                "events": 13910,
+                "active_users": 2117,
+                "purchase_events": 262,
+                "purchase_users": 170,
+                "gmv": 80311.12,
+                "orders": 206,
+                "aov": 389.86,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-25",
+                "events": 15841,
+                "active_users": 2289,
+                "purchase_events": 268,
+                "purchase_users": 190,
+                "gmv": 81596.73,
+                "orders": 230,
+                "aov": 354.77,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-26",
+                "events": 14195,
+                "active_users": 2040,
+                "purchase_events": 241,
+                "purchase_users": 160,
+                "gmv": 77631.33,
+                "orders": 197,
+                "aov": 394.07,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-27",
+                "events": 14451,
+                "active_users": 2055,
+                "purchase_events": 265,
+                "purchase_users": 187,
+                "gmv": 75024.54,
+                "orders": 220,
+                "aov": 341.02,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-28",
+                "events": 12950,
+                "active_users": 1952,
+                "purchase_events": 202,
+                "purchase_users": 151,
+                "gmv": 71960.04,
+                "orders": 172,
+                "aov": 418.37,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-29",
+                "events": 11949,
+                "active_users": 1905,
+                "purchase_events": 192,
+                "purchase_users": 154,
+                "gmv": 50151.53,
+                "orders": 168,
+                "aov": 298.52,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-30",
+                "events": 12060,
+                "active_users": 1894,
+                "purchase_events": 185,
+                "purchase_users": 143,
+                "gmv": 54651.5,
+                "orders": 160,
+                "aov": 341.57,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-10-31",
+                "events": 12104,
+                "active_users": 1964,
+                "purchase_events": 223,
+                "purchase_users": 165,
+                "gmv": 69824.17,
+                "orders": 186,
+                "aov": 375.4,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-01",
+                "events": 14439,
+                "active_users": 2212,
+                "purchase_events": 230,
+                "purchase_users": 157,
+                "gmv": 70618.3,
+                "orders": 185,
+                "aov": 381.72,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-02",
+                "events": 16052,
+                "active_users": 2366,
+                "purchase_events": 264,
+                "purchase_users": 172,
+                "gmv": 72021.35,
+                "orders": 209,
+                "aov": 344.6,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-03",
+                "events": 15655,
+                "active_users": 2468,
+                "purchase_events": 277,
+                "purchase_users": 187,
+                "gmv": 78597.1,
+                "orders": 226,
+                "aov": 347.77,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-04",
+                "events": 17576,
+                "active_users": 2749,
+                "purchase_events": 267,
+                "purchase_users": 197,
+                "gmv": 84595.63,
+                "orders": 235,
+                "aov": 359.98,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-05",
+                "events": 17133,
+                "active_users": 2633,
+                "purchase_events": 256,
+                "purchase_users": 192,
+                "gmv": 69539.61,
+                "orders": 223,
+                "aov": 311.84,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-06",
+                "events": 17062,
+                "active_users": 2578,
+                "purchase_events": 310,
+                "purchase_users": 202,
+                "gmv": 97033.62,
+                "orders": 251,
+                "aov": 386.59,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-07",
+                "events": 19408,
+                "active_users": 2783,
+                "purchase_events": 293,
+                "purchase_users": 199,
+                "gmv": 85671.15,
+                "orders": 252,
+                "aov": 339.96,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-08",
+                "events": 18656,
+                "active_users": 2835,
+                "purchase_events": 288,
+                "purchase_users": 196,
+                "gmv": 95942.83,
+                "orders": 235,
+                "aov": 408.27,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-09",
+                "events": 19257,
+                "active_users": 2703,
+                "purchase_events": 222,
+                "purchase_users": 164,
+                "gmv": 68586.1,
+                "orders": 191,
+                "aov": 359.09,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-10",
+                "events": 19038,
+                "active_users": 2670,
+                "purchase_events": 229,
+                "purchase_users": 165,
+                "gmv": 75876.18,
+                "orders": 197,
+                "aov": 385.16,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-11",
+                "events": 19353,
+                "active_users": 2984,
+                "purchase_events": 249,
+                "purchase_users": 175,
+                "gmv": 81731.82,
+                "orders": 196,
+                "aov": 417,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-12",
+                "events": 18558,
+                "active_users": 2840,
+                "purchase_events": 265,
+                "purchase_users": 184,
+                "gmv": 84237.29,
+                "orders": 222,
+                "aov": 379.45,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-13",
+                "events": 19814,
+                "active_users": 2869,
+                "purchase_events": 232,
+                "purchase_users": 171,
+                "gmv": 81417.64,
+                "orders": 204,
+                "aov": 399.11,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-14",
+                "events": 30282,
+                "active_users": 3079,
+                "purchase_events": 282,
+                "purchase_users": 187,
+                "gmv": 90296.79,
+                "orders": 227,
+                "aov": 397.78,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-15",
+                "events": 63780,
+                "active_users": 3861,
+                "purchase_events": 0,
+                "purchase_users": 0,
+                "gmv": 0,
+                "orders": 0,
+                "aov": null,
+                "quality_status": "purchase_events_missing_suspected",
+                "review_window": "polluted_window_manual_review"
+              },
+              {
+                "dt": "2019-11-16",
+                "events": 65404,
+                "active_users": 4963,
+                "purchase_events": 732,
+                "purchase_users": 492,
+                "gmv": 228894.47,
+                "orders": 617,
+                "aov": 370.98,
+                "quality_status": "purchase_spike_suspected",
+                "review_window": "polluted_window_manual_review"
+              },
+              {
+                "dt": "2019-11-17",
+                "events": 64160,
+                "active_users": 4980,
+                "purchase_events": 1800,
+                "purchase_users": 1143,
+                "gmv": 546957.47,
+                "orders": 1523,
+                "aov": 359.13,
+                "quality_status": "purchase_spike_suspected",
+                "review_window": "polluted_window_manual_review"
+              },
+              {
+                "dt": "2019-11-18",
+                "events": 20764,
+                "active_users": 3144,
+                "purchase_events": 253,
+                "purchase_users": 181,
+                "gmv": 77302.4,
+                "orders": 214,
+                "aov": 361.23,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-19",
+                "events": 16781,
+                "active_users": 2850,
+                "purchase_events": 245,
+                "purchase_users": 182,
+                "gmv": 69129.23,
+                "orders": 209,
+                "aov": 330.76,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-20",
+                "events": 16410,
+                "active_users": 2937,
+                "purchase_events": 265,
+                "purchase_users": 187,
+                "gmv": 78629.02,
+                "orders": 214,
+                "aov": 367.43,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-21",
+                "events": 15642,
+                "active_users": 2704,
+                "purchase_events": 238,
+                "purchase_users": 173,
+                "gmv": 69244.26,
+                "orders": 197,
+                "aov": 351.49,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-22",
+                "events": 15665,
+                "active_users": 2611,
+                "purchase_events": 285,
+                "purchase_users": 179,
+                "gmv": 90897.95,
+                "orders": 216,
+                "aov": 420.82,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-23",
+                "events": 16106,
+                "active_users": 2546,
+                "purchase_events": 237,
+                "purchase_users": 159,
+                "gmv": 72448.28,
+                "orders": 192,
+                "aov": 377.33,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-24",
+                "events": 15944,
+                "active_users": 2491,
+                "purchase_events": 277,
+                "purchase_users": 181,
+                "gmv": 64752.45,
+                "orders": 212,
+                "aov": 305.44,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-25",
+                "events": 15303,
+                "active_users": 2624,
+                "purchase_events": 209,
+                "purchase_users": 177,
+                "gmv": 57281.81,
+                "orders": 191,
+                "aov": 299.9,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-26",
+                "events": 16363,
+                "active_users": 2550,
+                "purchase_events": 245,
+                "purchase_users": 164,
+                "gmv": 67276.58,
+                "orders": 199,
+                "aov": 338.07,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-27",
+                "events": 15579,
+                "active_users": 2548,
+                "purchase_events": 239,
+                "purchase_users": 168,
+                "gmv": 58729.94,
+                "orders": 193,
+                "aov": 304.3,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-28",
+                "events": 17445,
+                "active_users": 2588,
+                "purchase_events": 255,
+                "purchase_users": 187,
+                "gmv": 72017.48,
+                "orders": 212,
+                "aov": 339.71,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-29",
+                "events": 19244,
+                "active_users": 2846,
+                "purchase_events": 301,
+                "purchase_users": 218,
+                "gmv": 90220.07,
+                "orders": 259,
+                "aov": 348.34,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              },
+              {
+                "dt": "2019-11-30",
+                "events": 18662,
+                "active_users": 2607,
+                "purchase_events": 273,
+                "purchase_users": 199,
+                "gmv": 81297.91,
+                "orders": 235,
+                "aov": 345.95,
+                "quality_status": "normal",
+                "review_window": "not_flagged"
+              }
+            ],
+            "assessment": "manual_review",
+            "flagged_dates": [
+              "2019-11-15",
+              "2019-11-16",
+              "2019-11-17"
+            ],
+            "window": "2019-10-01 to 2019-11-30",
+            "conclusion": "所查范围有 3 天被质量规则标记，购买事件缺失或尖峰待复核；补录、延迟写入或活动增长均需订单流水和采集日志核对，补录仍是待验证假设。",
+            "recommended_action": "对标记日期核对订单流水和采集日志；人工复核前不直接用异常单日 GMV/转化率推断经营增长。"
+          }
+        }
+      ],
+      "workflow": [
+        {
+          "node": "plan",
+          "round": 1,
+          "ms": 4453,
+          "tokens": 5387
+        },
+        {
+          "node": "tool",
+          "name": "get_data_quality",
+          "status": "snapshot",
+          "ms": 16
+        },
+        {
+          "node": "review",
+          "round": 2,
+          "ms": 45312,
+          "tokens": 6345
+        },
+        {
+          "node": "verify",
+          "status": "pass"
+        }
+      ],
+      "tokens": 11732
+    }
+  }
+}

@@ -1,4 +1,6 @@
-# Agent and deterministic evaluation use only the Python standard library.
+langgraph==1.2.11
+python-dotenv>=0.21,<2
+sqlglot==30.40.0
 # SQL rebuild/export requires PyMySQL; generated report plots use matplotlib.
 PyMySQL==1.2.4
 filelock==3.13.1

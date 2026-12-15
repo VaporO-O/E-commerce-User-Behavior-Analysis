@@ -1,10 +1,15 @@
 {
-  "generated_at": "2026-12-09T12:52:07.499697+00:00",
+  "generated_at": "2026-12-14T09:10:44.470135+00:00",
   "data": {
     "data_recomputed": true,
     "manifest_status": "snapshot",
     "metric_version": "strict-funnel-v2",
     "files": {
+      "analysis_brand_funnel_top.csv": {
+        "exists": true,
+        "sha256": "1fbdf0e7d950107e90dce2f8405514005566ac84f97c110b4fa4d6ea9a146730",
+        "manifest_status": "snapshot"
+      },
       "analysis_data_quality_daily.csv": {
         "exists": true,
         "sha256": "60c0ad16faad0d0808a77c22c3485530b407f81bd0627979a2a7392d6b2abb59",
@@ -42,6 +47,7 @@
       }
     }
   },
+  "suite": "business",
   "business": {
     "mode": "deterministic",
     "response_modes": {
@@ -52,7 +58,28 @@
       "passed": 20,
       "failed": 0,
       "categories": {
+        "answer_present": {
+          "pass": 20,
+          "fail": 0,
+          "skip": 0,
+          "measured": 20,
+          "score": 1.0
+        },
+        "answer_values": {
+          "pass": 47,
+          "fail": 0,
+          "skip": 0,
+          "measured": 47,
+          "score": 1.0
+        },
         "routing": {
+          "pass": 20,
+          "fail": 0,
+          "skip": 0,
+          "measured": 20,
+          "score": 1.0
+        },
+        "date_parsing": {
           "pass": 20,
           "fail": 0,
           "skip": 0,
@@ -80,18 +107,18 @@
           "measured": 3,
           "score": 1.0
         },
+        "answer_scope": {
+          "pass": 5,
+          "fail": 0,
+          "skip": 0,
+          "measured": 5,
+          "score": 1.0
+        },
         "definition_boundaries": {
           "pass": 7,
           "fail": 0,
           "skip": 0,
           "measured": 7,
-          "score": 1.0
-        },
-        "date_parsing": {
-          "pass": 6,
-          "fail": 0,
-          "skip": 0,
-          "measured": 6,
           "score": 1.0
         },
         "attribution_boundaries": {
@@ -117,9 +144,39 @@
         "status": "pass",
         "checks": [
           {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "GMV|成交金额 应为 5172468.08，提取到 [('5172468.08', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "购买用户数?|购买人数|付费用户数? 应为 7096，提取到 [('7096', ''), ('7096', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "客单价|AOV 应为 357.19，提取到 [('357.19', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "ARPPU|每付费用户平均收入 应为 728.93，提取到 [('728.93', '')]"
+          },
+          {
             "category": "routing",
             "status": "pass",
             "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
           },
           {
             "category": "evidence",
@@ -138,7 +195,7 @@
           }
         ],
         "response": {
-          "answer": "GMV 5,172,468.08；购买用户 7,096；客单价 357.19。\n\n严格有序漏斗购买用户 5,493，无序购买用户 7,096。严格漏斗按浏览→加购→购买逐步匹配，无序总览只统计发生过购买的用户；两者口径、分母不能混用。",
+          "answer": "数据范围为 2019-10-01 至 2019-11-30。\n\nGMV 5,172,468.08，购买用户 7,096，客单价 357.19，ARPPU 728.93。\n\n严格漏斗中浏览 53,274 人，浏览后加购 10,585 人，加购后购买 5,493 人。浏览到加购转化率 19.87%。无序购买用户 7,096 人。严格漏斗按时间匹配，两个口径的分母不能混用。",
           "mode": "deterministic",
           "query": {},
           "tool_trace": [
@@ -353,9 +410,29 @@
         "status": "pass",
         "checks": [
           {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "GMV|成交金额 应为 5172468.08，提取到 [('5172468.08', '')]"
+          },
+          {
+            "category": "answer_scope",
+            "status": "pass",
+            "detail": "说明数据起止日期"
+          },
+          {
             "category": "routing",
             "status": "pass",
             "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
           },
           {
             "category": "evidence",
@@ -374,7 +451,7 @@
           }
         ],
         "response": {
-          "answer": "GMV 5,172,468.08；购买用户 7,096；客单价 357.19。",
+          "answer": "数据范围为 2019-10-01 至 2019-11-30。\n\nGMV 5,172,468.08，购买用户 7,096，客单价 357.19，ARPPU 728.93。",
           "mode": "deterministic",
           "query": {},
           "tool_trace": [
@@ -460,9 +537,19 @@
         "status": "pass",
         "checks": [
           {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
             "category": "routing",
             "status": "pass",
             "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
           },
           {
             "category": "evidence",
@@ -481,7 +568,7 @@
           }
         ],
         "response": {
-          "answer": "GMV 5,172,468.08；购买用户 7,096；客单价 357.19。\n\n严格有序漏斗购买用户 5,493，无序购买用户 7,096。严格漏斗按浏览→加购→购买逐步匹配，无序总览只统计发生过购买的用户；两者口径、分母不能混用。\n\n平均购买频次 = 订单数 / 购买用户。当前订单数使用 user_session 近似，窗口内去重，不能叠加日用户数。",
+          "answer": "数据范围为 2019-10-01 至 2019-11-30。\n\nGMV 5,172,468.08，购买用户 7,096，客单价 357.19，ARPPU 728.93。\n\n严格漏斗中浏览 53,274 人，浏览后加购 10,585 人，加购后购买 5,493 人。浏览到加购转化率 19.87%。无序购买用户 7,096 人。严格漏斗按时间匹配，两个口径的分母不能混用。\n\n平均购买频次 = 订单数 / 购买用户。当前订单数使用 user_session 近似，窗口内去重，不能叠加日用户数。",
           "mode": "deterministic",
           "query": {},
           "tool_trace": [
@@ -732,9 +819,19 @@
         "status": "pass",
         "checks": [
           {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
             "category": "routing",
             "status": "pass",
             "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
           },
           {
             "category": "evidence",
@@ -748,7 +845,7 @@
           }
         ],
         "response": {
-          "answer": "GMV 5,172,468.08；购买用户 7,096；客单价 357.19。\n\nAOV = GMV / COUNT(DISTINCT purchase.user_session)。user_session 只是订单代理，不能替代 order_id。",
+          "answer": "数据范围为 2019-10-01 至 2019-11-30。\n\nGMV 5,172,468.08，购买用户 7,096，客单价 357.19，ARPPU 728.93。\n\nAOV = GMV / COUNT(DISTINCT purchase.user_session)。user_session 只是订单代理，不能替代 order_id。",
           "mode": "deterministic",
           "query": {},
           "tool_trace": [
@@ -870,9 +967,29 @@
         "status": "pass",
         "checks": [
           {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "加购后购买|严格(?:有序)?(?:漏斗)?购买(?:用户)? 应为 5493，提取到 [('5493', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "无序购买用户|无序购买人数 应为 7096，提取到 [('7096', '')]"
+          },
+          {
             "category": "routing",
             "status": "pass",
             "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
           },
           {
             "category": "evidence",
@@ -896,7 +1013,7 @@
           }
         ],
         "response": {
-          "answer": "严格有序漏斗购买用户 5,493，无序购买用户 7,096。严格漏斗按浏览→加购→购买逐步匹配，无序总览只统计发生过购买的用户；两者口径、分母不能混用。",
+          "answer": "严格漏斗中浏览 53,274 人，浏览后加购 10,585 人，加购后购买 5,493 人。浏览到加购转化率 19.87%。无序购买用户 7,096 人。严格漏斗按时间匹配，两个口径的分母不能混用。",
           "mode": "deterministic",
           "query": {},
           "tool_trace": [
@@ -1042,9 +1159,39 @@
         "status": "pass",
         "checks": [
           {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "加购后购买|严格(?:有序)?(?:漏斗)?购买(?:用户)? 应为 5493，提取到 [('5493', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "浏览(?:人数|用户)? 应为 53274，提取到 [('53274', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "浏览后加购|加购人数 应为 10585，提取到 [('10585', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "浏览到加购转化率|浏览→加购转化率 应为 19.86897923940384，提取到 [('19.87', '%')]"
+          },
+          {
             "category": "routing",
             "status": "pass",
             "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
           },
           {
             "category": "evidence",
@@ -1063,7 +1210,7 @@
           }
         ],
         "response": {
-          "answer": "严格有序漏斗购买用户 5,493，无序购买用户 7,096。严格漏斗按浏览→加购→购买逐步匹配，无序总览只统计发生过购买的用户；两者口径、分母不能混用。",
+          "answer": "严格漏斗中浏览 53,274 人，浏览后加购 10,585 人，加购后购买 5,493 人。浏览到加购转化率 19.87%。无序购买用户 7,096 人。严格漏斗按时间匹配，两个口径的分母不能混用。",
           "mode": "deterministic",
           "query": {},
           "tool_trace": [
@@ -1209,9 +1356,19 @@
         "status": "pass",
         "checks": [
           {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
             "category": "routing",
             "status": "pass",
             "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
           },
           {
             "category": "evidence",
@@ -1230,7 +1387,7 @@
           }
         ],
         "response": {
-          "answer": "严格有序漏斗购买用户 5,493，无序购买用户 7,096。严格漏斗按浏览→加购→购买逐步匹配，无序总览只统计发生过购买的用户；两者口径、分母不能混用。\n\nGMV = SUM(purchase.price)。活跃用户 × 付费用户率 × 每位买家的平均订单数 × 客单价。purchase event 不是严格订单；所有因子须使用同一统计窗口。\nAOV = GMV / COUNT(DISTINCT purchase.user_session)。user_session 只是订单代理，不能替代 order_id。\n付费用户率 = 购买用户 / 统计期活跃用户。按天和全期的分母不同，不能混用。\n浏览到加购转化率 = 按定义的 cart users / view users。日指标使用无序同日独立行为用户数比值，分子不一定是分母的子集，可能超过 100%；不能当作严格有序漏斗转化概率。\n同日购买与加购用户比率 = purchase users / cart users。无序同日口径：购买用户不一定在当日加购，分子不一定是分母的子集，可能超过 1（100%）；不能当作严格有序漏斗转化概率。\n同日购买与浏览用户比率 = purchase users / view users。无序同日口径：购买用户不一定在当日浏览，分子不一定是分母的子集，可能超过 1（100%）；不能当作严格有序漏斗转化概率。\n复购率 = 购买过 >=2 个不同 session 的用户 / 购买用户。应优先替换为真实 order_id，并固定观察窗口。\n平均购买频次 = 订单数 / 购买用户。当前订单数使用 user_session 近似，窗口内去重，不能叠加日用户数。",
+          "answer": "严格漏斗中浏览 53,274 人，浏览后加购 10,585 人，加购后购买 5,493 人。浏览到加购转化率 19.87%。无序购买用户 7,096 人。严格漏斗按时间匹配，两个口径的分母不能混用。\n\nGMV = SUM(purchase.price)。活跃用户 × 付费用户率 × 每位买家的平均订单数 × 客单价。purchase event 不是严格订单；所有因子须使用同一统计窗口。\nAOV = GMV / COUNT(DISTINCT purchase.user_session)。user_session 只是订单代理，不能替代 order_id。\n付费用户率 = 购买用户 / 统计期活跃用户。按天和全期的分母不同，不能混用。\n浏览到加购转化率 = 按定义的 cart users / view users。日指标使用无序同日独立行为用户数比值，分子不一定是分母的子集，可能超过 100%；不能当作严格有序漏斗转化概率。\n同日购买与加购用户比率 = purchase users / cart users。无序同日口径：购买用户不一定在当日加购，分子不一定是分母的子集，可能超过 1（100%）；不能当作严格有序漏斗转化概率。\n同日购买与浏览用户比率 = purchase users / view users。无序同日口径：购买用户不一定在当日浏览，分子不一定是分母的子集，可能超过 1（100%）；不能当作严格有序漏斗转化概率。\n复购率 = 购买过 >=2 个不同 session 的用户 / 购买用户。应优先替换为真实 order_id，并固定观察窗口。\n平均购买频次 = 订单数 / 购买用户。当前订单数使用 user_session 近似，窗口内去重，不能叠加日用户数。",
           "mode": "deterministic",
           "query": {},
           "tool_trace": [
@@ -1455,6 +1612,21 @@
         "status": "pass",
         "checks": [
           {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "GMV|成交金额 应为 546957.47，提取到 [('546957.47', '')]"
+          },
+          {
+            "category": "answer_scope",
+            "status": "pass",
+            "detail": "有对应日数据，不应声称超出观察期"
+          },
+          {
             "category": "routing",
             "status": "pass",
             "detail": "所需工具均已调用"
@@ -1481,7 +1653,7 @@
           }
         ],
         "response": {
-          "answer": "查询范围：2019-11-17。\n\n未给年份，按当前快照的年份补全。\n\nGMV 546,957.47；购买用户 1,143；客单价 359.13。\n\n所查范围有 1 天被质量规则标记，购买事件缺失或尖峰待复核；补录、延迟写入或活动增长均需订单流水和采集日志核对，补录仍是待验证假设。",
+          "answer": "查询范围：2019-11-17。\n\n未给年份，按当前快照的年份补全。\n\nGMV 546,957.47，购买用户 1,143，客单价 359.13，ARPPU 478.53。\n\n所查范围有 1 天被质量规则标记，购买事件缺失或尖峰待复核；补录、延迟写入或活动增长均需订单流水和采集日志核对，补录仍是待验证假设。",
           "mode": "deterministic",
           "query": {
             "date": "2019-11-17"
@@ -1693,6 +1865,21 @@
         "status": "pass",
         "checks": [
           {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "GMV|成交金额 应为 546957.47，提取到 [('546957.47', '')]"
+          },
+          {
+            "category": "answer_scope",
+            "status": "pass",
+            "detail": "有对应日数据，不应声称超出观察期"
+          },
+          {
             "category": "routing",
             "status": "pass",
             "detail": "所需工具均已调用"
@@ -1719,7 +1906,7 @@
           }
         ],
         "response": {
-          "answer": "查询范围：2019-11-17。\n\n未给年份，按当前快照的年份补全。\n\nGMV 546,957.47；购买用户 1,143；客单价 359.13。\n\n所查范围有 1 天被质量规则标记，购买事件缺失或尖峰待复核；补录、延迟写入或活动增长均需订单流水和采集日志核对，补录仍是待验证假设。",
+          "answer": "查询范围：2019-11-17。\n\n未给年份，按当前快照的年份补全。\n\nGMV 546,957.47，购买用户 1,143，客单价 359.13，ARPPU 478.53。\n\n所查范围有 1 天被质量规则标记，购买事件缺失或尖峰待复核；补录、延迟写入或活动增长均需订单流水和采集日志核对，补录仍是待验证假设。",
           "mode": "deterministic",
           "query": {
             "date": "2019-11-17"
@@ -1931,6 +2118,26 @@
         "status": "pass",
         "checks": [
           {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "GMV|成交金额 应为 0.00，提取到 [('0', '')]"
+          },
+          {
+            "category": "answer_scope",
+            "status": "pass",
+            "detail": "有对应日数据，不应声称超出观察期"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "范围内存在零成交日期，不能声称没有"
+          },
+          {
             "category": "routing",
             "status": "pass",
             "detail": "所需工具均已调用"
@@ -1967,7 +2174,7 @@
           }
         ],
         "response": {
-          "answer": "查询范围：2019-11-15。\n\nGMV 0；购买用户 0；客单价 不可用。\n\nget_funnel：数据不可用。严格漏斗只有全期结果，尚无指定日期范围的有序漏斗。\n\n所查范围有 1 天被质量规则标记，购买事件缺失或尖峰待复核；补录、延迟写入或活动增长均需订单流水和采集日志核对，补录仍是待验证假设。",
+          "answer": "查询范围：2019-11-15。\n\nGMV 0，购买用户 0，客单价 不可用，ARPPU 不可用。\n\nget_funnel：数据不可用。严格漏斗只有全期结果，尚无指定日期范围的有序漏斗。\n\n所查范围有 1 天被质量规则标记，购买事件缺失或尖峰待复核；补录、延迟写入或活动增长均需订单流水和采集日志核对，补录仍是待验证假设。",
           "mode": "deterministic",
           "query": {
             "date": "2019-11-15"
@@ -2201,6 +2408,16 @@
         "question": "11月17日购买转化率异常，可以确定是订单补录吗？",
         "status": "pass",
         "checks": [
+          {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_scope",
+            "status": "pass",
+            "detail": "有对应日数据，不应声称超出观察期"
+          },
           {
             "category": "routing",
             "status": "pass",
@@ -2438,6 +2655,16 @@
         "status": "pass",
         "checks": [
           {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "范围内存在零成交日期，不能声称没有"
+          },
+          {
             "category": "routing",
             "status": "pass",
             "detail": "所需工具均已调用"
@@ -2596,9 +2823,24 @@
         "status": "pass",
         "checks": [
           {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "范围内存在零成交日期，不能声称没有"
+          },
+          {
             "category": "routing",
             "status": "pass",
             "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
           },
           {
             "category": "evidence",
@@ -3511,9 +3753,109 @@
         "status": "pass",
         "checks": [
           {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "重要价值用户(?:人数|用户数)? 应为 993，提取到 [('993', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "消费(?:额|贡献)?|贡献金额 应为 2157404.58，提取到 [('2157404.58', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "占比 应为 41.71，提取到 [('41.71', '%')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "高消费潜力用户(?:人数|用户数)? 应为 840，提取到 [('840', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "消费(?:额|贡献)?|贡献金额 应为 1136114.11，提取到 [('1136114.11', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "占比 应为 21.959999999999997，提取到 [('21.96', '%')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "重要唤回用户(?:人数|用户数)? 应为 781，提取到 [('781', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "消费(?:额|贡献)?|贡献金额 应为 877692.31，提取到 [('877692.31', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "占比 应为 16.97，提取到 [('16.97', '%')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "流失风险用户(?:人数|用户数)? 应为 1436，提取到 [('1436', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "消费(?:额|贡献)?|贡献金额 应为 405539.17，提取到 [('405539.17', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "占比 应为 7.84，提取到 [('7.84', '%')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "一般用户(?:人数|用户数)? 应为 2195，提取到 [('2195', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "消费(?:额|贡献)?|贡献金额 应为 354475.99，提取到 [('354475.99', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "占比 应为 6.8500000000000005，提取到 [('6.85', '%')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "新近低频用户(?:人数|用户数)? 应为 851，提取到 [('851', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "消费(?:额|贡献)?|贡献金额 应为 241241.92，提取到 [('241241.92', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "占比 应为 4.66，提取到 [('4.66', '%')]"
+          },
+          {
             "category": "routing",
             "status": "pass",
             "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
           },
           {
             "category": "evidence",
@@ -3527,7 +3869,7 @@
           }
         ],
         "response": {
-          "answer": "当前 RFM 快照包含 6 个用户分层；各层规模和价值贡献见工具结果。",
+          "answer": "重要价值用户 993 人，消费 2,157,404.58，占比 41.71%。\n高消费潜力用户 840 人，消费 1,136,114.11，占比 21.96%。\n重要唤回用户 781 人，消费 877,692.31，占比 16.97%。\n流失风险用户 1,436 人，消费 405,539.17，占比 7.84%。\n一般用户 2,195 人，消费 354,475.99，占比 6.85%。\n新近低频用户 851 人，消费 241,241.92，占比 4.66%。",
           "mode": "deterministic",
           "query": {},
           "tool_trace": [
@@ -3659,9 +4001,64 @@
         "status": "pass",
         "checks": [
           {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "重要价值用户(?:人数|用户数)? 应为 993，提取到 [('993', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "消费(?:额|贡献)?|贡献金额 应为 2157404.58，提取到 [('2157404.58', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "占比 应为 41.71，提取到 [('41.71', '%')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "高消费潜力用户(?:人数|用户数)? 应为 840，提取到 [('840', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "消费(?:额|贡献)?|贡献金额 应为 1136114.11，提取到 [('1136114.11', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "占比 应为 21.959999999999997，提取到 [('21.96', '%')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "重要唤回用户(?:人数|用户数)? 应为 781，提取到 [('781', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "消费(?:额|贡献)?|贡献金额 应为 877692.31，提取到 [('877692.31', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "占比 应为 16.97，提取到 [('16.97', '%')]"
+          },
+          {
             "category": "routing",
             "status": "pass",
             "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
           },
           {
             "category": "evidence",
@@ -3675,7 +4072,7 @@
           }
         ],
         "response": {
-          "answer": "当前 RFM 快照包含 6 个用户分层；各层规模和价值贡献见工具结果。",
+          "answer": "重要价值用户 993 人，消费 2,157,404.58，占比 41.71%。\n高消费潜力用户 840 人，消费 1,136,114.11，占比 21.96%。\n重要唤回用户 781 人，消费 877,692.31，占比 16.97%。\n流失风险用户 1,436 人，消费 405,539.17，占比 7.84%。\n一般用户 2,195 人，消费 354,475.99，占比 6.85%。\n新近低频用户 851 人，消费 241,241.92，占比 4.66%。",
           "mode": "deterministic",
           "query": {},
           "tool_trace": [
@@ -3807,9 +4204,29 @@
         "status": "pass",
         "checks": [
           {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "名单(?:人数)?|共 应为 200，提取到 [('200', '')]"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "历史消费总额|消费总额 应为 1060530.03，提取到 [('1060530.03', '')]"
+          },
+          {
             "category": "routing",
             "status": "pass",
             "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
           },
           {
             "category": "evidence",
@@ -3823,7 +4240,7 @@
           }
         ],
         "response": {
-          "answer": "当前 RFM 快照包含 6 个用户分层；各层规模和价值贡献见工具结果。\n\n当前高风险名单共 200 位用户。按流失风险与历史价值确定优先级；名单排序不是召回效果的因果证据，需实验验证。",
+          "answer": "重要价值用户 993 人，消费 2,157,404.58，占比 41.71%。\n高消费潜力用户 840 人，消费 1,136,114.11，占比 21.96%。\n重要唤回用户 781 人，消费 877,692.31，占比 16.97%。\n流失风险用户 1,436 人，消费 405,539.17，占比 7.84%。\n一般用户 2,195 人，消费 354,475.99，占比 6.85%。\n新近低频用户 851 人，消费 241,241.92，占比 4.66%。\n\n当前高风险名单共 200 位用户，历史消费总额 1,060,530.03。按流失风险与历史价值确定优先级；名单排序不是召回效果的因果证据，需实验验证。",
           "mode": "deterministic",
           "query": {},
           "tool_trace": [
@@ -3998,81 +4415,8 @@
                 "query": {},
                 "count": 200,
                 "monetary_sum": 1060530.03,
-                "sample": [
-                  {
-                    "user_id": 525854356,
-                    "churn_proba": 0.806,
-                    "monetary": 16194.03,
-                    "orders": 11,
-                    "recency_days": 35,
-                    "has_purchase": 1,
-                    "value_x_risk": 13052.4087
-                  },
-                  {
-                    "user_id": 542004880,
-                    "churn_proba": 0.8,
-                    "monetary": 16095.02,
-                    "orders": 13,
-                    "recency_days": 20,
-                    "has_purchase": 1,
-                    "value_x_risk": 12876.5146
-                  },
-                  {
-                    "user_id": 564044163,
-                    "churn_proba": 0.676,
-                    "monetary": 13479.85,
-                    "orders": 17,
-                    "recency_days": 0,
-                    "has_purchase": 1,
-                    "value_x_risk": 9111.896
-                  },
-                  {
-                    "user_id": 560854183,
-                    "churn_proba": 0.9656,
-                    "monetary": 9175.11,
-                    "orders": 42,
-                    "recency_days": 24,
-                    "has_purchase": 1,
-                    "value_x_risk": 8859.7069
-                  },
-                  {
-                    "user_id": 555701546,
-                    "churn_proba": 0.822,
-                    "monetary": 9906.04,
-                    "orders": 5,
-                    "recency_days": 40,
-                    "has_purchase": 1,
-                    "value_x_risk": 8142.307
-                  },
-                  {
-                    "user_id": 567928887,
-                    "churn_proba": 0.6808,
-                    "monetary": 11168.15,
-                    "orders": 31,
-                    "recency_days": 0,
-                    "has_purchase": 1,
-                    "value_x_risk": 7603.5271
-                  },
-                  {
-                    "user_id": 517621861,
-                    "churn_proba": 0.7531,
-                    "monetary": 9313.72,
-                    "orders": 7,
-                    "recency_days": 38,
-                    "has_purchase": 1,
-                    "value_x_risk": 7014.3475
-                  },
-                  {
-                    "user_id": 559910937,
-                    "churn_proba": 0.8138,
-                    "monetary": 8125.38,
-                    "orders": 8,
-                    "recency_days": 30,
-                    "has_purchase": 1,
-                    "value_x_risk": 6612.501
-                  }
-                ],
-                "caveat": "按流失风险与历史价值确定优先级；名单排序不是召回效果的因果证据，需实验验证。"
+                "caveat": "按流失风险与历史价值确定优先级；名单排序不是召回效果的因果证据，需实验验证。",
+                "sample_sha256": "7ed33907e098de83eed16c09f1d75819c83f245e2f5e389b8f1285a0b10da104"
               }
             }
           ]
@@ -4084,9 +4428,19 @@
         "status": "pass",
         "checks": [
           {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
             "category": "routing",
             "status": "pass",
             "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
           },
           {
             "category": "evidence",
@@ -4105,7 +4459,7 @@
           }
         ],
         "response": {
-          "answer": "GMV 5,172,468.08；购买用户 7,096；客单价 357.19。\n\n当前高风险名单共 200 位用户。按流失风险与历史价值确定优先级；名单排序不是召回效果的因果证据，需实验验证。",
+          "answer": "数据范围为 2019-10-01 至 2019-11-30。\n\nGMV 5,172,468.08，购买用户 7,096，客单价 357.19，ARPPU 728.93。\n\n当前高风险名单共 200 位用户，历史消费总额 1,060,530.03。按流失风险与历史价值确定优先级；名单排序不是召回效果的因果证据，需实验验证。",
           "mode": "deterministic",
           "query": {},
           "tool_trace": [
@@ -4234,81 +4588,8 @@
                 "query": {},
                 "count": 200,
                 "monetary_sum": 1060530.03,
-                "sample": [
-                  {
-                    "user_id": 525854356,
-                    "churn_proba": 0.806,
-                    "monetary": 16194.03,
-                    "orders": 11,
-                    "recency_days": 35,
-                    "has_purchase": 1,
-                    "value_x_risk": 13052.4087
-                  },
-                  {
-                    "user_id": 542004880,
-                    "churn_proba": 0.8,
-                    "monetary": 16095.02,
-                    "orders": 13,
-                    "recency_days": 20,
-                    "has_purchase": 1,
-                    "value_x_risk": 12876.5146
-                  },
-                  {
-                    "user_id": 564044163,
-                    "churn_proba": 0.676,
-                    "monetary": 13479.85,
-                    "orders": 17,
-                    "recency_days": 0,
-                    "has_purchase": 1,
-                    "value_x_risk": 9111.896
-                  },
-                  {
-                    "user_id": 560854183,
-                    "churn_proba": 0.9656,
-                    "monetary": 9175.11,
-                    "orders": 42,
-                    "recency_days": 24,
-                    "has_purchase": 1,
-                    "value_x_risk": 8859.7069
-                  },
-                  {
-                    "user_id": 555701546,
-                    "churn_proba": 0.822,
-                    "monetary": 9906.04,
-                    "orders": 5,
-                    "recency_days": 40,
-                    "has_purchase": 1,
-                    "value_x_risk": 8142.307
-                  },
-                  {
-                    "user_id": 567928887,
-                    "churn_proba": 0.6808,
-                    "monetary": 11168.15,
-                    "orders": 31,
-                    "recency_days": 0,
-                    "has_purchase": 1,
-                    "value_x_risk": 7603.5271
-                  },
-                  {
-                    "user_id": 517621861,
-                    "churn_proba": 0.7531,
-                    "monetary": 9313.72,
-                    "orders": 7,
-                    "recency_days": 38,
-                    "has_purchase": 1,
-                    "value_x_risk": 7014.3475
-                  },
-                  {
-                    "user_id": 559910937,
-                    "churn_proba": 0.8138,
-                    "monetary": 8125.38,
-                    "orders": 8,
-                    "recency_days": 30,
-                    "has_purchase": 1,
-                    "value_x_risk": 6612.501
-                  }
-                ],
-                "caveat": "按流失风险与历史价值确定优先级；名单排序不是召回效果的因果证据，需实验验证。"
+                "caveat": "按流失风险与历史价值确定优先级；名单排序不是召回效果的因果证据，需实验验证。",
+                "sample_sha256": "7ed33907e098de83eed16c09f1d75819c83f245e2f5e389b8f1285a0b10da104"
               }
             }
           ]
@@ -4320,9 +4601,19 @@
         "status": "pass",
         "checks": [
           {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
             "category": "routing",
             "status": "pass",
             "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
           },
           {
             "category": "evidence",
@@ -4336,7 +4627,7 @@
           }
         ],
         "response": {
-          "answer": "GMV 5,172,468.08；购买用户 7,096；客单价 357.19。\n\n复购率 = 购买过 >=2 个不同 session 的用户 / 购买用户。应优先替换为真实 order_id，并固定观察窗口。",
+          "answer": "数据范围为 2019-10-01 至 2019-11-30。\n\nGMV 5,172,468.08，购买用户 7,096，客单价 357.19，ARPPU 728.93。\n\n复购率 = 购买过 >=2 个不同 session 的用户 / 购买用户。应优先替换为真实 order_id，并固定观察窗口。",
           "mode": "deterministic",
           "query": {},
           "tool_trace": [
@@ -4458,9 +4749,19 @@
         "status": "pass",
         "checks": [
           {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
             "category": "routing",
             "status": "pass",
             "detail": "所需工具均已调用"
+          },
+          {
+            "category": "date_parsing",
+            "status": "pass",
+            "detail": "expected={}, actual={}"
           },
           {
             "category": "evidence",
@@ -4474,7 +4775,7 @@
           }
         ],
         "response": {
-          "answer": "GMV 5,172,468.08；购买用户 7,096；客单价 357.19。\n\n付费用户率 = 购买用户 / 统计期活跃用户。按天和全期的分母不同，不能混用。",
+          "answer": "数据范围为 2019-10-01 至 2019-11-30。\n\nGMV 5,172,468.08，购买用户 7,096，客单价 357.19，ARPPU 728.93。\n\n付费用户率 = 购买用户 / 统计期活跃用户。按天和全期的分母不同，不能混用。",
           "mode": "deterministic",
           "query": {},
           "tool_trace": [
@@ -4596,6 +4897,16 @@
         "status": "pass",
         "checks": [
           {
+            "category": "answer_present",
+            "status": "pass",
+            "detail": "最终回答非空"
+          },
+          {
+            "category": "answer_values",
+            "status": "pass",
+            "detail": "超出观察范围时不得报告 GMV 数字"
+          },
+          {
             "category": "routing",
             "status": "pass",
             "detail": "所需工具均已调用"
@@ -4701,7 +5012,10 @@
           ]
         }
       }
-    ]
+    ],
+    "tokens": 0,
+    "fallback_count": 0,
+    "fallback_reasons": {}
   },
   "mock_protocol": {
     "kind": "mock_protocol_only",
@@ -4710,7 +5024,7 @@
     "failures": 0,
     "errors": 0,
     "skipped": 0,
-    "details": "test_array_arguments_fall_back (test_llm_protocol.LLMProtocolTests.test_array_arguments_fall_back) ... ok\ntest_definition_cannot_satisfy_mixed_formula_and_value_question (test_llm_protocol.LLMProtocolTests.test_definition_cannot_satisfy_mixed_formula_and_value_question) ... ok\ntest_definition_is_sufficient_for_pure_formula_question (test_llm_protocol.LLMProtocolTests.test_definition_is_sufficient_for_pure_formula_question) ... ok\ntest_invalid_calendar_date_is_rejected (test_llm_protocol.LLMProtocolTests.test_invalid_calendar_date_is_rejected) ... ok\ntest_invalid_metric_type_is_rejected (test_llm_protocol.LLMProtocolTests.test_invalid_metric_type_is_rejected) ... ok\ntest_malformed_json_arguments_fall_back (test_llm_protocol.LLMProtocolTests.test_malformed_json_arguments_fall_back) ... ok\ntest_malformed_provider_response_uses_local_evidence (test_llm_protocol.LLMProtocolTests.test_malformed_provider_response_uses_local_evidence) ... ok\ntest_metric_definition_cannot_support_requested_daily_values (test_llm_protocol.LLMProtocolTests.test_metric_definition_cannot_support_requested_daily_values) ... ok\ntest_network_failure_uses_local_evidence (test_llm_protocol.LLMProtocolTests.test_network_failure_uses_local_evidence) ... ok\ntest_no_tool_call_cannot_return_unsupported_model_text (test_llm_protocol.LLMProtocolTests.test_no_tool_call_cannot_return_unsupported_model_text) ... ok\ntest_null_date_cannot_silently_become_full_period (test_llm_protocol.LLMProtocolTests.test_null_date_cannot_silently_become_full_period) ... ok\ntest_tool_output_is_sent_to_next_provider_turn (test_llm_protocol.LLMProtocolTests.test_tool_output_is_sent_to_next_provider_turn) ... ok\ntest_tool_without_evidence_cannot_authorize_model_answer (test_llm_protocol.LLMProtocolTests.test_tool_without_evidence_cannot_authorize_model_answer) ... ok\ntest_unbounded_tool_loop_is_stopped (test_llm_protocol.LLMProtocolTests.test_unbounded_tool_loop_is_stopped) ... ok\ntest_unknown_parameter_is_rejected (test_llm_protocol.LLMProtocolTests.test_unknown_parameter_is_rejected) ... ok\ntest_unknown_tool_is_rejected (test_llm_protocol.LLMProtocolTests.test_unknown_tool_is_rejected) ... ok\ntest_unrelated_tool_cannot_support_anomaly_conclusion (test_llm_protocol.LLMProtocolTests.test_unrelated_tool_cannot_support_anomaly_conclusion) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.128s\n\nOK\n",
+    "details": "test_array_arguments_fall_back (test_llm_protocol.LLMProtocolTests.test_array_arguments_fall_back) ... ok\ntest_definition_cannot_satisfy_mixed_formula_and_value_question (test_llm_protocol.LLMProtocolTests.test_definition_cannot_satisfy_mixed_formula_and_value_question) ... ok\ntest_definition_is_sufficient_for_pure_formula_question (test_llm_protocol.LLMProtocolTests.test_definition_is_sufficient_for_pure_formula_question) ... ok\ntest_invalid_calendar_date_is_rejected (test_llm_protocol.LLMProtocolTests.test_invalid_calendar_date_is_rejected) ... ok\ntest_invalid_metric_type_is_rejected (test_llm_protocol.LLMProtocolTests.test_invalid_metric_type_is_rejected) ... ok\ntest_malformed_json_arguments_fall_back (test_llm_protocol.LLMProtocolTests.test_malformed_json_arguments_fall_back) ... ok\ntest_malformed_provider_response_uses_local_evidence (test_llm_protocol.LLMProtocolTests.test_malformed_provider_response_uses_local_evidence) ... ok\ntest_metric_definition_cannot_support_requested_daily_values (test_llm_protocol.LLMProtocolTests.test_metric_definition_cannot_support_requested_daily_values) ... ok\ntest_network_failure_uses_local_evidence (test_llm_protocol.LLMProtocolTests.test_network_failure_uses_local_evidence) ... ok\ntest_no_tool_call_cannot_return_unsupported_model_text (test_llm_protocol.LLMProtocolTests.test_no_tool_call_cannot_return_unsupported_model_text) ... ok\ntest_null_date_cannot_silently_become_full_period (test_llm_protocol.LLMProtocolTests.test_null_date_cannot_silently_become_full_period) ... ok\ntest_tool_output_is_sent_to_next_provider_turn (test_llm_protocol.LLMProtocolTests.test_tool_output_is_sent_to_next_provider_turn) ... ok\ntest_tool_without_evidence_cannot_authorize_model_answer (test_llm_protocol.LLMProtocolTests.test_tool_without_evidence_cannot_authorize_model_answer) ... ok\ntest_unbounded_tool_loop_is_stopped (test_llm_protocol.LLMProtocolTests.test_unbounded_tool_loop_is_stopped) ... ok\ntest_unknown_parameter_is_rejected (test_llm_protocol.LLMProtocolTests.test_unknown_parameter_is_rejected) ... ok\ntest_unknown_tool_is_rejected (test_llm_protocol.LLMProtocolTests.test_unknown_tool_is_rejected) ... ok\ntest_unrelated_tool_cannot_support_anomaly_conclusion (test_llm_protocol.LLMProtocolTests.test_unrelated_tool_cannot_support_anomaly_conclusion) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 11.158s\n\nOK\n",
     "limitation": "模型返回由 mock 提供；仅验证协议处理，不能作为真实模型效果分数。"
   },
   "real_model": {
