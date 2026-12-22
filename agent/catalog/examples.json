@@ -1,0 +1,87 @@
+{
+  "gmv_top": {
+    "title": "GMV 最高的前 3 天是哪几天？",
+    "aliases": [
+      "销售额最高",
+      "销售额排名",
+      "成交额排行",
+      "GMV 排名",
+      "GMV 最高"
+    ],
+    "sql": "SELECT dt, gmv FROM daily ORDER BY gmv DESC, dt LIMIT 3"
+  },
+  "gmv_bottom": {
+    "title": "GMV 最低的前 3 天是哪几天？",
+    "aliases": [
+      "销售额最低",
+      "最低成交额",
+      "GMV 最小"
+    ],
+    "sql": "SELECT dt, gmv FROM daily ORDER BY gmv ASC, dt LIMIT 3"
+  },
+  "monthly": {
+    "title": "按月汇总 GMV，给出每月金额",
+    "aliases": [
+      "月度销售额",
+      "每月成交额",
+      "按月统计",
+      "月度 GMV"
+    ],
+    "sql": "SELECT substr(dt, 1, 7) AS month, round(sum(gmv), 2) AS total_gmv FROM daily GROUP BY month ORDER BY month"
+  },
+  "compare": {
+    "title": "对比 11 月 15 日和 11 月 17 日的 GMV，分别是多少？",
+    "aliases": [
+      "比较两天",
+      "对比销售额",
+      "对比 GMV",
+      "GMV 相差",
+      "两天成交额"
+    ],
+    "sql": "SELECT dt, gmv FROM daily WHERE dt IN ('2019-11-15', '2019-11-17') ORDER BY dt"
+  },
+  "brand_buyers": {
+    "title": "购买人数最多的前 3 个品牌有哪些？",
+    "aliases": [
+      "品牌购买人数",
+      "品牌买家数",
+      "品牌排名",
+      "哪个品牌买的人最多"
+    ],
+    "sql": "SELECT brand, purchase_users FROM brands ORDER BY purchase_users DESC, brand LIMIT 3"
+  },
+  "brand_views": {
+    "title": "浏览人数最多的前 3 个品牌有哪些？",
+    "aliases": [
+      "品牌浏览量",
+      "品牌浏览人数"
+    ],
+    "sql": "SELECT brand, view_users FROM brands ORDER BY view_users DESC, brand LIMIT 3"
+  },
+  "brand_rate": {
+    "title": "浏览到购买转化率最高的前 3 个品牌有哪些？",
+    "aliases": [
+      "品牌转化排名",
+      "品牌转化率"
+    ],
+    "sql": "SELECT brand, view_to_purchase_rate FROM brands ORDER BY view_to_purchase_rate DESC, brand LIMIT 3"
+  },
+  "rfm_top": {
+    "title": "消费金额最高的前 3 个 RFM 分层是哪些？",
+    "aliases": [
+      "分层消费金额排名",
+      "RFM 消费贡献排行"
+    ],
+    "sql": "SELECT user_segment, segment_monetary FROM rfm ORDER BY segment_monetary DESC, user_segment LIMIT 3"
+  },
+  "zero_purchase": {
+    "title": "哪些日期的购买事件为零？",
+    "aliases": [
+      "零购买日",
+      "没有购买事件",
+      "购买事件为 0",
+      "没有成交的日期"
+    ],
+    "sql": "SELECT dt, purchase_events, quality_status FROM quality WHERE purchase_events = 0 ORDER BY dt"
+  }
+}

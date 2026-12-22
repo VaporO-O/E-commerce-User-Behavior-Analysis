@@ -1,0 +1,27 @@
+{
+  "销售分析 MySQL": {
+    "kind": "mysql",
+    "host": "127.0.0.1",
+    "port": 3306,
+    "database": "sales_demo",
+    "user": "sales_reader",
+    "password_env": "SALES_MYSQL_PASSWORD",
+    "tables": [
+      "regions",
+      "sales"
+    ]
+  },
+  "销售分析 PostgreSQL": {
+    "kind": "postgresql",
+    "host": "127.0.0.1",
+    "port": 5432,
+    "database": "sales_demo",
+    "schema": "public",
+    "user": "sales_reader",
+    "password_env": "SALES_PG_PASSWORD",
+    "tables": [
+      "regions",
+      "sales"
+    ]
+  }
+}

@@ -6,6 +6,9 @@ import re
 import sqlite3
 import time
 from contextlib import closing
+from datetime import date
+
+from agent import catalog
 
 TABLES = {
     "daily": ("analysis_metrics_daily.csv", "dt dau new_users events view_users cart_users purchase_users orders gmv paying_user_rate aov arppu"),
@@ -114,27 +117,44 @@ def is_exploratory(question):
     return bool(re.search(r"品牌|每月|按月|月度|最多|最低|最高|排行|排名|各天|每天的|分别|比较|对比|高于|低于|大于|小于|超过|top\s*\d+|前\s*\d+", question, re.I))
 
 
-def suggested_sql(question, query):
-    """Offline baselines for common ranking and two-date comparison requests."""
-    text = re.sub(r"\s+", "", question.lower())
-    count = re.search(r"(?:前|top)(\d+)", text)
-    n = min(MAX_ROWS, max(1, int(count[1]))) if count else 1
-    if "品牌" in text and (count or any(word in text for word in ("排行", "最多", "最高"))):
-        if "gmv" in text or "成交额" in text:
+def example_id(question, query):
+    """Explicit intent gates: a similarity score never grants permission to run SQL."""
+    text = re.sub(r"\s+", "", catalog.normalize(question).lower())
+    rank = re.search(r"(?:前|top)\d+|最高|最低|最大|最小|排行|排名", text)
+    if "品牌" in text and (rank or "最多" in text):
+        if "gmv" in text or re.search("最低|最小", text):
             return None
-        metric = "view_users" if "浏览" in text else "purchase_users"
         if "转化" in text:
-            metric = "view_to_purchase_rate"
-        return f"SELECT brand, {metric} FROM brands ORDER BY {metric} DESC, brand LIMIT {n}"
-    if "gmv" not in text and "成交额" not in text:
+            return "brand_rate"
+        return "brand_views" if "浏览" in text else "brand_buyers"
+    if "rfm" in text and rank and "消费" in text and not re.search("最低|最小", text):
+        return "rfm_top"
+    if re.search("哪些日期|哪几天|哪一天|哪些天|列出", text) and re.search(
+            "购买事件为[零0]|没有购买事件|零购买日|没有成交", text) and not re.search("原因|归因|异常", text):
+        return "zero_purchase"
+    if "gmv" not in text:
         return None
     if any(word in text for word in ("按月", "每月", "月度")):
-        return ("SELECT substr(dt, 1, 7) AS month, round(sum(gmv), 2) AS total_gmv "
-                "FROM daily GROUP BY month ORDER BY month")
+        return "monthly"
     if "start_date" in query and any(word in text for word in ("分别", "对比", "比较", "相差")):
-        return ("SELECT dt, gmv FROM daily WHERE dt IN "
-                f"('{query['start_date']}', '{query['end_date']}') ORDER BY dt")
-    if count or any(word in text for word in ("最高", "最低", "最大", "最小", "排行")):
-        direction = "ASC" if "最低" in text or "最小" in text else "DESC"
-        return f"SELECT dt, gmv FROM daily ORDER BY gmv {direction}, dt LIMIT {n}"
+        return "compare"
+    if rank:
+        return "gmv_bottom" if re.search("最低|最小", text) else "gmv_top"
     return None
+
+
+def suggested_sql(question, query):
+    key = example_id(question, query)
+    if not key:
+        return None
+    from sqlglot import exp, parse_one
+    sql = catalog.EXAMPLES[key]["sql"]
+    statement = parse_one(sql, dialect="sqlite")
+    if key == "compare":
+        dates = [date.fromisoformat(query[k]).isoformat() for k in ("start_date", "end_date")]
+        statement.find(exp.In).set("expressions", [exp.Literal.string(d) for d in dates])
+    if statement.args.get("limit"):
+        count = re.search(r"(?:前|top)\s*(\d+)", question, re.I)
+        n = min(MAX_ROWS, max(1, int(count[1]))) if count else 1
+        statement = statement.limit(n)
+    return statement.sql(dialect="sqlite")

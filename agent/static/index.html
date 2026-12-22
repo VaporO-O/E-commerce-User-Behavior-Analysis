@@ -1,95 +1,16 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Commerce Signal Desk</title>
-<style>
-:root{--ink:#17252d;--muted:#6b7b84;--line:#dce5e7;--paper:#f6f8f7;--teal:#0d716f;--orange:#b85a2c}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font-family:Segoe UI,Microsoft YaHei,sans-serif}.shell{max-width:1220px;margin:auto;padding:28px 28px 48px}header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:20px}.eyebrow{color:var(--teal);font-size:12px;font-weight:700;letter-spacing:.08em}h1{margin:5px 0 7px;font-size:clamp(26px,4vw,42px)}.lede{max-width:680px;margin:0;color:var(--muted);line-height:1.6}.status{font-size:13px;color:var(--muted);line-height:1.6}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric,.panel{background:#fff;border:1px solid var(--line);padding:20px}.metric .label{font-size:12px;color:var(--muted)}.metric .value{margin-top:14px;font-size:27px;font-weight:750}.hint,.small-note{margin-top:8px;color:var(--muted);font-size:12px;line-height:1.55}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,1fr);gap:14px;margin-top:14px}.panel h2{margin:0 0 6px;font-size:18px}.panel p{color:var(--muted);line-height:1.55;margin:0}.funnel{display:grid;gap:10px;margin-top:23px}.funnel-row{display:grid;grid-template-columns:112px 1fr 75px;gap:12px;align-items:center;font-size:13px}.bar-wrap{height:27px;background:#edf2f1}.bar{height:100%;background:var(--teal)}.funnel-row strong{text-align:right}.callout{margin-top:16px;padding:14px 16px;border-left:4px solid var(--orange);background:#fff8f2;line-height:1.55;font-size:13px}.question-row{display:flex;gap:9px;margin-top:18px}input{min-width:0;flex:1;border:1px solid var(--line);padding:13px 14px;color:var(--ink);font:inherit}button{border:0;background:var(--teal);color:#fff;padding:0 18px;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.55}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.chip{background:#edf5f3;color:var(--teal);border:1px solid #cce2de;padding:8px 10px;font-size:12px}.answer{min-height:160px;margin-top:18px;padding:15px;background:#17252d;color:#f2f7f5;white-space:pre-line;line-height:1.65}.trace{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.trace span{color:var(--teal);background:#edf5f3;padding:6px 8px;font:12px Consolas,monospace}.evidence{margin-top:16px;display:grid;gap:9px;overflow-wrap:anywhere}.evidence a{color:var(--teal);font-size:12px}.badge{display:inline-block;padding:3px 6px;background:#edf5f3;color:var(--teal);font-size:11px;margin-left:6px}.badge.warn{background:#fff0e5;color:var(--orange)}details{margin-top:16px}summary{cursor:pointer;color:var(--teal);font-size:13px}pre{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7f6;padding:12px;max-height:380px;overflow:auto}@media(max-width:800px){.shell{padding:20px 16px}header{display:block}.status{margin-top:15px}.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}@media(max-width:470px){.grid{grid-template-columns:1fr}.question-row{display:grid}button{min-height:44px}.funnel-row{grid-template-columns:100px 1fr 58px;gap:7px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Agent · 数据分析工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233558d6'/%3E%3Cpath d='M6 22L14 14L18 18L26 8' stroke='white' fill='none' stroke-width='3'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="/chat.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/renderer.js">
+  <link rel="modulepreload" crossorigin href="/assets/charts.js">
+  <link rel="stylesheet" crossorigin href="/assets/index.css">
 </head>
-<body><main class="shell">
-<header><div><div class="eyebrow">COMMERCE SIGNAL DESK</div><h1>电商经营诊断工作台</h1><p class="lede">查询指标、核对漏斗和数据质量。每个结果都显示来源、生成时间和快照状态。</p></div><div class="status" id="status">正在读取本地快照…</div></header>
-<section class="grid" id="kpis"></section>
-<section class="layout">
-<article class="panel"><h2>转化漏斗</h2><p>严格漏斗按浏览、加购、购买依次匹配。无序总览分别统计发生过各行为的用户。</p><div class="funnel" id="funnel"></div><div class="callout" id="funnel-status">正在核对漏斗数据版本…</div><div class="evidence" id="dashboard-evidence"></div></article>
-<article class="panel"><h2>问 Agent</h2><p>支持日期对比、排名和分组统计。每次提问请写明指标与日期。</p><div class="question-row"><input id="question" aria-label="业务问题" value="11 月 17 日 GMV 暴涨，能写成活动增长吗？"><button id="ask">诊断</button></div><div class="chips"><button class="chip" data-q="为什么严格漏斗与无序总览的购买用户数不同？">解释买家数差异</button><button class="chip" data-q="GMV 应该怎么拆解？">检查 GMV 口径</button><button class="chip" data-q="2019-11-15 到 2019-11-17 的数据质量需要怎么复核？">查看异常窗口</button><button class="chip" data-q="10月 GMV 最高的前3天是哪几天？">查询 GMV 排名</button><button class="chip" data-q="按月汇总 GMV，给出每月金额。">按月汇总</button></div><div class="answer" id="answer" aria-live="polite">等待问题。结论将包含查询范围和证据边界。</div><div class="trace" id="trace"></div><div class="small-note" id="answer-status"></div><details id="workflow" hidden><summary>查看执行过程与 SQL</summary><pre id="workflow-log"></pre></details><div class="evidence" id="evidence"></div><details id="results-details" hidden><summary>查看工具数据与快照元信息</summary><pre id="results"></pre></details></article>
-</section>
-<section class="panel" style="margin-top:14px"><h2>数据使用边界</h2><p>同一窗口内的用户与订单必须去重，不能把日用户数相加。“补录”需要订单流水和采集日志验证；流失名单的排序需要实验验证；user_session 只是订单的近似值。</p><div class="small-note">有模型配置时由模型规划只读工具调用；未配置或证据协议失败时使用规则回答。页面加载只读取本地数据。</div></section>
-</main>
-<script>
-const $=id=>document.getElementById(id);
-const fmt=v=>v==null?'不可用':Number(v).toLocaleString('zh-CN',{maximumFractionDigits:2});
-const labels={snapshot:'已导出快照',legacy_snapshot:'历史快照',unavailable:'数据不可用',definition:'指标定义'};
-function element(tag,text,className){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(className)e.className=className;return e}
-function badge(status){return element('span',labels[status]||status||'状态未知','badge'+(status==='snapshot'||status==='definition'?'':' warn'))}
-function renderEvidence(id,items){const root=$(id);root.replaceChildren();for(const item of items||[]){const block=element('div');const a=element('a',item.path+' · '+item.detail);a.href='/evidence/'+item.path.split('/').map(encodeURIComponent).join('/');a.target='_blank';a.rel='noopener noreferrer';block.append(a,badge(item.status||'definition'));if(item.generated_at||item.metric_version)block.append(element('div',(item.generated_at||'生成时间未知')+' · '+(item.metric_version||'口径版本未知'),'small-note'));root.append(block)}}
-async function loadDashboard(){try{const res=await fetch('/api/dashboard');if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();const kpi=data.results.find(x=>x.tool==='get_kpis')?.result||{};const funnel=data.results.find(x=>x.tool==='get_funnel')?.result||{};const root=$('kpis');root.replaceChildren();for(const [label,value,hint]of[['GMV',kpi.gmv,'全期购买金额'],['购买用户',kpi.paying_users,'全期去重用户'],['客单价',kpi.aov,'user_session 近似订单'],['平均购买频次',kpi.avg_frequency,'订单数 / 购买用户']]){const card=element('div',null,'metric');card.append(element('div',label,'label'),element('div',fmt(value),'value'),element('div',hint,'hint'),badge(kpi.status));root.append(card)}const snap=kpi.snapshot||{};$('status').textContent='指标：'+(labels[kpi.status]||'未知')+' · '+(snap.generated_at||'生成时间未知')+' · '+(snap.metric_version||'口径版本未知');const rows=funnel.strict_funnel||[];const max=Math.max(...rows.map(x=>Number(x.users||0)),1);$('funnel').replaceChildren();for(const row of rows){const line=element('div',null,'funnel-row');const barWrap=element('div',null,'bar-wrap');const bar=element('div',null,'bar');bar.style.width=Math.max(0,Number(row.users||0)/max*100)+'%';barWrap.append(bar);line.append(element('span',({view:'浏览',cart_after_view:'浏览后加购',purchase_after_cart:'加购后购买'})[row.stage]||row.stage),barWrap,element('strong',fmt(row.users)));$('funnel').append(line)}$('funnel-status').textContent=(labels[funnel.status]||'未知')+'。'+(funnel.warning||'结果版本见下方证据。');renderEvidence('dashboard-evidence',data.evidence)}catch(error){$('status').textContent='本地快照读取失败：'+error.message;$('funnel-status').textContent='数据暂不可用。'}}
-function showWorkflow(data) {
-  const labels = {plan:'规划', reuse_plan:'复用工具计划', render:'按工具结果生成回答', review:'复核', tool:'调用工具', verify:'核对证据', fallback:'规则回退'};
-  const lines = (data.workflow || []).map(step => {
-    const elapsed = step.ms == null ? '' : step.ms + ' ms';
-    return [labels[step.node], step.name, step.reason || step.status, elapsed, step.detail].filter(Boolean).join(' · ');
-  });
-  if (data.tokens) lines.push('模型用量 ' + data.tokens + ' tokens');
-  for (const item of data.results || []) {
-    if (item.result.sql && !(data.workflow || []).some(step => step.detail === item.result.sql)) lines.push(item.result.sql);
-  }
-  $('workflow').hidden = !lines.length;
-  $('workflow-log').textContent = lines.join('\n');
-}
-async function ask() {
-  const btn = $('ask');
-  if (btn.disabled) return;
-  btn.disabled = true;
-  btn.textContent = '分析中';
-  $('answer').textContent = '正在查询工具证据…';
-  $('trace').replaceChildren();
-  $('evidence').replaceChildren();
-  $('answer-status').textContent = '';
-  $('results-details').hidden = true;
-  $('workflow').hidden = true;
-  const body = JSON.stringify({question:$('question').value});
-  const preview = new AbortController();
-  const timer = setTimeout(async () => {
-    try {
-      const res = await fetch('/api/preview', {method:'POST', headers:{'Content-Type':'application/json'},
-        body, signal:preview.signal});
-      if (!res.ok) return;
-      const data = await res.json();
-      if (preview.signal.aborted || !data.answer) return;
-      $('answer-status').textContent = '本地快照预览 · 模型还在处理，最终结果将自动更新';
-      $('answer').textContent = data.answer;
-      renderEvidence('evidence', data.evidence);
-    } catch { /* The preview is optional. The model request continues independently. */ }
-  }, 2000);
-  try {
-    const res = await fetch('/api/ask', {method:'POST', headers:{'Content-Type':'application/json'},
-      body});
-    const data = await res.json();
-    preview.abort();
-    $('answer').textContent = data.answer || data.error || '没有返回结果';
-    for (const name of data.tool_trace || []) $('trace').append(element('span', name));
-    const source = data.mode === 'cached_plan' ? '复用工具计划 · 已重新取数 · 本次未调用模型'
-      : data.answer_source === 'tool_report' ? '模型规划 · 本地生成报告'
-      : data.answer_source === 'sql_rows' ? '模型生成 SQL · 本地查询'
-      : data.mode === 'llm' ? '模型分析 · 工具证据' : '规则回答';
-    $('answer-status').textContent = source
-      + (data.fallback_reason ? ' · 模型回退原因 ' + data.fallback_reason : '');
-    showWorkflow(data);
-    renderEvidence('evidence', data.evidence);
-    $('results').textContent = JSON.stringify(data.results || [], null, 2);
-    $('results-details').hidden = !(data.results || []).length;
-  } catch (error) {
-    $('answer-status').textContent = '';
-    $('evidence').replaceChildren();
-    $('answer').textContent = '请求失败：' + error.message;
-  } finally {
-    clearTimeout(timer);
-    preview.abort();
-    btn.disabled = false;
-    btn.textContent = '诊断';
-  }
-}
-$('ask').addEventListener('click',ask);$('question').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});document.querySelectorAll('.chip').forEach(btn=>btn.addEventListener('click',()=>{$('question').value=btn.dataset.q;ask()}));loadDashboard();
-</script>
-</body></html>
+<body style="margin:0">
+  <div id="app"></div>
+</body>
+</html>

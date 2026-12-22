@@ -25,3 +25,4 @@ reports/.sql_outputs.publish.lock
 .env.*
 !.env.example
 tmp/agent_runtime/
+frontend/node_modules/

@@ -4,23 +4,24 @@ from __future__ import annotations
 import calendar
 import csv
 import hashlib
+import io
+from functools import lru_cache
 import json
 import math
 import os
 import re
 import sys
 from datetime import date as Date, timedelta
-from http import HTTPStatus
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
-from urllib.parse import unquote, urlsplit
+from urllib.parse import urlsplit
 from urllib.request import ProxyHandler, Request, build_opener, urlopen
 
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from agent import queries
+from agent import catalog, queries
+from agent.observability import observed
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "reports" / "sql_outputs"
@@ -63,6 +64,13 @@ def rows_with_numbers(rows: list[dict[str, str]]) -> list[dict[str, Any]]:
     return converted
 
 
+@lru_cache(maxsize=24)
+def _parse_snapshot(raw: bytes):
+    """Key only on exact CSV bytes. Callers receive fresh row dictionaries."""
+    with io.StringIO(raw.decode("utf-8-sig"), newline="") as stream:
+        return rows_with_numbers(csv.DictReader(stream))
+
+
 def read_manifest() -> dict[str, Any]:
     try:
         value = json.loads((RESULTS / "manifest.json").read_text(encoding="utf-8-sig"))
@@ -95,14 +103,15 @@ def dataset(name: str, required: set[str] | None = None) -> dict[str, Any]:
             raise ValueError("合成测试数据不能作为经营结论证据")
         if declared == "unavailable" or not path.is_file():
             raise ValueError("结构化结果文件尚未生成")
-        if entry.get("sha256") and hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]:
+        raw = path.read_bytes()
+        if entry.get("sha256") and hashlib.sha256(raw).hexdigest() != entry["sha256"]:
             raise ValueError("文件内容与 manifest 校验值不一致，需重新导出")
-        rows = read_csv(name)
+        rows = (_parse_snapshot(raw) if len(raw) <= 512 * 1024 else _parse_snapshot.__wrapped__(raw))
         if not rows:
             raise ValueError("结构化结果文件没有数据")
         if required and not required.issubset(rows[0]):
             raise ValueError("结构化结果缺少必要字段")
-        rows = rows_with_numbers(rows)
+        rows = [row.copy() for row in rows]
     except (OSError, ValueError, csv.Error) as exc:
         status, rows, warning = "unavailable", [], str(exc)
     if status == "legacy_snapshot":
@@ -218,25 +227,8 @@ def get_kpis(date: str | None = None, start_date: str | None = None,
     return result
 
 
-DEFINITIONS = {
-    "gmv": {"name": "GMV", "formula": "SUM(purchase.price)", "decomposition": "活跃用户 × 付费用户率 × 每位买家的平均订单数 × 客单价",
-            "grain": "purchase event", "caveat": "purchase event 不是严格订单；所有因子须使用同一统计窗口。"},
-    "aov": {"name": "AOV", "formula": "GMV / COUNT(DISTINCT purchase.user_session)", "grain": "近似订单",
-            "caveat": "user_session 只是订单代理，不能替代 order_id。"},
-    "paying_user_rate": {"name": "付费用户率", "formula": "购买用户 / 统计期活跃用户", "grain": "user",
-                         "caveat": "按天和全期的分母不同，不能混用。"},
-    "view_to_cart_rate": {"name": "浏览到加购转化率", "formula": "按定义的 cart users / view users", "grain": "user or session",
-                          "caveat": "日指标使用无序同日独立行为用户数比值，分子不一定是分母的子集，可能超过 100%；不能当作严格有序漏斗转化概率。"},
-    "cart_to_purchase_rate": {"name": "同日购买与加购用户比率", "formula": "purchase users / cart users", "grain": "daily user",
-                              "caveat": "无序同日口径：购买用户不一定在当日加购，分子不一定是分母的子集，可能超过 1（100%）；不能当作严格有序漏斗转化概率。"},
-    "view_to_purchase_rate": {"name": "同日购买与浏览用户比率", "formula": "purchase users / view users", "grain": "daily user",
-                              "caveat": "无序同日口径：购买用户不一定在当日浏览，分子不一定是分母的子集，可能超过 1（100%）；不能当作严格有序漏斗转化概率。"},
-    "repurchase_rate": {"name": "复购率", "formula": "购买过 >=2 个不同 session 的用户 / 购买用户", "grain": "user",
-                        "caveat": "应优先替换为真实 order_id，并固定观察窗口。"},
-    "avg_frequency": {"name": "平均购买频次", "formula": "订单数 / 购买用户", "grain": "user",
-                      "caveat": "当前订单数使用 user_session 近似，窗口内去重，不能叠加日用户数。"},
-}
-METRIC_ALIASES = {"成交额": "gmv", "成交总额": "gmv", "客单价": "aov", "复购率": "repurchase_rate", "付费用户率": "paying_user_rate", "购买频次": "avg_frequency"}
+DEFINITIONS = catalog.METRICS
+METRIC_ALIASES = catalog.ALIASES
 
 
 def get_metric_definition(metric: str | None = None) -> dict[str, Any]:
@@ -249,7 +241,7 @@ def get_metric_definition(metric: str | None = None) -> dict[str, Any]:
                 "warning": "未知指标，请查询指标目录。", "evidence": []}
     return {"status": "definition", "metric": key or "catalog", "definition": DEFINITIONS.get(key),
             "catalog": DEFINITIONS if not key else None,
-            "evidence": [source("dashboard/metrics_dictionary.md", "指标定义与口径"), source("sql/08_metrics.sql", "指标计算 SQL")]}
+            "evidence": [source("dashboard/metrics_dictionary.md", "指标定义与口径"), source(DEFINITIONS[key]["source"] if key else "sql/08_metrics.sql", "指标计算 SQL")]}
 
 
 def get_rfm(date: str | None = None, start_date: str | None = None,
@@ -361,6 +353,7 @@ def validate_tool_args(name: str, args: Any) -> dict[str, Any]:
     return validate_dates(**args)
 
 
+@observed("tool")
 def dispatch_tool(name: str, args: Any) -> dict[str, Any]:
     validated = validate_tool_args(name, args)
     return TOOLS[name](validated)
@@ -441,7 +434,8 @@ def metric_from_question(question: str) -> dict[str, str]:
                           (("付费用户率", "付费率"), "paying_user_rate"), (("频次",), "avg_frequency"), (("gmv", "拆解"), "gmv")]:
         if any(word in text for word in words):
             return {"metric": metric}
-    return {}
+    matches = catalog.metric_ids(question)
+    return {"metric": matches[0]} if len(matches) == 1 else {}
 
 
 def merge_evidence(results: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -492,6 +486,8 @@ def summarize_result(name: str, result: dict[str, Any]) -> str:
                          f"历史消费总额 {format_number(result['monetary_sum'])}。{result['caveat']}")
     if name == "query_sql":
         labels = {"dt": "日期", "brand": "品牌", "view_users": "浏览人数", "purchase_users": "购买人数",
+                  "user_segment": "用户分层", "segment_monetary": "消费金额",
+                  "purchase_events": "购买事件", "quality_status": "质量状态",
                   "month": "月份", "total_gmv": "月度 GMV", "gmv": "GMV", "view_to_purchase_rate": "浏览购买人数比"}
         title = "全期头部品牌样本" if result["table"] == "brands" else "查询结果"
         lines = ["，".join(f"{labels.get(key, key)} {format_number(value)}" for key, value in row.items())
@@ -572,6 +568,7 @@ def tool_schemas() -> list[dict[str, Any]]:
     return schemas
 
 
+@observed("model")
 def call_llm(url: str, key: str, payload: dict[str, Any]) -> dict[str, Any]:
     headers = {"Content-Type": "application/json"}
     if key:
@@ -692,89 +689,31 @@ def llm_answer(question: str) -> dict[str, Any] | None:
 
 
 def dashboard() -> dict[str, Any]:
-    results = [{"tool": name, "result": dispatch_tool(name, {})} for name in ("get_kpis", "get_funnel")]
-    return {"results": results, "evidence": merge_evidence(results), "manifest": read_manifest()}
+    from agent.visuals import charts_for
+    results = [{"tool": name, "result": dispatch_tool(name, {})}
+               for name in ("get_kpis", "get_funnel", "get_data_quality", "get_rfm")]
+    charts = [spec for item in results for spec in charts_for({"results": [item]})]
+    charts.sort(key=lambda spec: spec["kind"] != "line")
+    return {"results": results, "evidence": merge_evidence(results), "manifest": read_manifest(),
+            "charts": charts}
 
 
 def evidence_allowed(target: Path) -> bool:
     if target.parent == RESULTS.resolve():
         return target.suffix in {".csv", ".json"} and (target.name.startswith("analysis_") or target.name in {"manifest.json", "churn_high_risk_users.csv"})
-    allowed = {ROOT / "dashboard" / "metrics_dictionary.md", ROOT / "reports" / "final_report.md"}
+    allowed = {ROOT / "dashboard" / "metrics_dictionary.md", ROOT / "reports" / "final_report.md",
+               ROOT / "ab_test" / "ab_test_design.md", catalog.ROOT / "examples.json"}
     return target in {path.resolve() for path in allowed} or (target.parent == (ROOT / "sql").resolve() and target.suffix == ".sql")
 
-
-class Handler(BaseHTTPRequestHandler):
-    def log_message(self, format: str, *args: Any) -> None:
-        return
-
-    def send_json(self, value: Any, status: int = HTTPStatus.OK) -> None:
-        body = json.dumps(value, ensure_ascii=False, allow_nan=False).encode("utf-8")
-        self.send_response(status)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        self.wfile.write(body)
-
-    def do_GET(self) -> None:
-        path = unquote(urlsplit(self.path).path)
-        if path == "/api/health":
-            self.send_json({"ok": True, "llm_enabled": model_configured(),
-                            "snapshot_status": read_manifest().get("status", "legacy_snapshot")})
-            return
-        if path == "/api/dashboard":
-            self.send_json(dashboard())
-            return
-        if path.startswith("/evidence/"):
-            target = (ROOT / path.removeprefix("/evidence/")).resolve()
-            if ROOT not in target.parents or not evidence_allowed(target) or not target.is_file():
-                self.send_error(HTTPStatus.NOT_FOUND)
-                return
-        else:
-            target = (STATIC / ("index.html" if path in {"/", ""} else path.lstrip("/"))).resolve()
-            if STATIC not in target.parents or not target.is_file():
-                self.send_error(HTTPStatus.NOT_FOUND)
-                return
-        body = target.read_bytes()
-        self.send_response(HTTPStatus.OK)
-        self.send_header("Content-Type", "text/html; charset=utf-8" if target.suffix == ".html" else "text/plain; charset=utf-8")
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        self.wfile.write(body)
-
-    def do_POST(self) -> None:
-        if self.path not in {"/api/ask", "/api/preview"}:
-            self.send_error(HTTPStatus.NOT_FOUND)
-            return
-        try:
-            size = int(self.headers.get("Content-Length", "0"))
-            if not 0 < size <= 16384:
-                raise ValueError("请求体长度无效")
-            body = json.loads(self.rfile.read(size).decode("utf-8"))
-            if not isinstance(body, dict) or set(body) != {"question"} or not isinstance(body["question"], str):
-                raise ValueError("请求仅接受字符串 question")
-            question = body["question"].strip()
-            if not question or len(question) > 4000:
-                raise ValueError("question 必须为 1–4000 字符")
-            if self.path == "/api/preview":
-                from agent.briefs import preview
-                self.send_json(preview(question))
-                return
-            from agent.plan_cache import web_plans
-            self.send_json(web_plans.answer(question))
-        except (ValueError, UnicodeDecodeError) as exc:
-            self.send_json({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
-        except Exception as exc:
-            self.send_json({"error": type(exc).__name__}, HTTPStatus.INTERNAL_SERVER_ERROR)
 
 def main() -> None:
     from agent.config import load_provider
     load_provider()
     host, port = os.environ.get("AGENT_HOST", "127.0.0.1"), int(os.environ.get("AGENT_PORT", "8787"))
-    server = ThreadingHTTPServer((host, port), Handler)
-    print(f"E-commerce diagnosis agent: http://{host}:{port}")
-    server.serve_forever()
+    import uvicorn
+    from agent.api import create_app
+    uvicorn.run(create_app(), host=host, port=port, access_log=False)
+
 
 if __name__ == "__main__":
     main()

@@ -1,2 +1,6 @@
 # The snapshot manifest hashes the exact exported bytes on every platform.
 reports/sql_outputs/*.csv -text -whitespace
+
+# Keep Vue scoped style IDs and compiled templates stable on Windows and Linux.
+frontend/** text=auto eol=lf
+agent/static/** text=auto eol=lf

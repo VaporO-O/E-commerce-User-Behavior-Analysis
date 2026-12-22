@@ -1,0 +1,262 @@
+{
+  "gmv": {
+    "name": "GMV",
+    "formula": "SUM(purchase.price)",
+    "decomposition": "活跃用户 × 付费用户率 × 每位买家的平均订单数 × 客单价",
+    "grain": "purchase event",
+    "caveat": "purchase event 不是严格订单；所有因子须使用同一统计窗口。",
+    "aliases": [
+      "成交额",
+      "成交总额",
+      "成交金额",
+      "销售额",
+      "销售金额",
+      "交易额",
+      "交易总额",
+      "北极星指标"
+    ],
+    "scope": [
+      "day",
+      "full",
+      "range"
+    ],
+    "tool": "get_kpis",
+    "source": "sql/08_metrics.sql"
+  },
+  "aov": {
+    "name": "AOV",
+    "formula": "GMV / COUNT(DISTINCT purchase.user_session)",
+    "grain": "近似订单",
+    "caveat": "user_session 只是订单代理，不能替代 order_id。",
+    "aliases": [
+      "客单价",
+      "平均订单金额",
+      "每单均价",
+      "单均金额"
+    ],
+    "scope": [
+      "day",
+      "full"
+    ],
+    "tool": "get_kpis",
+    "source": "sql/08_metrics.sql"
+  },
+  "paying_user_rate": {
+    "name": "付费用户率",
+    "formula": "购买用户 / 统计期活跃用户",
+    "grain": "user",
+    "caveat": "按天和全期的分母不同，不能混用。",
+    "aliases": [
+      "付费率",
+      "买家占比",
+      "付费用户占比"
+    ],
+    "scope": [
+      "day",
+      "full"
+    ],
+    "tool": "get_kpis",
+    "source": "sql/08_metrics.sql"
+  },
+  "view_to_cart_rate": {
+    "name": "同日加购与浏览用户比率",
+    "formula": "cart users / view users",
+    "grain": "daily user",
+    "caveat": "日指标使用无序同日独立行为用户数比值，分子不一定是分母的子集，可能超过 100%；不能当作严格有序漏斗转化概率。",
+    "aliases": [
+      "同日浏览到加购人数比",
+      "同日浏览到加购转化率"
+    ],
+    "scope": [
+      "day"
+    ],
+    "tool": "get_kpis",
+    "source": "sql/08_metrics.sql"
+  },
+  "cart_to_purchase_rate": {
+    "name": "同日购买与加购用户比率",
+    "formula": "purchase users / cart users",
+    "grain": "daily user",
+    "caveat": "无序同日口径：购买用户不一定在当日加购，分子不一定是分母的子集，可能超过 1（100%）；不能当作严格有序漏斗转化概率。",
+    "aliases": [
+      "同日加购到购买人数比"
+    ],
+    "scope": [
+      "day"
+    ],
+    "tool": "get_kpis",
+    "source": "sql/08_metrics.sql"
+  },
+  "view_to_purchase_rate": {
+    "name": "同日购买与浏览用户比率",
+    "formula": "purchase users / view users",
+    "grain": "daily user",
+    "caveat": "无序同日口径：购买用户不一定在当日浏览，分子不一定是分母的子集，可能超过 1（100%）；不能当作严格有序漏斗转化概率。",
+    "aliases": [
+      "同日浏览到购买人数比"
+    ],
+    "scope": [
+      "day"
+    ],
+    "tool": "get_kpis",
+    "source": "sql/08_metrics.sql"
+  },
+  "repurchase_rate": {
+    "name": "复购率",
+    "formula": "购买过 >=2 个不同 session 的用户 / 购买用户",
+    "grain": "user",
+    "caveat": "应优先替换为真实 order_id，并固定观察窗口。",
+    "aliases": [
+      "重复购买率",
+      "回购率"
+    ],
+    "scope": [
+      "full"
+    ],
+    "tool": "get_kpis",
+    "source": "sql/08_metrics.sql"
+  },
+  "avg_frequency": {
+    "name": "平均购买频次",
+    "formula": "订单数 / 购买用户",
+    "grain": "user",
+    "caveat": "当前订单数使用 user_session 近似，窗口内去重，不能叠加日用户数。",
+    "aliases": [
+      "购买频次",
+      "人均购买次数",
+      "每位买家的平均订单数"
+    ],
+    "scope": [
+      "day",
+      "full"
+    ],
+    "tool": "get_kpis",
+    "source": "sql/08_metrics.sql"
+  },
+  "arppu": {
+    "name": "ARPPU",
+    "formula": "GMV / 去重购买用户数",
+    "grain": "购买用户",
+    "caveat": "分母为买家，客单价的分母为购买会话。",
+    "aliases": [
+      "每位买家平均消费金额",
+      "付费用户人均收入",
+      "买家人均消费"
+    ],
+    "scope": [
+      "day",
+      "full"
+    ],
+    "tool": "get_kpis",
+    "source": "sql/08_metrics.sql"
+  },
+  "orders": {
+    "name": "订单数",
+    "formula": "COUNT(DISTINCT purchase.user_session)",
+    "grain": "购买会话",
+    "caveat": "订单以购买会话近似。多件商品可属于同一购买会话。",
+    "aliases": [
+      "购买会话数",
+      "下单量"
+    ],
+    "scope": [
+      "day",
+      "full"
+    ],
+    "tool": "get_kpis",
+    "source": "sql/08_metrics.sql"
+  },
+  "paying_users": {
+    "name": "购买用户数",
+    "formula": "COUNT(DISTINCT purchase.user_id)",
+    "grain": "购买用户",
+    "caveat": "同一买家跨日重复出现，日值不能相加。",
+    "aliases": [
+      "付费人数",
+      "购买人数",
+      "买家数",
+      "付费用户数",
+      "成交人数"
+    ],
+    "scope": [
+      "day",
+      "full"
+    ],
+    "tool": "get_kpis",
+    "source": "sql/08_metrics.sql"
+  },
+  "dau": {
+    "name": "日活跃用户",
+    "formula": "当日去重 user_id 数",
+    "grain": "日用户",
+    "caveat": "同一用户在一天内多次访问只计一次。",
+    "aliases": [
+      "日活",
+      "日活人数",
+      "日活跃用户数"
+    ],
+    "scope": [
+      "day"
+    ],
+    "tool": "get_kpis",
+    "source": "sql/08_metrics.sql"
+  },
+  "total_users": {
+    "name": "总活跃用户",
+    "formula": "统计期内去重 user_id 数",
+    "grain": "用户",
+    "caveat": "不能跨日累加日活跃用户。",
+    "aliases": [
+      "全期活跃用户",
+      "总用户数"
+    ],
+    "scope": [
+      "full"
+    ],
+    "tool": "get_kpis",
+    "source": "sql/08_metrics.sql"
+  },
+  "strict_conversion": {
+    "name": "严格浏览到购买转化率",
+    "formula": "依次浏览、加购、购买的用户数 / 浏览用户数",
+    "grain": "全期用户",
+    "caveat": "只统计按时间先后完成路径的用户，不能用同日无序人数比替代。",
+    "aliases": [
+      "严格购买转化率",
+      "严格有序转化率"
+    ],
+    "scope": [
+      "full"
+    ],
+    "tool": "get_funnel",
+    "source": "sql/05_funnel.sql"
+  },
+  "strict_view_cart": {
+    "name": "严格浏览到加购转化率",
+    "formula": "浏览后加购用户数 / 浏览用户数",
+    "grain": "全期用户",
+    "caveat": "只统计按时间先后完成路径的用户，不能用同日无序人数比替代。",
+    "aliases": [
+      "有序浏览到加购转化率"
+    ],
+    "scope": [
+      "full"
+    ],
+    "tool": "get_funnel",
+    "source": "sql/05_funnel.sql"
+  },
+  "strict_cart_purchase": {
+    "name": "严格加购到购买转化率",
+    "formula": "完成浏览、加购、购买的用户数 / 浏览后加购用户数",
+    "grain": "全期用户",
+    "caveat": "只统计按时间先后完成路径的用户，不能用同日无序人数比替代。",
+    "aliases": [
+      "有序加购到购买转化率"
+    ],
+    "scope": [
+      "full"
+    ],
+    "tool": "get_funnel",
+    "source": "sql/05_funnel.sql"
+  }
+}

@@ -1,0 +1,20 @@
+name: commerce-agent
+services:
+  workbench:
+    build: .
+    ports:
+      - "127.0.0.1:${WORKBENCH_PORT:-18787}:8787"
+    volumes:
+      - sessions:/state
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=128m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    env_file:
+      - path: .env.docker
+        required: false
+        format: raw
+volumes:
+  sessions:

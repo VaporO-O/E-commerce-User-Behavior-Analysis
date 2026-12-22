@@ -10,7 +10,7 @@ from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from agent import app, briefs, queries
+from agent import app, briefs, knowledge, queries
 
 
 class Investigation(TypedDict, total=False):
@@ -265,9 +265,11 @@ def investigate(question, query):
             prompt += "比较两天使用 daily 表，必须同时选择 dt 和指标列，WHERE dt IN (起始日期,结束日期)，按 dt 升序。"
         elif "gmv" in question.lower():
             prompt += "按日排名使用 daily 表，返回 dt, gmv，ORDER BY gmv 排序，LIMIT 指定天数。"
+    retrieved = knowledge.retrieve(question, queries.example_id(question, query))
+    prompt += knowledge.prompt_context(retrieved)
     scope = f"\n日期范围 {json.dumps(query)}" if query else ""
     messages = [{"role": "system", "content": prompt}, {"role": "user", "content": question + scope}]
     state = graph().invoke({"question": question, "query": query, "messages": messages,
                             "steps": [], "results": [], "rounds": 0, "tokens": 0, "sql_only": sql_only},
                            {"recursion_limit": 12})
-    return state["response"] | {"workflow": state["steps"], "tokens": state["tokens"]}
+    return state["response"] | {"workflow": state["steps"], "tokens": state["tokens"], "knowledge": retrieved}
