@@ -1,5 +1,7 @@
 # Agent 评测
 
+新增 [200 个用例的评测与消融](../docs/benchmark.md)，与下方历史固定题分开计分。运行 `python -m evals.runner` 默认只评 120 个开发用例。
+
 默认运行完全离线，不会因环境中存在 API Key 自动调用模型：
 
 ```powershell

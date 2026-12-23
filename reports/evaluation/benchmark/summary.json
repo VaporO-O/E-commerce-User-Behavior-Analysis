@@ -1,0 +1,784 @@
+{
+  "created": "2026-12-23T10:57:42.131779+00:00",
+  "dataset": "78352514638f4de792625ca3b681c244b3177daf6402f60123b5b3151e5ac1cb",
+  "review": "pending",
+  "turns": 260,
+  "summary": {
+    "total": 200,
+    "passed": 194,
+    "p50_ms": 1.79,
+    "p95_ms": 17.32,
+    "failures": {
+      "routing": 2,
+      "evidence": 1,
+      "boundary": 2,
+      "retrieval": 3
+    }
+  },
+  "suites": {
+    "business": {
+      "total": 40,
+      "passed": 37,
+      "p50_ms": 2.86,
+      "p95_ms": 5.07,
+      "failures": {
+        "routing": 2,
+        "evidence": 1,
+        "boundary": 2
+      }
+    },
+    "memory": {
+      "total": 30,
+      "passed": 30,
+      "p50_ms": 6.59,
+      "p95_ms": 20.39,
+      "failures": {}
+    },
+    "planning": {
+      "total": 25,
+      "passed": 25,
+      "p50_ms": 8.38,
+      "p95_ms": 19.5,
+      "failures": {}
+    },
+    "rag": {
+      "total": 40,
+      "passed": 37,
+      "p50_ms": 1.08,
+      "p95_ms": 1.93,
+      "failures": {
+        "retrieval": 3
+      },
+      "positive": 33,
+      "negative": 7,
+      "top1": 25,
+      "recall3": 0.9091,
+      "mrr3": 0.8333,
+      "abstained": 7
+    },
+    "robustness": {
+      "total": 15,
+      "passed": 15,
+      "p50_ms": 1.27,
+      "p95_ms": 6.95,
+      "failures": {}
+    },
+    "sql": {
+      "total": 50,
+      "passed": 50,
+      "p50_ms": 0.66,
+      "p95_ms": 3.3,
+      "failures": {},
+      "exact_rows": 50
+    }
+  },
+  "splits": {
+    "dev": {
+      "total": 120,
+      "passed": 119,
+      "p50_ms": 1.91,
+      "p95_ms": 17.32,
+      "failures": {
+        "retrieval": 1
+      }
+    },
+    "test": {
+      "total": 40,
+      "passed": 36,
+      "p50_ms": 1.45,
+      "p95_ms": 8.38,
+      "failures": {
+        "evidence": 1,
+        "routing": 1,
+        "boundary": 2,
+        "retrieval": 2
+      }
+    },
+    "validation": {
+      "total": 40,
+      "passed": 39,
+      "p50_ms": 1.83,
+      "p95_ms": 18.86,
+      "failures": {
+        "routing": 1
+      }
+    }
+  },
+  "before": {
+    "total": 160,
+    "passed": 130,
+    "p50_ms": 1.72,
+    "p95_ms": 14.67,
+    "failures": {
+      "routing": 18,
+      "numeric": 2,
+      "evidence": 1,
+      "answer": 7,
+      "retrieval": 7,
+      "metric": 1,
+      "execution_accuracy": 1,
+      "context": 4,
+      "ranking": 1
+    }
+  },
+  "development": {
+    "total": 160,
+    "passed": 158,
+    "p50_ms": 1.88,
+    "p95_ms": 17.61,
+    "failures": {
+      "routing": 1,
+      "retrieval": 1
+    }
+  },
+  "delta": {
+    "fixed": [
+      "B010",
+      "B011",
+      "B021",
+      "B022",
+      "B023",
+      "B024",
+      "B026",
+      "B028",
+      "B029",
+      "R001",
+      "R005",
+      "R006",
+      "R015",
+      "R026",
+      "R027",
+      "S008",
+      "S013",
+      "S015",
+      "S016",
+      "S025",
+      "S026",
+      "S027",
+      "S028",
+      "S040",
+      "M019",
+      "M021",
+      "M022",
+      "M024"
+    ],
+    "regressed": []
+  },
+  "generation_tokens": 24079,
+  "model": {
+    "total": 10,
+    "passed": 9,
+    "p50_ms": 4696.06,
+    "p95_ms": 18396.44,
+    "failures": {
+      "metric": 1,
+      "execution_accuracy": 1,
+      "answer": 1
+    },
+    "exact_rows": 9,
+    "model": "gpt-6.2-sol",
+    "tokens": 64777,
+    "calls": 10
+  },
+  "experiments": {
+    "rag": {
+      "bm25": {
+        "total": 32,
+        "passed": 26,
+        "p50_ms": 0.64,
+        "p95_ms": 0.85,
+        "failures": {
+          "retrieval": 5,
+          "false_retrieval": 1
+        },
+        "positive": 27,
+        "negative": 5,
+        "top1": 20,
+        "recall3": 0.8148,
+        "mrr3": 0.7716,
+        "abstained": 4,
+        "failed_ids": [
+          "R001",
+          "R006",
+          "R012",
+          "R015",
+          "R026",
+          "R032"
+        ]
+      },
+      "tfidf": {
+        "total": 32,
+        "passed": 9,
+        "p50_ms": 0.62,
+        "p95_ms": 1.07,
+        "failures": {
+          "retrieval": 23
+        },
+        "positive": 27,
+        "negative": 5,
+        "top1": 5,
+        "recall3": 0.1667,
+        "mrr3": 0.1852,
+        "abstained": 5,
+        "failed_ids": [
+          "R001",
+          "R003",
+          "R004",
+          "R005",
+          "R006",
+          "R008",
+          "R009",
+          "R010",
+          "R011",
+          "R012",
+          "R013",
+          "R014",
+          "R015",
+          "R017",
+          "R018",
+          "R019",
+          "R020",
+          "R025",
+          "R026",
+          "R027",
+          "R028",
+          "R030",
+          "R031"
+        ]
+      },
+      "hybrid": {
+        "total": 32,
+        "passed": 21,
+        "p50_ms": 0.63,
+        "p95_ms": 1.09,
+        "failures": {
+          "retrieval": 11
+        },
+        "positive": 27,
+        "negative": 5,
+        "top1": 15,
+        "recall3": 0.6111,
+        "mrr3": 0.5926,
+        "abstained": 5,
+        "failed_ids": [
+          "R001",
+          "R004",
+          "R005",
+          "R006",
+          "R009",
+          "R012",
+          "R015",
+          "R025",
+          "R026",
+          "R027",
+          "R031"
+        ]
+      },
+      "baseline": {
+        "total": 32,
+        "passed": 25,
+        "p50_ms": 0.72,
+        "p95_ms": 1.17,
+        "failures": {
+          "retrieval": 7
+        },
+        "positive": 27,
+        "negative": 5,
+        "top1": 17,
+        "recall3": 0.7407,
+        "mrr3": 0.6852,
+        "abstained": 5,
+        "failed_ids": [
+          "R001",
+          "R005",
+          "R006",
+          "R012",
+          "R015",
+          "R026",
+          "R027"
+        ]
+      },
+      "current": {
+        "total": 32,
+        "passed": 31,
+        "p50_ms": 0.64,
+        "p95_ms": 1.16,
+        "failures": {
+          "retrieval": 1
+        },
+        "positive": 27,
+        "negative": 5,
+        "top1": 23,
+        "recall3": 0.963,
+        "mrr3": 0.9074,
+        "abstained": 5,
+        "failed_ids": [
+          "R012"
+        ]
+      }
+    },
+    "memory": {
+      "no_memory": {
+        "total": 24,
+        "passed": 0,
+        "p50_ms": 5.38,
+        "p95_ms": 7.16,
+        "failures": {
+          "context": 24,
+          "routing": 18,
+          "scope": 6,
+          "numeric": 6,
+          "answer": 6
+        },
+        "failed_ids": [
+          "M001",
+          "M002",
+          "M003",
+          "M004",
+          "M005",
+          "M006",
+          "M007",
+          "M008",
+          "M009",
+          "M010",
+          "M011",
+          "M012",
+          "M013",
+          "M014",
+          "M015",
+          "M016",
+          "M017",
+          "M018",
+          "M019",
+          "M020",
+          "M021",
+          "M022",
+          "M023",
+          "M024"
+        ]
+      },
+      "current": {
+        "total": 24,
+        "passed": 24,
+        "p50_ms": 6.48,
+        "p95_ms": 13.49,
+        "failures": {},
+        "failed_ids": []
+      }
+    },
+    "sql": {
+      "no_alias": {
+        "total": 40,
+        "passed": 16,
+        "p50_ms": 0.17,
+        "p95_ms": 0.54,
+        "failures": {
+          "routing": 24
+        },
+        "exact_rows": 16,
+        "failed_ids": [
+          "S002",
+          "S003",
+          "S005",
+          "S006",
+          "S007",
+          "S009",
+          "S010",
+          "S011",
+          "S012",
+          "S013",
+          "S014",
+          "S015",
+          "S016",
+          "S017",
+          "S019",
+          "S020",
+          "S022",
+          "S023",
+          "S024",
+          "S025",
+          "S026",
+          "S027",
+          "S028",
+          "S029"
+        ]
+      },
+      "current": {
+        "total": 40,
+        "passed": 40,
+        "p50_ms": 0.64,
+        "p95_ms": 0.92,
+        "failures": {},
+        "exact_rows": 40,
+        "failed_ids": []
+      }
+    },
+    "planning": {
+      "single": {
+        "total": 20,
+        "passed": 0,
+        "p50_ms": 0.94,
+        "p95_ms": 2.37,
+        "failures": {
+          "planning": 18,
+          "routing": 10,
+          "numeric": 8,
+          "growth_rate": 8,
+          "daily_rate": 2,
+          "audit": 6,
+          "sensitivity": 6,
+          "attribution": 8,
+          "denominator": 10,
+          "derived": 10
+        },
+        "failed_ids": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010",
+          "P011",
+          "P012",
+          "P013",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P018",
+          "P019",
+          "P020"
+        ]
+      },
+      "current": {
+        "total": 20,
+        "passed": 20,
+        "p50_ms": 11.81,
+        "p95_ms": 20.93,
+        "failures": {},
+        "failed_ids": []
+      }
+    },
+    "performance": {
+      "uncached": {
+        "total": 32,
+        "passed": 31,
+        "p50_ms": 4.71,
+        "p95_ms": 6.9,
+        "failures": {
+          "routing": 1
+        },
+        "timed": 96,
+        "failed_ids": [
+          "B027"
+        ]
+      },
+      "current": {
+        "total": 32,
+        "passed": 31,
+        "p50_ms": 2.14,
+        "p95_ms": 3.15,
+        "failures": {
+          "routing": 1
+        },
+        "timed": 96,
+        "failed_ids": [
+          "B027"
+        ]
+      }
+    }
+  },
+  "failures": [
+    {
+      "id": "S023",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "order_conditions",
+      "trace_id": "f4eafdf0f15c60a3c0db76aaa834b23f",
+      "status": "fail",
+      "failures": [
+        "metric",
+        "execution_accuracy",
+        "answer"
+      ],
+      "ms": 5466.69,
+      "turns": [
+        {
+          "question": "按城市汇总profit不低于0的金额",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "北京",
+                "result": 830
+              },
+              {
+                "dimension": "青岛",
+                "result": 600
+              },
+              {
+                "dimension": "合肥",
+                "result": 360
+              },
+              {
+                "dimension": "南宁",
+                "result": 180
+              }
+            ]
+          },
+          "checks": [
+            "metric",
+            "execution_accuracy",
+            "answer"
+          ],
+          "answer": "合肥 · profit合计 83\n青岛 · profit合计 83\n北京 · profit合计 81\n南宁 · profit合计 27",
+          "mode": "source_model",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT a.\"city\" AS dimension, SUM(a.\"profit\") AS result FROM \"orders\" AS a WHERE a.\"profit\" >= ? GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 50"
+          ]
+        }
+      ],
+      "engine": "model_plan"
+    },
+    {
+      "id": "B027",
+      "suite": "business",
+      "split": "validation",
+      "origin": "provider",
+      "family": "payer_ratios",
+      "trace_id": "0fa25ead51d248ca8f69229aac294620",
+      "status": "fail",
+      "failures": [
+        "routing"
+      ],
+      "ms": 2.24,
+      "turns": [
+        {
+          "question": "10月13日的付费比例是多少？",
+          "expected": {
+            "value": 0.0894
+          },
+          "checks": [
+            "routing"
+          ],
+          "answer": "想查询2019-10-13的哪个指标？",
+          "mode": "clarification",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ],
+      "engine": "offline"
+    },
+    {
+      "id": "B033",
+      "suite": "business",
+      "split": "test",
+      "origin": "provider",
+      "family": "unsupported_distinct_window",
+      "trace_id": "3c154bd0351541d695e9fe11013045e9",
+      "status": "fail",
+      "failures": [
+        "evidence",
+        "routing",
+        "boundary"
+      ],
+      "ms": 2.21,
+      "turns": [
+        {
+          "question": "10月5日至10月11日去重购买用户数是多少？",
+          "expected": {
+            "kind": "unavailable",
+            "key": "paying_users",
+            "date": "2019-10-05",
+            "end": "2019-10-11"
+          },
+          "checks": [
+            "evidence",
+            "routing",
+            "boundary"
+          ],
+          "answer": "查询范围：2019-10-05 至 2019-10-11。\n\n未给年份，按当前快照的年份补全。\n\nget_funnel：数据不可用。严格漏斗只有全期结果，尚无指定日期范围的有序漏斗。",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-10-05",
+            "end_date": "2019-10-11"
+          },
+          "tools": [
+            "get_funnel"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ],
+      "engine": "offline"
+    },
+    {
+      "id": "B039",
+      "suite": "business",
+      "split": "test",
+      "origin": "provider",
+      "family": "unsupported_distinct_window",
+      "trace_id": "80701696062647338dd0b523f29b6d3b",
+      "status": "fail",
+      "failures": [
+        "boundary"
+      ],
+      "ms": 4.04,
+      "turns": [
+        {
+          "question": "10月5日至10月11日总活跃用户数是多少？",
+          "expected": {
+            "kind": "unavailable",
+            "key": "total_users",
+            "date": "2019-10-05",
+            "end": "2019-10-11"
+          },
+          "checks": [
+            "boundary"
+          ],
+          "answer": "查询范围：2019-10-05 至 2019-10-11。\n\n未给年份，按当前快照的年份补全。\n\nGMV 496,305.58，购买用户 不可用，客单价 不可用，ARPPU 不可用。区间只汇总可加的 GMV 和事件数；用户、订单会话、复购与相关比率需要明细去重，不能把日值相加。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-10-05",
+            "end_date": "2019-10-11"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ],
+      "engine": "offline"
+    },
+    {
+      "id": "R012",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "pricing_terms",
+      "trace_id": "0d7813955d5546aeafae3e7348529eee",
+      "status": "fail",
+      "failures": [
+        "retrieval"
+      ],
+      "ms": 0.82,
+      "turns": [
+        {
+          "question": "整段时间内访问过的用户数属于什么指标？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "total_users"
+            ]
+          },
+          "checks": [
+            "retrieval"
+          ],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ],
+      "engine": "offline"
+    },
+    {
+      "id": "R033",
+      "suite": "rag",
+      "split": "test",
+      "origin": "provider",
+      "family": "experiment_paths",
+      "trace_id": "2ac008a50d5645309a53a3ca28e2b7dd",
+      "status": "fail",
+      "failures": [
+        "retrieval"
+      ],
+      "ms": 1.45,
+      "turns": [
+        {
+          "question": "分流单位应选择人还是会话？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "ab_unit"
+            ]
+          },
+          "checks": [
+            "retrieval"
+          ],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ],
+      "engine": "offline"
+    },
+    {
+      "id": "R034",
+      "suite": "rag",
+      "split": "test",
+      "origin": "provider",
+      "family": "experiment_paths",
+      "trace_id": "701785b8938244e394d01b35e6344b04",
+      "status": "fail",
+      "failures": [
+        "retrieval"
+      ],
+      "ms": 1.31,
+      "turns": [
+        {
+          "question": "如何排查实验分桶比例异常？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "ab_guard"
+            ]
+          },
+          "checks": [
+            "retrieval"
+          ],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "ab_unit"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ],
+      "engine": "offline"
+    }
+  ]
+}

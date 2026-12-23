@@ -2,6 +2,7 @@
 import { computed, ref, onMounted } from 'vue'
 import { Play, RefreshCw, Activity, ClipboardCheck, History } from 'lucide-vue-next'
 import { request, num } from './data'
+import Benchmark from './Benchmark.vue'
 
 interface Suite {
   name: string
@@ -44,8 +45,10 @@ const tabs = [
   {text:'问答监控',icon:Activity},
   {text:'离线回归',icon:ClipboardCheck},
   {text:'历史模型评测',icon:History},
+  {text:'实验与错题',icon:ClipboardCheck},
 ]
 const tab = ref(0)
+const revision = ref(0)
 const waiting = ref(false)
 const message = ref('')
 const data = ref<Evaluation>()
@@ -73,6 +76,10 @@ const metrics = computed(() => {
 })
 async function load(run = false) {
   if (waiting.value) return
+  if (tab.value === 3) {
+    revision.value++
+    return
+  }
   message.value = ''
   waiting.value = true
   try {
@@ -137,7 +144,8 @@ onMounted(() => load())
       <p v-else>尚无评测结果。运行后保留本次服务启动以来最近一轮成绩。</p>
     </template>
     <p v-if="tab===2">历史真实模型记录 · 固定题曾用于调试，成绩仅反映该题集。未记录逐题耗时的批次显示为「—」。</p>
-    <div v-if="tab!==0 && suites">
+    <Benchmark v-if="tab===3" :key="revision" />
+    <div v-if="(tab===1 || tab===2) && suites">
       <label class="filter"><input type="checkbox" v-model="failuresOnly"/> 仅看未通过题目</label>
       <div class="card suite" v-for="s in suites" :key="s.name">
         <b>{{s.name}}</b>

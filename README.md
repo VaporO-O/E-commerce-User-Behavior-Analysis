@@ -1,16 +1,18 @@
-# Commerce Data Agent · 多数据源智能问数与经营分析
+# Commerce Data Agent · 用自然语言查数据、分析增长
 
-用自然语言查询业务数据，从回答追溯到指标口径、执行 SQL 和数据快照。工作台支持多轮追问、异常复核、交互图表和离线报告。可以从基于 **110 万条行为记录** 的电商案例开始，也可以上传自己的文件，或从 MySQL、PostgreSQL 同步指定表。
+**“11 月销售额比 10 月涨了 23.80%，能说明活动有效吗？”**
+
+这是我做这个 Data Agent 时想解决的问题。查出销售额涨了多少很容易，难的是弄清楚哪些数据影响了判断。你可以直接用中文提问，Agent 会拆解问题、执行 SQL，发现异常后再追查明细。每一步用的指标、查询和结果都能在工作台里查看。
+
+拿项目里的 **110 万条电商行为记录** 来看，10 月和 11 月天数不同，Agent 先按日均销售额比较，算出增幅为 **27.92%**。它又查到 [11 月 15–17 日的数据有异常标记](reports/sql_outputs/analysis_data_quality_daily.csv)，试着去掉这三天重算，[日均增幅](reports/sql_outputs/analysis_metrics_daily.csv)只剩 **3.60%**。这三天对结果影响很大。要判断活动有没有用，还得核对订单流水、入库日志和活动排期。
+
+你也可以上传自己的 CSV、Excel、SQLite 文件，或接入 MySQL、PostgreSQL。如果表里有地区和销售额两列，可以先问“按地区汇总销售额”，再追问“只看前 5 名”。
 
 [快速启动](#快速启动) · [六项核心能力](#六项核心能力) · [评测中心](#评测中心与链路追踪) · [模型实测](#agent-表现) · [部署与监控](docs/workbench-operations.md) · [经营分析报告](reports/final_report.md) · [Power BI](dashboard/Commerce/Commerce.pbip)
 
-> **11 月销售额增长，能说明经营状况改善了吗？**
->
-> 11 月 GMV 比 10 月高 **23.80%**，按日均比较高 **27.92%**。Agent 发现 [11 月 15–17 日的质量标记](reports/sql_outputs/analysis_data_quality_daily.csv)，追加查询异常日的购买事件和金额，再剔除标记日重算。[日均 GMV](reports/sql_outputs/analysis_metrics_daily.csv) 增幅降至 **3.60%**。这说明结论对三天的数据很敏感。判断活动效果还需核对订单流水、入库日志和活动排期。
-
 ![工作台展示每日 GMV、三个待复核日期和推荐分析入口](docs/agent-workbench.png)
 
-[查看增长诊断](docs/agent-growth.png) · [查看销售表分析](docs/agent-import.png) · [下载后离线打开示例报告](docs/agent-growth-report.html) · [查看失败题复盘](docs/agent-evaluation.png)
+[查看增长诊断](docs/agent-growth.png) · [查看销售表分析](docs/agent-import.png) · [下载后离线打开示例报告](docs/agent-growth-report.html) · [查看消融实验与错题复盘](docs/benchmark.md)
 
 ## 快速启动
 
@@ -39,7 +41,7 @@ python -m agent.app
 
 1. 点击首页的「增长诊断」，展开 7 项任务，查看为什么追加两项复核。
 2. 追问「剔除异常后呢？」，对照日均增幅和每日 GMV。点击「会话报告」下载含图表和 SQL 的 HTML。
-3. 打开「评测中心」，在「问答监控」核对本轮工具耗时，再到「离线回归」运行固定题库。
+3. 打开「评测中心 → 实验与错题」，展开 S023，看看为什么 SQL 跑通了，答案却算错了。
 
 ## 六项核心能力
 
@@ -50,7 +52,7 @@ python -m agent.app
 | [多数据源与 Text-to-SQL](#接入自己的数据) | 解析 CSV、Excel、SQLite 和数据库快照的表结构，按字段生成参数化只读查询 | [连接器](agent/connectors.py) · [动态查询](agent/dynamic.py) |
 | [多步分析与纠错](#多步分析如何工作) | LangGraph 按依赖调度任务，发现异常后追加复核，关键证据冲突时停止计算 | [任务调度](agent/planner.py) · [增长诊断](agent/growth.py) |
 | [图表与分析报告](#可视化工作台与报告) | Vue 3 工作台根据聚合结果选择 ECharts 图表，支持明细、图片和离线报告 | [图表规则](agent/visuals.py) · [报告导出](frontend/report.ts) |
-| [评测、追踪与部署](#评测中心与链路追踪) | 回看失败题、耗时和模型回退，支持可选 Langfuse 上报及 Docker Compose 部署 | [评测](agent/evaluation.py) · [链路追踪](agent/observability.py) · [部署](compose.yaml) |
+| [评测、追踪与部署](#评测中心与链路追踪) | 回看失败题、耗时和模型回退，支持可选 Langfuse 上报及 Docker Compose 部署 | [评测与消融](evals/runner.py) · [链路追踪](agent/observability.py) · [部署](compose.yaml) |
 
 ## 评测中心与链路追踪
 
@@ -61,6 +63,15 @@ python -m agent.app
 | [问答监控](docs/agent-traces.png) | 当前浏览器的服务端耗时、中位数、P95、已报告 token、计划复用、回退、暂停和错误。仅统计进入问答处理的请求，预览和评测不计入。 |
 | 离线回归 | 点击「运行离线评测」执行 20 道业务题、5 道 SQL 题和 33 道检索题。无需配置模型，不使用会话历史。保留进程内最近一轮结果。 |
 | [历史模型评测](docs/agent-evaluation.png) | 读取归档的真实模型评测，可筛选失败项。比如 Q03 曾混淆购买事件与去重购买会话，单题复测不覆盖原批次。 |
+| [实验与错题](docs/agent-benchmark.png) | 查看新增 200 个用例、五组消融和真实模型抽测。按错误类型筛选，展开查看标准答案、实际回答、工具与 SQL。页面只读归档。 |
+
+### SQL 跑通了，答案就对了吗？
+
+我让模型“按城市汇总利润不低于 0 的订单金额”。它筛对了订单，却把利润加了起来。北京两笔订单的金额合计是 **830**，模型给出的却是利润合计 **81**。这道题是 10 道真实模型 SQL 抽测里唯一的错题。
+
+我给 Agent 加了一步检查，执行前先把筛选条件和要汇总的字段分开核对。回放这 10 份计划时，检查拦下了这份错误计划，另外 9 份正常通过。原始模型成绩仍按 **9/10** 记录。
+
+我还把“换个说法就查不到指标”“追问前几名时忘了上轮条件”等问题做成了回归测试。补充字段别名、改进指标识别和上下文处理后，同一批开发与验证用例从 **130/160** 提升到 **158/160**，另留的 40 题离线通过了 **36 题**。这批合成题仍待人工复核。[查看题库、五组消融实验和复现命令](docs/benchmark.md)
 
 <details>
 <summary>查看历史评测中 Q03 的口径错误</summary>
@@ -316,13 +327,14 @@ python scripts/run_local_agent.py --prepare
 
 ## 测试与复现
 
-**离线验证**　六个阶段的功能覆盖在 [Python 测试](tests)和[工作台浏览器测试](scripts/check_workbench.py)中。当前版本通过 168 项 Python 测试。以下命令不会请求真实模型。业务题和 SQL 题分别核对工具路由、回答数值、数据来源与统计口径。
+**离线验证**　[Python 测试](tests)覆盖工具路由、口径、数值、模型计划校验和开发集回归。[工作台浏览器测试](scripts/check_workbench.py)检查桌面和移动端交互。以下命令不会请求真实模型。
 
 ```powershell
 python -m unittest discover -s tests -v
 python scripts/evaluate_agent.py
 python scripts/evaluate_agent.py --suite sql
 python -m scripts.benchmark_workbench
+python -m evals.runner --split development --experiment all
 ```
 
 **完整分析流程**　安装分析依赖后，选择下方一种方式运行。程序会恢复缺少的样本，核对数据、训练并评估流失模型、刷新 Power BI 项目、执行行为与 A/B Notebook，最后运行离线测试。首次恢复样本需要联网。

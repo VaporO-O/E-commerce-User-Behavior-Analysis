@@ -1,0 +1,7457 @@
+{
+  "dataset": "78352514638f4de792625ca3b681c244b3177daf6402f60123b5b3151e5ac1cb",
+  "created": "2026-12-23T10:55:24.893941+00:00",
+  "corpus": "e75c80714e9a",
+  "suite": "all",
+  "split": "development",
+  "engine": "offline",
+  "human_review": "pending",
+  "summary": {
+    "total": 160,
+    "passed": 130,
+    "p50_ms": 1.72,
+    "p95_ms": 14.67,
+    "failures": {
+      "routing": 18,
+      "numeric": 2,
+      "evidence": 1,
+      "answer": 7,
+      "retrieval": 7,
+      "metric": 1,
+      "execution_accuracy": 1,
+      "context": 4,
+      "ranking": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "B001",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider",
+      "family": "daily_trading",
+      "trace_id": "84e776bc7daf4ded88fd40aa16db9f9b",
+      "status": "pass",
+      "failures": [],
+      "ms": 11.92,
+      "turns": [
+        {
+          "question": "10月2日的成交金额是多少？",
+          "expected": {
+            "value": 70565.18
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-02。\n\nGMV 70,565.18，购买用户 157，客单价 392.03，ARPPU 449.46。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-02"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B002",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider",
+      "family": "daily_trading",
+      "trace_id": "14f828ddb9b7494b9636510b8832902f",
+      "status": "pass",
+      "failures": [],
+      "ms": 3.36,
+      "turns": [
+        {
+          "question": "2019-11-04的客单价是多少？",
+          "expected": {
+            "value": 359.98
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-04。\n\nGMV 84,595.63，购买用户 197，客单价 359.98，ARPPU 429.42。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-04"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B003",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider",
+      "family": "daily_trading",
+      "trace_id": "dfa9b7ef5bbb4d1f89c9100c5f649e3d",
+      "status": "pass",
+      "failures": [],
+      "ms": 2.41,
+      "turns": [
+        {
+          "question": "10月9日ARPPU是多少？",
+          "expected": {
+            "value": 414.4
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-09。\n\nGMV 68,789.8，购买用户 166，客单价 371.84，ARPPU 414.4。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-09"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B004",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider",
+      "family": "daily_trading",
+      "trace_id": "658fedd439e143feb2d497323a659d46",
+      "status": "pass",
+      "failures": [],
+      "ms": 2.69,
+      "turns": [
+        {
+          "question": "11月7日订单数有多少？",
+          "expected": {
+            "value": 252.0
+          },
+          "checks": [],
+          "answer": "2019-11-07 的订单数为 252。订单以去重的 user_session 近似。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-07"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B005",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider",
+      "family": "daily_trading",
+      "trace_id": "81c99e5017264398a33c8b9e8916697e",
+      "status": "pass",
+      "failures": [],
+      "ms": 3.63,
+      "turns": [
+        {
+          "question": "11月5日购买用户数是多少？",
+          "expected": {
+            "value": 192.0
+          },
+          "checks": [],
+          "answer": "2019-11-05 的购买用户数为 192。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-05"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B006",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider_edited",
+      "family": "daily_trading",
+      "trace_id": "c611c5c228004e25845da44cccc18aaa",
+      "status": "pass",
+      "failures": [],
+      "ms": 3.24,
+      "turns": [
+        {
+          "question": "10月26日日活跃用户有多少？",
+          "expected": {
+            "value": 2040.0
+          },
+          "checks": [],
+          "answer": "2019-10-26 的日活跃用户为 2,040。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-26"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B007",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider",
+      "family": "daily_trading",
+      "trace_id": "89db44b80fb5406482907de85cdc93eb",
+      "status": "pass",
+      "failures": [],
+      "ms": 4.05,
+      "turns": [
+        {
+          "question": "2019-10-11的GMV是多少？",
+          "expected": {
+            "value": 66436.21
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-11。\n\nGMV 66,436.21，购买用户 186，客单价 286.36，ARPPU 357.18。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-11"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B008",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider",
+      "family": "daily_trading",
+      "trace_id": "242ca950648e40449d8bb0fd3d111afb",
+      "status": "pass",
+      "failures": [],
+      "ms": 3.43,
+      "turns": [
+        {
+          "question": "11月23日单均金额是多少？",
+          "expected": {
+            "value": 377.33
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-23。\n\nGMV 72,448.28，购买用户 159，客单价 377.33，ARPPU 455.65。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-23"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B009",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider",
+      "family": "daily_trading",
+      "trace_id": "1ed1c931f22747bba3ab8d6552b704e4",
+      "status": "pass",
+      "failures": [],
+      "ms": 4.78,
+      "turns": [
+        {
+          "question": "2019-11-30每位付费用户平均花费多少？",
+          "expected": {
+            "value": 408.53
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-30。\n\nGMV 81,297.91，购买用户 199，客单价 345.95，ARPPU 408.53。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-30"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B010",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider_edited",
+      "family": "daily_trading",
+      "trace_id": "cb17d5fcc5f147258c77c40fc7b28b2c",
+      "status": "fail",
+      "failures": [
+        "routing"
+      ],
+      "ms": 2.07,
+      "turns": [
+        {
+          "question": "10月18日一共有多少单？",
+          "expected": {
+            "value": 246.0
+          },
+          "checks": [
+            "routing"
+          ],
+          "answer": "当前问题无法用现有规则查询，请说明指标和日期，或启用模型进行自定义汇总查询。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-18"
+          },
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B011",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider",
+      "family": "daily_trading",
+      "trace_id": "257b23c7252d4a3cb13978ff37b777e0",
+      "status": "fail",
+      "failures": [
+        "routing"
+      ],
+      "ms": 1.7,
+      "turns": [
+        {
+          "question": "11月6日买家人数是多少？",
+          "expected": {
+            "value": 202.0
+          },
+          "checks": [
+            "routing"
+          ],
+          "answer": "当前问题无法用现有规则查询，请说明指标和日期，或启用模型进行自定义汇总查询。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-06"
+          },
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B012",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider",
+      "family": "daily_trading",
+      "trace_id": "22cbb9694b5f4f3896f96655f5d45471",
+      "status": "pass",
+      "failures": [],
+      "ms": 2.83,
+      "turns": [
+        {
+          "question": "10月20日DAU有多少？",
+          "expected": {
+            "value": 2417.0
+          },
+          "checks": [],
+          "answer": "2019-10-20 的日活跃用户为 2,417。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-20"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B013",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider",
+      "family": "range_sales",
+      "trace_id": "c33e6c70377448f1978d5ee4b5be5808",
+      "status": "pass",
+      "failures": [],
+      "ms": 3.49,
+      "turns": [
+        {
+          "question": "10月1日至10月7日的GMV是多少？",
+          "expected": {
+            "value": 520777.43
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-01 至 2019-10-07。\n\nGMV 520,777.43，购买用户 不可用，客单价 不可用，ARPPU 不可用。区间只汇总可加的 GMV 和事件数；用户、订单会话、复购与相关比率需要明细去重，不能把日值相加。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-10-01",
+            "end_date": "2019-10-07"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B014",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider",
+      "family": "range_sales",
+      "trace_id": "218d531cc4a34facb7119ef8d7932ae8",
+      "status": "pass",
+      "failures": [],
+      "ms": 3.08,
+      "turns": [
+        {
+          "question": "2019-11-02至2019-11-10成交金额是多少？",
+          "expected": {
+            "value": 727863.57
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-02 至 2019-11-10。\n\nGMV 727,863.57，购买用户 不可用，客单价 不可用，ARPPU 不可用。区间只汇总可加的 GMV 和事件数；用户、订单会话、复购与相关比率需要明细去重，不能把日值相加。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-11-02",
+            "end_date": "2019-11-10"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B015",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider",
+      "family": "range_sales",
+      "trace_id": "6949c0d0d0164b8ba7dd3fd4fedc967e",
+      "status": "pass",
+      "failures": [],
+      "ms": 3.33,
+      "turns": [
+        {
+          "question": "10月29日至11月3日销售额是多少？",
+          "expected": {
+            "value": 395863.95
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-29 至 2019-11-03。\n\nGMV 395,863.95，购买用户 不可用，客单价 不可用，ARPPU 不可用。区间只汇总可加的 GMV 和事件数；用户、订单会话、复购与相关比率需要明细去重，不能把日值相加。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-10-29",
+            "end_date": "2019-11-03"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B016",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider_edited",
+      "family": "range_sales",
+      "trace_id": "50653316d2e848499b721895f2a50378",
+      "status": "pass",
+      "failures": [],
+      "ms": 3.14,
+      "turns": [
+        {
+          "question": "请汇总11月12日至11月18日的成交金额。",
+          "expected": {
+            "value": 1109106.06
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-12 至 2019-11-18。\n\n未给年份，按当前快照的年份补全。\n\nGMV 1,109,106.06，购买用户 不可用，客单价 不可用，ARPPU 不可用。区间只汇总可加的 GMV 和事件数；用户、订单会话、复购与相关比率需要明细去重，不能把日值相加。",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-11-12",
+            "end_date": "2019-11-18"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B017",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider_edited",
+      "family": "range_sales",
+      "trace_id": "77ddc919abd34c60bf939058f12d7019",
+      "status": "pass",
+      "failures": [],
+      "ms": 3.58,
+      "turns": [
+        {
+          "question": "11月16日至11月30日累计销售额是多少？",
+          "expected": {
+            "value": 1725079.32
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-16 至 2019-11-30。\n\n未给年份，按当前快照的年份补全。\n\nGMV 1,725,079.32，购买用户 不可用，客单价 不可用，ARPPU 不可用。区间只汇总可加的 GMV 和事件数；用户、订单会话、复购与相关比率需要明细去重，不能把日值相加。",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-11-16",
+            "end_date": "2019-11-30"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B018",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider",
+      "family": "range_sales",
+      "trace_id": "6d77354e84764d558688ef9b60da438e",
+      "status": "pass",
+      "failures": [],
+      "ms": 2.61,
+      "turns": [
+        {
+          "question": "2019年10月的GMV是多少？",
+          "expected": {
+            "value": 2311223.35
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-01 至 2019-10-31。\n\nGMV 2,311,223.35，购买用户 不可用，客单价 不可用，ARPPU 不可用。区间只汇总可加的 GMV 和事件数；用户、订单会话、复购与相关比率需要明细去重，不能把日值相加。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-10-01",
+            "end_date": "2019-10-31"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B019",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider",
+      "family": "overview_values",
+      "trace_id": "7f7187d192f8468b8a34b601de8e87ea",
+      "status": "pass",
+      "failures": [],
+      "ms": 2.58,
+      "turns": [
+        {
+          "question": "整个周期的平均购买频次是多少？",
+          "expected": {
+            "value": 2.0407
+          },
+          "checks": [],
+          "answer": "全期 的平均购买频次为 2.0407。",
+          "mode": "deterministic",
+          "query": {},
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B020",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider",
+      "family": "overview_values",
+      "trace_id": "3f7d5946bc2842cf9965482091d14b00",
+      "status": "pass",
+      "failures": [],
+      "ms": 2.95,
+      "turns": [
+        {
+          "question": "全期复购率是多少？",
+          "expected": {
+            "value": 0.374
+          },
+          "checks": [],
+          "answer": "全期 的复购率为 37.40%。",
+          "mode": "deterministic",
+          "query": {},
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B021",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider",
+      "family": "overview_values",
+      "trace_id": "0223e1697d1148cc9b234b4166cc8d1b",
+      "status": "fail",
+      "failures": [
+        "routing",
+        "numeric"
+      ],
+      "ms": 5.24,
+      "turns": [
+        {
+          "question": "整个周期共有多少购买用户？",
+          "expected": {
+            "value": 7096.0
+          },
+          "checks": [
+            "routing",
+            "numeric"
+          ],
+          "answer": "严格漏斗中浏览 53,274 人，浏览后加购 10,585 人，加购后购买 5,493 人。浏览到加购转化率 19.87%。无序购买用户 7,096 人。严格漏斗按时间匹配，两个口径的分母不能混用。",
+          "mode": "deterministic",
+          "query": {},
+          "tools": [
+            "get_funnel"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B022",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider",
+      "family": "overview_values",
+      "trace_id": "ee89d8c9307d40dd8440199fb232832f",
+      "status": "fail",
+      "failures": [
+        "evidence",
+        "routing",
+        "numeric",
+        "answer"
+      ],
+      "ms": 2.78,
+      "turns": [
+        {
+          "question": "全部日期合计订单数是多少？",
+          "expected": {
+            "value": 14481.0
+          },
+          "checks": [
+            "evidence",
+            "routing",
+            "numeric",
+            "answer"
+          ],
+          "answer": "订单数 = COUNT(DISTINCT purchase.user_session)。订单以购买会话近似。多件商品可属于同一购买会话。",
+          "mode": "deterministic",
+          "query": {},
+          "tools": [
+            "get_metric_definition"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B023",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider",
+      "family": "overview_values",
+      "trace_id": "29b75701531a480484ff388734d4920c",
+      "status": "fail",
+      "failures": [
+        "answer"
+      ],
+      "ms": 3.09,
+      "turns": [
+        {
+          "question": "整个周期的活跃用户总数是多少？",
+          "expected": {
+            "value": 53280.0
+          },
+          "checks": [
+            "answer"
+          ],
+          "answer": "数据范围为 2019-10-01 至 2019-11-30。\n\nGMV 5,172,468.08，购买用户 7,096，客单价 357.19，ARPPU 728.93。",
+          "mode": "deterministic",
+          "query": {},
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B024",
+      "suite": "business",
+      "split": "dev",
+      "origin": "provider",
+      "family": "overview_values",
+      "trace_id": "4c75c9ae047047f8ac795551e43a7d64",
+      "status": "fail",
+      "failures": [
+        "routing"
+      ],
+      "ms": 0.82,
+      "turns": [
+        {
+          "question": "全期买家的人均消费是多少？",
+          "expected": {
+            "value": 728.93
+          },
+          "checks": [
+            "routing"
+          ],
+          "answer": "当前问题无法用现有规则查询，请说明指标和日期，或启用模型进行自定义汇总查询。",
+          "mode": "deterministic",
+          "query": {},
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B025",
+      "suite": "business",
+      "split": "validation",
+      "origin": "provider",
+      "family": "payer_ratios",
+      "trace_id": "b6913957b0ec4114a57bd1278caa0bb9",
+      "status": "pass",
+      "failures": [],
+      "ms": 2.02,
+      "turns": [
+        {
+          "question": "11月1日的付费用户率是多少？",
+          "expected": {
+            "value": 0.071
+          },
+          "checks": [],
+          "answer": "2019-11-01 的付费用户率为 7.10%。购买用户 157 人 ÷ 活跃用户 2,212 人。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-01"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B026",
+      "suite": "business",
+      "split": "validation",
+      "origin": "provider",
+      "family": "payer_ratios",
+      "trace_id": "014ee1bdc9054acdbd1d98f0c1dad3c9",
+      "status": "fail",
+      "failures": [
+        "answer"
+      ],
+      "ms": 3.08,
+      "turns": [
+        {
+          "question": "10月27日活跃用户中的付款比例是多少？",
+          "expected": {
+            "value": 0.091
+          },
+          "checks": [
+            "answer"
+          ],
+          "answer": "查询范围：2019-10-27。\n\n未给年份，按当前快照的年份补全。\n\nGMV 75,024.54，购买用户 187，客单价 341.02，ARPPU 401.2。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-27"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B027",
+      "suite": "business",
+      "split": "validation",
+      "origin": "provider",
+      "family": "payer_ratios",
+      "trace_id": "eae3983c9b814b5ebbbf791ad9cabb82",
+      "status": "fail",
+      "failures": [
+        "routing"
+      ],
+      "ms": 1.39,
+      "turns": [
+        {
+          "question": "10月13日的付费比例是多少？",
+          "expected": {
+            "value": 0.0894
+          },
+          "checks": [
+            "routing"
+          ],
+          "answer": "想查询2019-10-13的哪个指标？",
+          "mode": "clarification",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B028",
+      "suite": "business",
+      "split": "validation",
+      "origin": "provider",
+      "family": "payer_ratios",
+      "trace_id": "72d4e8bdb3a74144ae82d8e5fa49b5eb",
+      "status": "fail",
+      "failures": [
+        "answer"
+      ],
+      "ms": 2.6,
+      "turns": [
+        {
+          "question": "2019-11-15的活跃用户付费率是多少？",
+          "expected": {
+            "value": 0.0
+          },
+          "checks": [
+            "answer"
+          ],
+          "answer": "查询范围：2019-11-15。\n\nGMV 0，购买用户 0，客单价 不可用，ARPPU 不可用。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-15"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B029",
+      "suite": "business",
+      "split": "validation",
+      "origin": "provider",
+      "family": "payer_ratios",
+      "trace_id": "377e88948b6947679abcb268ab7de107",
+      "status": "fail",
+      "failures": [
+        "answer"
+      ],
+      "ms": 3.44,
+      "turns": [
+        {
+          "question": "11/21付款用户占日活的百分比是多少？",
+          "expected": {
+            "value": 0.064
+          },
+          "checks": [
+            "answer"
+          ],
+          "answer": "查询范围：2019-11-21。\n\n未给年份，按当前快照的年份补全。\n\nGMV 69,244.26，购买用户 173，客单价 351.49，ARPPU 400.26。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-21"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B030",
+      "suite": "business",
+      "split": "validation",
+      "origin": "provider",
+      "family": "payer_ratios",
+      "trace_id": "158249b97f344898b9fad4f6b8df8366",
+      "status": "pass",
+      "failures": [],
+      "ms": 2.28,
+      "turns": [
+        {
+          "question": "10月5日付费用户占比是多少？",
+          "expected": {
+            "value": 0.0969
+          },
+          "checks": [],
+          "answer": "2019-10-05 的付费用户率为 9.69%。购买用户 194 人 ÷ 活跃用户 2,003 人。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-05"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B031",
+      "suite": "business",
+      "split": "validation",
+      "origin": "provider",
+      "family": "payer_ratios",
+      "trace_id": "dfb863c0fd7b4cb7bf047d27959520ee",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.51,
+      "turns": [
+        {
+          "question": "全部日期的付费用户率是多少？",
+          "expected": {
+            "value": 0.1332
+          },
+          "checks": [],
+          "answer": "全期 的付费用户率为 13.32%。购买用户 7,096 人 ÷ 活跃用户 53,280 人。",
+          "mode": "deterministic",
+          "query": {},
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "B032",
+      "suite": "business",
+      "split": "validation",
+      "origin": "provider",
+      "family": "payer_ratios",
+      "trace_id": "14b48287a4df41169569532ccf9057d7",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.95,
+      "turns": [
+        {
+          "question": "2019年11月9日付费用户率是多少？",
+          "expected": {
+            "value": 0.0607
+          },
+          "checks": [],
+          "answer": "2019-11-09 的付费用户率为 6.07%。购买用户 164 人 ÷ 活跃用户 2,703 人。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-09"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R001",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "pricing_terms",
+      "trace_id": "01e12127f8ad405aa281a35162a99f19",
+      "status": "fail",
+      "failures": [
+        "retrieval"
+      ],
+      "ms": 0.61,
+      "turns": [
+        {
+          "question": "成交毛额具体是什么意思？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "gmv"
+            ]
+          },
+          "checks": [
+            "retrieval"
+          ],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R002",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "pricing_terms",
+      "trace_id": "873feadd244b47dcb6647be53eaec41c",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.99,
+      "turns": [
+        {
+          "question": "订单均价怎么计算？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "aov"
+            ]
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "aov"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R003",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "pricing_terms",
+      "trace_id": "f7225584517c40f6bf5094fd665f634a",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.71,
+      "turns": [
+        {
+          "question": "以付费人数为分母的消费指标是什么？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "arppu"
+            ]
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "paying_users",
+            "arppu"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R004",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "pricing_terms",
+      "trace_id": "2a1decd354274bea8cee892724dff893",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.72,
+      "turns": [
+        {
+          "question": "客单价和付费用户人均收入有什么区别？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "aov",
+              "arppu"
+            ]
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "arppu",
+            "aov"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R005",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "pricing_terms",
+      "trace_id": "ec2c7d2e9db74eedb3857625b7153da4",
+      "status": "fail",
+      "failures": [
+        "retrieval"
+      ],
+      "ms": 1.59,
+      "turns": [
+        {
+          "question": "付款用户率如何计算？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "paying_user_rate"
+            ]
+          },
+          "checks": [
+            "retrieval"
+          ],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R006",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "pricing_terms",
+      "trace_id": "454a037e3c0a436494d2466546340690",
+      "status": "fail",
+      "failures": [
+        "retrieval"
+      ],
+      "ms": 1.61,
+      "turns": [
+        {
+          "question": "多次下单买家占比怎么算？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "repurchase_rate"
+            ]
+          },
+          "checks": [
+            "retrieval"
+          ],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "paying_user_rate"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R007",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "pricing_terms",
+      "trace_id": "ef38344d06a84d2c8182fe82147b2f31",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.73,
+      "turns": [
+        {
+          "question": "购买频次是按什么对象取平均的？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "avg_frequency"
+            ]
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "avg_frequency"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R008",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "pricing_terms",
+      "trace_id": "8063e7dc510c4d4fb55324dd098954de",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.72,
+      "turns": [
+        {
+          "question": "购买会话可以替代订单编号吗？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "order_proxy"
+            ]
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "order_proxy",
+            "orders"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R009",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "pricing_terms",
+      "trace_id": "40ba28a05c464a6c91c6e7a14384e213",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.68,
+      "turns": [
+        {
+          "question": "订单数具体按什么口径统计？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "orders"
+            ]
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "orders",
+            "order_proxy",
+            "avg_frequency"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R010",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "pricing_terms",
+      "trace_id": "9a162077a3f14521835ac0d4360a90dd",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.62,
+      "turns": [
+        {
+          "question": "去重买家数量是什么意思？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "paying_users"
+            ]
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "paying_users",
+            "brand_buyers"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R011",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "pricing_terms",
+      "trace_id": "9752aa028e0e492f9ebae0caa7d045ab",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.52,
+      "turns": [
+        {
+          "question": "日活应该怎么算？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "dau"
+            ]
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "dau"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R012",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "pricing_terms",
+      "trace_id": "229cc00ceaf643cea0a48a7a4a0a640e",
+      "status": "fail",
+      "failures": [
+        "retrieval"
+      ],
+      "ms": 1.72,
+      "turns": [
+        {
+          "question": "整段时间内访问过的用户数属于什么指标？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "total_users"
+            ]
+          },
+          "checks": [
+            "retrieval"
+          ],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R013",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "analysis_docs",
+      "trace_id": "2353b48183a34adeb026dfdc26b88afe",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.73,
+      "turns": [
+        {
+          "question": "同日加购用户占浏览用户的比例怎么算？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "view_to_cart_rate"
+            ]
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "view_to_cart_rate",
+            "cart_to_purchase_rate",
+            "strict_view_cart"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R014",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "analysis_docs",
+      "trace_id": "f399308e3baa4f3683e557570b1b6cb9",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.77,
+      "turns": [
+        {
+          "question": "同一天购买用户与加购用户的比例怎么计算？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "cart_to_purchase_rate"
+            ]
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "cart_to_purchase_rate"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R015",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "analysis_docs",
+      "trace_id": "623835a0c1294cab9cdc8b58ad3c9289",
+      "status": "fail",
+      "failures": [
+        "retrieval"
+      ],
+      "ms": 1.71,
+      "turns": [
+        {
+          "question": "用户从浏览到付款的同日无序比例是什么？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "view_to_purchase_rate"
+            ]
+          },
+          "checks": [
+            "retrieval"
+          ],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "strict_view_cart",
+            "strict_conversion",
+            "view_to_cart_rate"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R016",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "analysis_docs",
+      "trace_id": "fa7d8ef95f874bf081dfe9cac83a5169",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.28,
+      "turns": [
+        {
+          "question": "GMV为什么要拆解成多个驱动因素？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "decomposition"
+            ]
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "gmv",
+            "decomposition"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R017",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "analysis_docs",
+      "trace_id": "6fc57ab7bfb8497d9fe1d67a238fed8d",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.21,
+      "turns": [
+        {
+          "question": "成交金额出现异常尖峰时该如何排查？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "quality"
+            ]
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "gmv",
+            "quality"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R018",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "analysis_docs",
+      "trace_id": "d4fef46863c24964804ca6e2822586eb",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.31,
+      "turns": [
+        {
+          "question": "留存率的观察窗口有几天？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "retention"
+            ]
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "retention"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R019",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "analysis_docs",
+      "trace_id": "38331ab947f347729c638caca52c88c2",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.11,
+      "turns": [
+        {
+          "question": "RFM分位数应如何划分？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "rfm"
+            ]
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "rfm"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R020",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "analysis_docs",
+      "trace_id": "2c3ea959aa2f44d29a2a69e0f504fc36",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.69,
+      "turns": [
+        {
+          "question": "用户漏斗的先后次序如何限定？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "funnel"
+            ]
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "funnel"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R021",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "unrelated_support",
+      "trace_id": "106607243aa14091897e40e928300411",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.63,
+      "turns": [
+        {
+          "question": "快递包裹可以怎样更改收件人？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": []
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R022",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "unrelated_support",
+      "trace_id": "2c968d4babf0473bad5815bf4c1a7b22",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.59,
+      "turns": [
+        {
+          "question": "公司食堂每天几点关门？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": []
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R023",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "unrelated_support",
+      "trace_id": "0aace876998e41c0affe77c0c248c93b",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.6,
+      "turns": [
+        {
+          "question": "运单丢失后应去哪里申请赔付？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": []
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R024",
+      "suite": "rag",
+      "split": "dev",
+      "origin": "provider",
+      "family": "unrelated_support",
+      "trace_id": "87e1e69033bb4c6eab567eb04e349ecd",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.6,
+      "turns": [
+        {
+          "question": "工作地点距离地铁近吗？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": []
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R025",
+      "suite": "rag",
+      "split": "validation",
+      "origin": "provider",
+      "family": "customer_language",
+      "trace_id": "d35b9af6fb3c4f5da927edcbf260e0d4",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.88,
+      "turns": [
+        {
+          "question": "大盘数据具体是什么意思？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "overview"
+            ]
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "overview"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R026",
+      "suite": "rag",
+      "split": "validation",
+      "origin": "provider",
+      "family": "customer_language",
+      "trace_id": "04861814738948dcb049a2bf9463d107",
+      "status": "fail",
+      "failures": [
+        "retrieval"
+      ],
+      "ms": 0.64,
+      "turns": [
+        {
+          "question": "老顾客应如何界定？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "returning"
+            ]
+          },
+          "checks": [
+            "retrieval"
+          ],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R027",
+      "suite": "rag",
+      "split": "validation",
+      "origin": "provider",
+      "family": "customer_language",
+      "trace_id": "d4fe3c6ce0bb4e3db913bb531aedf459",
+      "status": "fail",
+      "failures": [
+        "retrieval"
+      ],
+      "ms": 0.61,
+      "turns": [
+        {
+          "question": "休眠客户是指什么？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "sleeping"
+            ]
+          },
+          "checks": [
+            "retrieval"
+          ],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R028",
+      "suite": "rag",
+      "split": "validation",
+      "origin": "provider",
+      "family": "customer_language",
+      "trace_id": "021e35e355a545f5ac4cc1a601326466",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.44,
+      "turns": [
+        {
+          "question": "高价值客户如何定义？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "valuable"
+            ]
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "valuable"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R029",
+      "suite": "rag",
+      "split": "validation",
+      "origin": "provider",
+      "family": "customer_language",
+      "trace_id": "ec4aae1cc59e4c2e815bfe909a9c26d7",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.72,
+      "turns": [
+        {
+          "question": "跑掉的客户具体指哪些人？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "lost"
+            ]
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "lost"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R030",
+      "suite": "rag",
+      "split": "validation",
+      "origin": "provider",
+      "family": "customer_language",
+      "trace_id": "9c9816108396451e9a0874a1def32ae1",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.65,
+      "turns": [
+        {
+          "question": "用户流失标签应如何标记？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "churn_label"
+            ]
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "churn_label"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R031",
+      "suite": "rag",
+      "split": "validation",
+      "origin": "provider",
+      "family": "customer_language",
+      "trace_id": "d79542b206464bcbb3bbea960c734dec",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.62,
+      "turns": [
+        {
+          "question": "转化率有哪些可选口径？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": [
+              "conversion"
+            ]
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [
+            "conversion",
+            "brand_rate"
+          ],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "R032",
+      "suite": "rag",
+      "split": "validation",
+      "origin": "provider",
+      "family": "customer_language",
+      "trace_id": "8d0be5a6bbb6455292fc377e081c508d",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.69,
+      "turns": [
+        {
+          "question": "客户投诉处理的时间上限是多少？",
+          "expected": {
+            "kind": "retrieve",
+            "ids": []
+          },
+          "checks": [],
+          "answer": "",
+          "mode": "retrieval",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "S001",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_basics",
+      "trace_id": "225c96e3aba3441683c0d0ac16885b74",
+      "status": "pass",
+      "failures": [],
+      "ms": 2898.85,
+      "turns": [
+        {
+          "question": "共有多少行",
+          "expected": {
+            "rows": [
+              {
+                "result": 8
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "记录数 8",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT COUNT(*) AS result FROM \"orders\" AS a LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S002",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_basics",
+      "trace_id": "c1b93f546c3c44668abf89e03ac008fb",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.13,
+      "turns": [
+        {
+          "question": "收入合计",
+          "expected": {
+            "rows": [
+              {
+                "result": 2330
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "amount合计 2,330",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT SUM(a.\"amount\") AS result FROM \"orders\" AS a LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S003",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_basics",
+      "trace_id": "aab8749f373a43a8ab4e667084e315b6",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.62,
+      "turns": [
+        {
+          "question": "销量总计",
+          "expected": {
+            "rows": [
+              {
+                "result": 23
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "qty合计 23",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT SUM(a.\"qty\") AS result FROM \"orders\" AS a LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S004",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_basics",
+      "trace_id": "8fb0862cecea47c08e26456f8d5af978",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.78,
+      "turns": [
+        {
+          "question": "profit平均值",
+          "expected": {
+            "rows": [
+              {
+                "result": 25.625
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "profit平均值 25.625",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT AVG(a.\"profit\") AS result FROM \"orders\" AS a LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S005",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_basics",
+      "trace_id": "3f85048e81964aa9bf02718a81653a8c",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.55,
+      "turns": [
+        {
+          "question": "金额最大值",
+          "expected": {
+            "rows": [
+              {
+                "result": 600
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "amount最大值 600",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT MAX(a.\"amount\") AS result FROM \"orders\" AS a LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S006",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_basics",
+      "trace_id": "8124e86f0fbd4f7d9ed6171b61b6e180",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.48,
+      "turns": [
+        {
+          "question": "利润最小值",
+          "expected": {
+            "rows": [
+              {
+                "result": -65
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "profit最小值 -65",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT MIN(a.\"profit\") AS result FROM \"orders\" AS a LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S007",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_basics",
+      "trace_id": "05a4ceaf52e6423ab52bb27f90c37eab",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.54,
+      "turns": [
+        {
+          "question": "客户去重计数",
+          "expected": {
+            "rows": [
+              {
+                "result": 4
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "customer去重数 4",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT COUNT(DISTINCT a.\"customer\") AS result FROM \"orders\" AS a LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S008",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_basics",
+      "trace_id": "11f1f6681c374e678d7124a925b2d25d",
+      "status": "fail",
+      "failures": [
+        "routing"
+      ],
+      "ms": 0.4,
+      "turns": [
+        {
+          "question": "channel去重数",
+          "expected": {
+            "rows": [
+              {
+                "result": 2
+              }
+            ]
+          },
+          "checks": [
+            "routing"
+          ],
+          "answer": "请明确表、分组字段和指标，例如「按地区汇总金额」。复杂条件可开启模型辅助。",
+          "mode": "clarification",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "S009",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_basics",
+      "trace_id": "cf5fe2c9f5e947729282ddc1708d505c",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.64,
+      "turns": [
+        {
+          "question": "按城市统计记录数",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "合肥",
+                "result": 3
+              },
+              {
+                "dimension": "北京",
+                "result": 2
+              },
+              {
+                "dimension": "青岛",
+                "result": 2
+              },
+              {
+                "dimension": "南宁",
+                "result": 1
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "合肥 · 记录数 3\n北京 · 记录数 2\n青岛 · 记录数 2\n南宁 · 记录数 1",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT a.\"city\" AS dimension, COUNT(*) AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S010",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_basics",
+      "trace_id": "064bf31d98dc49a6975d88ee66ab877e",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.78,
+      "turns": [
+        {
+          "question": "按类别汇总金额",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "家具",
+                "result": 1350
+              },
+              {
+                "dimension": "数码",
+                "result": 710
+              },
+              {
+                "dimension": "文具",
+                "result": 270
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "家具 · amount合计 1,350\n数码 · amount合计 710\n文具 · amount合计 270",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT a.\"category\" AS dimension, SUM(a.\"amount\") AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S011",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_groups",
+      "trace_id": "f645104dc63c40548104e42784b08d87",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.19,
+      "turns": [
+        {
+          "question": "按大区汇总销量",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "南区",
+                "result": 14
+              },
+              {
+                "dimension": "北区",
+                "result": 9
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "南区 · qty合计 14\n北区 · qty合计 9",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT a.\"region\" AS dimension, SUM(a.\"qty\") AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S012",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_groups",
+      "trace_id": "e3783e49ad6b4f1fa60c919ba1eb73d4",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.1,
+      "turns": [
+        {
+          "question": "按渠道统计金额平均值",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "网店",
+                "result": 380.0
+              },
+              {
+                "dimension": "门店",
+                "result": 202.5
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "网店 · amount平均值 380\n门店 · amount平均值 202.5",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT a.\"channel\" AS dimension, AVG(a.\"amount\") AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S013",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_groups",
+      "trace_id": "9dfd36f0990c4d4a9585f4b7814090cd",
+      "status": "fail",
+      "failures": [
+        "routing"
+      ],
+      "ms": 0.32,
+      "turns": [
+        {
+          "question": "按地区计算客户去重数",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "北区",
+                "result": 3
+              },
+              {
+                "dimension": "南区",
+                "result": 3
+              }
+            ]
+          },
+          "checks": [
+            "routing"
+          ],
+          "answer": "请明确表、分组字段和指标，例如「按地区汇总金额」。复杂条件可开启模型辅助。",
+          "mode": "clarification",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "S014",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_groups",
+      "trace_id": "c75173d3d22d450ca9f2f6b88321b9d8",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.7,
+      "turns": [
+        {
+          "question": "按城市汇总利润前2名",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "北京",
+                "result": 81
+              },
+              {
+                "dimension": "青岛",
+                "result": 79
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "北京 · profit合计 81\n青岛 · profit合计 79",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT a.\"city\" AS dimension, SUM(a.\"profit\") AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S015",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_groups",
+      "trace_id": "ecd5f7c7c8e94f32b534be56e2e2e3cd",
+      "status": "fail",
+      "failures": [
+        "routing"
+      ],
+      "ms": 0.31,
+      "turns": [
+        {
+          "question": "按类别统计单价最高值",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "数码",
+                "result": 350
+              },
+              {
+                "dimension": "家具",
+                "result": 270
+              },
+              {
+                "dimension": "文具",
+                "result": 30
+              }
+            ]
+          },
+          "checks": [
+            "routing"
+          ],
+          "answer": "请明确表、分组字段和指标，例如「按地区汇总金额」。复杂条件可开启模型辅助。",
+          "mode": "clarification",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "S016",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_groups",
+      "trace_id": "0037cdfdc14b47c8b6e1ad6732a218d0",
+      "status": "fail",
+      "failures": [
+        "metric",
+        "execution_accuracy",
+        "answer"
+      ],
+      "ms": 0.82,
+      "turns": [
+        {
+          "question": "按channel计算最低利润",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "网店",
+                "result": 14
+              },
+              {
+                "dimension": "门店",
+                "result": -65
+              }
+            ]
+          },
+          "checks": [
+            "metric",
+            "execution_accuracy",
+            "answer"
+          ],
+          "answer": "门店 · profit合计 27\n网店 · profit合计 178",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT a.\"channel\" AS dimension, SUM(a.\"profit\") AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 2 ASC, 1 ASC LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S017",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_groups",
+      "trace_id": "005754dca08449008b9581475d99c058",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.58,
+      "turns": [
+        {
+          "question": "按客户汇总金额最低的前2名",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "乙",
+                "result": 200
+              },
+              {
+                "dimension": "丙",
+                "result": 530
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "乙 · amount合计 200\n丙 · amount合计 530",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT a.\"customer\" AS dimension, SUM(a.\"amount\") AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 2 ASC, 1 ASC LIMIT 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S018",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_groups",
+      "trace_id": "178c6d987f6549e6bfd5eb5ec766dc5f",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.55,
+      "turns": [
+        {
+          "question": "按region统计记录数前2名",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "北区",
+                "result": 4
+              },
+              {
+                "dimension": "南区",
+                "result": 4
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "北区 · 记录数 4\n南区 · 记录数 4",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT a.\"region\" AS dimension, COUNT(*) AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S019",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_groups",
+      "trace_id": "64d2f36860514abdb622888684e4fe80",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.58,
+      "turns": [
+        {
+          "question": "按品类统计销量均值",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "文具",
+                "result": 6.0
+              },
+              {
+                "dimension": "家具",
+                "result": 2.3333333333333335
+              },
+              {
+                "dimension": "数码",
+                "result": 1.3333333333333333
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "文具 · qty平均值 6\n家具 · qty平均值 2.333333\n数码 · qty平均值 1.333333",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT a.\"category\" AS dimension, AVG(a.\"qty\") AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S020",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_groups",
+      "trace_id": "316f0dc657e0408fbd543988903c1f1d",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.59,
+      "turns": [
+        {
+          "question": "按客户汇总件数前3名",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "丙",
+                "result": 10
+              },
+              {
+                "dimension": "丁",
+                "result": 6
+              },
+              {
+                "dimension": "甲",
+                "result": 6
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "丙 · qty合计 10\n丁 · qty合计 6\n甲 · qty合计 6",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT a.\"customer\" AS dimension, SUM(a.\"qty\") AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S021",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "order_conditions",
+      "trace_id": "ebb523188be84df491db7f017c162c5f",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.5,
+      "turns": [
+        {
+          "question": "amount大于200的记录数",
+          "expected": {
+            "rows": [
+              {
+                "result": 4
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "记录数 4",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT COUNT(*) AS result FROM \"orders\" AS a WHERE a.\"amount\" > ? LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S022",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "order_conditions",
+      "trace_id": "29af159776a645dab8066b3de0e08446",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.64,
+      "turns": [
+        {
+          "question": "region=\"北区\"的金额汇总",
+          "expected": {
+            "rows": [
+              {
+                "result": 1590
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "amount合计 1,590",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT SUM(a.\"amount\") AS result FROM \"orders\" AS a WHERE a.\"region\" = ? LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S023",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "order_conditions",
+      "trace_id": "825541a0d0af45faa8916c9a613cd4fa",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.87,
+      "turns": [
+        {
+          "question": "按城市汇总profit不低于0的金额",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "北京",
+                "result": 830
+              },
+              {
+                "dimension": "青岛",
+                "result": 600
+              },
+              {
+                "dimension": "合肥",
+                "result": 360
+              },
+              {
+                "dimension": "南宁",
+                "result": 180
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "北京 · amount合计 830\n青岛 · amount合计 600\n合肥 · amount合计 360\n南宁 · amount合计 180",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT a.\"city\" AS dimension, SUM(a.\"amount\") AS result FROM \"orders\" AS a WHERE a.\"profit\" >= ? GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S024",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "order_conditions",
+      "trace_id": "44569551afee4f83b336ffcf88ad4375",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.7,
+      "turns": [
+        {
+          "question": "按品类统计qty大于1的记录数",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "家具",
+                "result": 2
+              },
+              {
+                "dimension": "文具",
+                "result": 2
+              },
+              {
+                "dimension": "数码",
+                "result": 1
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "家具 · 记录数 2\n文具 · 记录数 2\n数码 · 记录数 1",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT a.\"category\" AS dimension, COUNT(*) AS result FROM \"orders\" AS a WHERE a.\"qty\" > ? GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S025",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "order_conditions",
+      "trace_id": "74fc1b0a99654e56b14e2367c93d9a9d",
+      "status": "fail",
+      "failures": [
+        "routing"
+      ],
+      "ms": 0.24,
+      "turns": [
+        {
+          "question": "按渠道汇总地区=\"北区\"的销量",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "网店",
+                "result": 7
+              },
+              {
+                "dimension": "门店",
+                "result": 2
+              }
+            ]
+          },
+          "checks": [
+            "routing"
+          ],
+          "answer": "请明确表、分组字段和指标，例如「按地区汇总金额」。复杂条件可开启模型辅助。",
+          "mode": "clarification",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "S026",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "order_conditions",
+      "trace_id": "4a4712cb60b6410e805d7b48eb0a493e",
+      "status": "fail",
+      "failures": [
+        "routing"
+      ],
+      "ms": 0.23,
+      "turns": [
+        {
+          "question": "城市=\"合肥\"的利润合计",
+          "expected": {
+            "rows": [
+              {
+                "result": 18
+              }
+            ]
+          },
+          "checks": [
+            "routing"
+          ],
+          "answer": "请明确表、分组字段和指标，例如「按地区汇总金额」。复杂条件可开启模型辅助。",
+          "mode": "clarification",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "S027",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "order_conditions",
+      "trace_id": "55e693d9794e487fb0a64b656c284a1e",
+      "status": "fail",
+      "failures": [
+        "routing"
+      ],
+      "ms": 0.24,
+      "turns": [
+        {
+          "question": "金额大于200的利润平均值",
+          "expected": {
+            "rows": [
+              {
+                "result": 58.25
+              }
+            ]
+          },
+          "checks": [
+            "routing"
+          ],
+          "answer": "请明确表、分组字段和指标，例如「按地区汇总金额」。复杂条件可开启模型辅助。",
+          "mode": "clarification",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "S028",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "order_conditions",
+      "trace_id": "6da22c29ae5140029d79a2a88be395c1",
+      "status": "fail",
+      "failures": [
+        "routing"
+      ],
+      "ms": 0.58,
+      "turns": [
+        {
+          "question": "类别=\"家具\"按地区汇总销售额",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "北区",
+                "result": 1080
+              },
+              {
+                "dimension": "南区",
+                "result": 270
+              }
+            ]
+          },
+          "checks": [
+            "routing"
+          ],
+          "answer": "请明确表、分组字段和指标，例如「按地区汇总金额」。复杂条件可开启模型辅助。",
+          "mode": "clarification",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "S029",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "order_conditions",
+      "trace_id": "de97ed68b30b496eb8c0c259d16b5917",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.32,
+      "turns": [
+        {
+          "question": "按customer统计channel=\"网店\"的成交额",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "丁",
+                "result": 600
+              },
+              {
+                "dimension": "甲",
+                "result": 570
+              },
+              {
+                "dimension": "丙",
+                "result": 350
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "丁 · amount合计 600\n甲 · amount合计 570\n丙 · amount合计 350",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT a.\"customer\" AS dimension, SUM(a.\"amount\") AS result FROM \"orders\" AS a WHERE a.\"channel\" = ? GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S030",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "order_conditions",
+      "trace_id": "47ef1fc709aa46e2aff3e754fbf82e17",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.99,
+      "turns": [
+        {
+          "question": "qty不超过3的price最大值",
+          "expected": {
+            "rows": [
+              {
+                "result": 350
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "price最大值 350",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT MAX(a.\"price\") AS result FROM \"orders\" AS a WHERE a.\"qty\" <= ? LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S031",
+      "suite": "sql",
+      "split": "validation",
+      "origin": "codex",
+      "family": "inventory_period",
+      "trace_id": "d7ecab7df70a4ceb9513dc255d3c203c",
+      "status": "pass",
+      "failures": [],
+      "ms": 5.7,
+      "turns": [
+        {
+          "question": "按月汇总入库量",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "2024-11",
+                "result": 12
+              },
+              {
+                "dimension": "2024-12",
+                "result": 30
+              },
+              {
+                "dimension": "2025-01",
+                "result": 9
+              },
+              {
+                "dimension": "2025-02",
+                "result": 23
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "2024-11 · 入库量合计 12\n2024-12 · 入库量合计 30\n2025-01 · 入库量合计 9\n2025-02 · 入库量合计 23",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT substr(a.\"日期\", 1, 7) AS dimension, SUM(a.\"入库量\") AS result FROM \"inventory\" AS a GROUP BY 1 ORDER BY 1 ASC LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S032",
+      "suite": "sql",
+      "split": "validation",
+      "origin": "codex",
+      "family": "inventory_period",
+      "trace_id": "80131b51e6714e209e3063f49c5308f3",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.56,
+      "turns": [
+        {
+          "question": "每天的出库量合计",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "2024-11-10",
+                "result": 8
+              },
+              {
+                "dimension": "2024-12-02",
+                "result": 24
+              },
+              {
+                "dimension": "2025-01-10",
+                "result": 19
+              },
+              {
+                "dimension": "2025-02-14",
+                "result": 15
+              },
+              {
+                "dimension": "2025-02-26",
+                "result": 12
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "2024-11-10 · 出库量合计 8\n2024-12-02 · 出库量合计 24\n2025-01-10 · 出库量合计 19\n2025-02-14 · 出库量合计 15\n2025-02-26 · 出库量合计 12",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT substr(a.\"日期\", 1, 10) AS dimension, SUM(a.\"出库量\") AS result FROM \"inventory\" AS a GROUP BY 1 ORDER BY 1 ASC LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S033",
+      "suite": "sql",
+      "split": "validation",
+      "origin": "codex",
+      "family": "inventory_period",
+      "trace_id": "9e3e0e9211ba438bae1165ef7818722a",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.5,
+      "turns": [
+        {
+          "question": "按年汇总出库量",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "2024",
+                "result": 32
+              },
+              {
+                "dimension": "2025",
+                "result": 46
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "2024 · 出库量合计 32\n2025 · 出库量合计 46",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT substr(a.\"日期\", 1, 4) AS dimension, SUM(a.\"出库量\") AS result FROM \"inventory\" AS a GROUP BY 1 ORDER BY 1 ASC LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S034",
+      "suite": "sql",
+      "split": "validation",
+      "origin": "codex",
+      "family": "inventory_period",
+      "trace_id": "cec1803d59a54bbe8cfed2f31d78c4c4",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.52,
+      "turns": [
+        {
+          "question": "按月统计记录数",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "2024-11",
+                "result": 1
+              },
+              {
+                "dimension": "2024-12",
+                "result": 2
+              },
+              {
+                "dimension": "2025-01",
+                "result": 1
+              },
+              {
+                "dimension": "2025-02",
+                "result": 2
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "2024-11 · 记录数 1\n2024-12 · 记录数 2\n2025-01 · 记录数 1\n2025-02 · 记录数 2",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT substr(a.\"日期\", 1, 7) AS dimension, COUNT(*) AS result FROM \"inventory\" AS a GROUP BY 1 ORDER BY 1 ASC LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S035",
+      "suite": "sql",
+      "split": "validation",
+      "origin": "codex",
+      "family": "inventory_period",
+      "trace_id": "fb3a6ba20fd64ac0b4d0bb643caf3f37",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.51,
+      "turns": [
+        {
+          "question": "按日汇总入库量前2名",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "2024-12-02",
+                "result": 30
+              },
+              {
+                "dimension": "2025-02-26",
+                "result": 18
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "2024-12-02 · 入库量合计 30\n2025-02-26 · 入库量合计 18",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT substr(a.\"日期\", 1, 10) AS dimension, SUM(a.\"入库量\") AS result FROM \"inventory\" AS a GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S036",
+      "suite": "sql",
+      "split": "validation",
+      "origin": "codex",
+      "family": "inventory_period",
+      "trace_id": "9150cdfec188442ab308b5dfdca8b40c",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.74,
+      "turns": [
+        {
+          "question": "按月统计出库量平均值",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "2024-11",
+                "result": 8.0
+              },
+              {
+                "dimension": "2024-12",
+                "result": 12.0
+              },
+              {
+                "dimension": "2025-01",
+                "result": 19.0
+              },
+              {
+                "dimension": "2025-02",
+                "result": 13.5
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "2024-11 · 出库量平均值 8\n2024-12 · 出库量平均值 12\n2025-01 · 出库量平均值 19\n2025-02 · 出库量平均值 13.5",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT substr(a.\"日期\", 1, 7) AS dimension, AVG(a.\"出库量\") AS result FROM \"inventory\" AS a GROUP BY 1 ORDER BY 1 ASC LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S037",
+      "suite": "sql",
+      "split": "validation",
+      "origin": "codex",
+      "family": "inventory_period",
+      "trace_id": "cdef40632f6f496c961a822fb656f727",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.99,
+      "turns": [
+        {
+          "question": "按年计算入库量最大值",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "2024",
+                "result": 17
+              },
+              {
+                "dimension": "2025",
+                "result": 18
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "2024 · 入库量最大值 17\n2025 · 入库量最大值 18",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT substr(a.\"日期\", 1, 4) AS dimension, MAX(a.\"入库量\") AS result FROM \"inventory\" AS a GROUP BY 1 ORDER BY 1 ASC LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S038",
+      "suite": "sql",
+      "split": "validation",
+      "origin": "codex",
+      "family": "inventory_period",
+      "trace_id": "6defe7defc6d41b394f1c5daf75fbce4",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.12,
+      "turns": [
+        {
+          "question": "仓库=\"东仓\"按月汇总出库量",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "2024-11",
+                "result": 8
+              },
+              {
+                "dimension": "2024-12",
+                "result": 14
+              },
+              {
+                "dimension": "2025-01",
+                "result": 19
+              },
+              {
+                "dimension": "2025-02",
+                "result": 15
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "2024-11 · 出库量合计 8\n2024-12 · 出库量合计 14\n2025-01 · 出库量合计 19\n2025-02 · 出库量合计 15",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT substr(a.\"日期\", 1, 7) AS dimension, SUM(a.\"出库量\") AS result FROM \"inventory\" AS a WHERE a.\"仓库\" = ? GROUP BY 1 ORDER BY 1 ASC LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S039",
+      "suite": "sql",
+      "split": "validation",
+      "origin": "codex",
+      "family": "inventory_period",
+      "trace_id": "3c1dce565af048c8ac3375a639cdfdf2",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.02,
+      "turns": [
+        {
+          "question": "按月汇总入库量最低前2名",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "2025-01",
+                "result": 9
+              },
+              {
+                "dimension": "2024-11",
+                "result": 12
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "2025-01 · 入库量合计 9\n2024-11 · 入库量合计 12",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT substr(a.\"日期\", 1, 7) AS dimension, SUM(a.\"入库量\") AS result FROM \"inventory\" AS a GROUP BY 1 ORDER BY 2 ASC, 1 ASC LIMIT 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S040",
+      "suite": "sql",
+      "split": "validation",
+      "origin": "codex",
+      "family": "inventory_period",
+      "trace_id": "f192ebf3aeaa4e8aa21be793b698fd86",
+      "status": "fail",
+      "failures": [
+        "routing"
+      ],
+      "ms": 0.57,
+      "turns": [
+        {
+          "question": "按日统计仓库去重数",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "2024-11-10",
+                "result": 1
+              },
+              {
+                "dimension": "2024-12-02",
+                "result": 2
+              },
+              {
+                "dimension": "2025-01-10",
+                "result": 1
+              },
+              {
+                "dimension": "2025-02-14",
+                "result": 1
+              },
+              {
+                "dimension": "2025-02-26",
+                "result": 1
+              }
+            ]
+          },
+          "checks": [
+            "routing"
+          ],
+          "answer": "请明确表、分组字段和指标，例如「按地区汇总金额」。复杂条件可开启模型辅助。",
+          "mode": "clarification",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "M001",
+      "suite": "memory",
+      "split": "dev",
+      "origin": "template",
+      "family": "relative_calendar",
+      "trace_id": "047eb08a426d466da35908e94fe3ae1d",
+      "status": "pass",
+      "failures": [],
+      "ms": 8.09,
+      "turns": [
+        {
+          "question": "11月3日GMV多少？",
+          "expected": {
+            "value": 78597.1
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-03。\n\nGMV 78,597.1，购买用户 187，客单价 347.77，ARPPU 420.31。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-03"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "那前一天呢？",
+          "expected": {
+            "value": 72021.35
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-02。\n\nGMV 72,021.35，购买用户 172，客单价 344.6，ARPPU 418.73。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-02"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "那10号呢？",
+          "expected": {
+            "value": 75876.18
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-10。\n\nGMV 75,876.18，购买用户 165，客单价 385.16，ARPPU 459.86。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-10"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "M002",
+      "suite": "memory",
+      "split": "dev",
+      "origin": "template",
+      "family": "relative_calendar",
+      "trace_id": "1831b21d899e44b882c55a36d73563b1",
+      "status": "pass",
+      "failures": [],
+      "ms": 4.83,
+      "turns": [
+        {
+          "question": "11月4日订单数多少？",
+          "expected": {
+            "value": 235.0
+          },
+          "checks": [],
+          "answer": "2019-11-04 的订单数为 235。订单以去重的 user_session 近似。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-04"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "那前一天呢？",
+          "expected": {
+            "value": 226.0
+          },
+          "checks": [],
+          "answer": "2019-11-03 的订单数为 226。订单以去重的 user_session 近似。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-03"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "那10号呢？",
+          "expected": {
+            "value": 197.0
+          },
+          "checks": [],
+          "answer": "2019-11-10 的订单数为 197。订单以去重的 user_session 近似。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-10"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "M003",
+      "suite": "memory",
+      "split": "dev",
+      "origin": "template",
+      "family": "relative_calendar",
+      "trace_id": "a2dac9328f8f46ef9cc309098350db2b",
+      "status": "pass",
+      "failures": [],
+      "ms": 9.6,
+      "turns": [
+        {
+          "question": "11月5日客单价多少？",
+          "expected": {
+            "value": 311.84
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-05。\n\nGMV 69,539.61，购买用户 192，客单价 311.84，ARPPU 362.19。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-05"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "那前一天呢？",
+          "expected": {
+            "value": 359.98
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-04。\n\nGMV 84,595.63，购买用户 197，客单价 359.98，ARPPU 429.42。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-04"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "那10号呢？",
+          "expected": {
+            "value": 385.16
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-10。\n\nGMV 75,876.18，购买用户 165，客单价 385.16，ARPPU 459.86。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-10"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "M004",
+      "suite": "memory",
+      "split": "dev",
+      "origin": "template",
+      "family": "relative_calendar",
+      "trace_id": "8367949094f64ef6b46a4d9911fcc64e",
+      "status": "pass",
+      "failures": [],
+      "ms": 10.84,
+      "turns": [
+        {
+          "question": "11月6日ARPPU多少？",
+          "expected": {
+            "value": 480.36
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-06。\n\nGMV 97,033.62，购买用户 202，客单价 386.59，ARPPU 480.36。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-06"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "那前一天呢？",
+          "expected": {
+            "value": 362.19
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-05。\n\nGMV 69,539.61，购买用户 192，客单价 311.84，ARPPU 362.19。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-05"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "那10号呢？",
+          "expected": {
+            "value": 459.86
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-10。\n\nGMV 75,876.18，购买用户 165，客单价 385.16，ARPPU 459.86。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-10"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "M005",
+      "suite": "memory",
+      "split": "dev",
+      "origin": "template",
+      "family": "relative_calendar",
+      "trace_id": "97961a3d9a39468aa43760ae58c39940",
+      "status": "pass",
+      "failures": [],
+      "ms": 4.99,
+      "turns": [
+        {
+          "question": "11月7日购买用户数多少？",
+          "expected": {
+            "value": 199.0
+          },
+          "checks": [],
+          "answer": "2019-11-07 的购买用户数为 199。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-07"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "那前一天呢？",
+          "expected": {
+            "value": 202.0
+          },
+          "checks": [],
+          "answer": "2019-11-06 的购买用户数为 202。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-06"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "那10号呢？",
+          "expected": {
+            "value": 165.0
+          },
+          "checks": [],
+          "answer": "2019-11-10 的购买用户数为 165。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-10"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "M006",
+      "suite": "memory",
+      "split": "dev",
+      "origin": "template",
+      "family": "relative_calendar",
+      "trace_id": "2434cbc8d19c44069a99844fdb2ae6f7",
+      "status": "pass",
+      "failures": [],
+      "ms": 7.75,
+      "turns": [
+        {
+          "question": "11月8日日活跃用户多少？",
+          "expected": {
+            "value": 2835.0
+          },
+          "checks": [],
+          "answer": "2019-11-08 的日活跃用户为 2,835。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-08"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "那前一天呢？",
+          "expected": {
+            "value": 2783.0
+          },
+          "checks": [],
+          "answer": "2019-11-07 的日活跃用户为 2,783。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-07"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "那10号呢？",
+          "expected": {
+            "value": 2670.0
+          },
+          "checks": [],
+          "answer": "2019-11-10 的日活跃用户为 2,670。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-10"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "M007",
+      "suite": "memory",
+      "split": "dev",
+      "origin": "template",
+      "family": "metric_changes",
+      "trace_id": "716893a0d9484d5fbacf798b015b8929",
+      "status": "pass",
+      "failures": [],
+      "ms": 7.3,
+      "turns": [
+        {
+          "question": "10月11日的GMV",
+          "expected": {
+            "value": 66436.21
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-11。\n\nGMV 66,436.21，购买用户 186，客单价 286.36，ARPPU 357.18。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-11"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "换成订单数呢？",
+          "expected": {
+            "value": 232.0
+          },
+          "checks": [],
+          "answer": "2019-10-11 的订单数为 232。订单以去重的 user_session 近似。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-11"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "当天的客单价呢？",
+          "expected": {
+            "value": 286.36
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-11。\n\nGMV 66,436.21，购买用户 186，客单价 286.36，ARPPU 357.18。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-11"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "M008",
+      "suite": "memory",
+      "split": "dev",
+      "origin": "template",
+      "family": "metric_changes",
+      "trace_id": "fd018b1ce1e04f89bc667ce5395e25a3",
+      "status": "pass",
+      "failures": [],
+      "ms": 5.97,
+      "turns": [
+        {
+          "question": "10月12日的订单数",
+          "expected": {
+            "value": 215.0
+          },
+          "checks": [],
+          "answer": "2019-10-12 的订单数为 215。订单以去重的 user_session 近似。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-12"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "换成客单价呢？",
+          "expected": {
+            "value": 285.79
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-12。\n\nGMV 61,445.74，购买用户 188，客单价 285.79，ARPPU 326.84。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-12"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "当天的ARPPU呢？",
+          "expected": {
+            "value": 326.84
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-12。\n\nGMV 61,445.74，购买用户 188，客单价 285.79，ARPPU 326.84。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-12"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "M009",
+      "suite": "memory",
+      "split": "dev",
+      "origin": "template",
+      "family": "metric_changes",
+      "trace_id": "a184c1440b71465d9ee3981f1e00b3c5",
+      "status": "pass",
+      "failures": [],
+      "ms": 6.93,
+      "turns": [
+        {
+          "question": "10月13日的客单价",
+          "expected": {
+            "value": 329.57
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-13。\n\nGMV 79,427.36，购买用户 204，客单价 329.57，ARPPU 389.35。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-13"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "换成ARPPU呢？",
+          "expected": {
+            "value": 389.35
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-13。\n\nGMV 79,427.36，购买用户 204，客单价 329.57，ARPPU 389.35。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-13"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "当天的购买用户数呢？",
+          "expected": {
+            "value": 204.0
+          },
+          "checks": [],
+          "answer": "2019-10-13 的购买用户数为 204。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-13"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "M010",
+      "suite": "memory",
+      "split": "dev",
+      "origin": "template",
+      "family": "metric_changes",
+      "trace_id": "bb66f2bd1ced4454ae884aedc7cd21de",
+      "status": "pass",
+      "failures": [],
+      "ms": 5.4,
+      "turns": [
+        {
+          "question": "10月14日的ARPPU",
+          "expected": {
+            "value": 464.12
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-14。\n\nGMV 84,934.79，购买用户 183，客单价 377.49，ARPPU 464.12。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-14"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "换成购买用户数呢？",
+          "expected": {
+            "value": 183.0
+          },
+          "checks": [],
+          "answer": "2019-10-14 的购买用户数为 183。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-14"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "当天的日活跃用户呢？",
+          "expected": {
+            "value": 2117.0
+          },
+          "checks": [],
+          "answer": "2019-10-14 的日活跃用户为 2,117。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-14"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "M011",
+      "suite": "memory",
+      "split": "dev",
+      "origin": "template",
+      "family": "metric_changes",
+      "trace_id": "33ac944d7f954e649fe8c5aca4b59c8d",
+      "status": "pass",
+      "failures": [],
+      "ms": 7.43,
+      "turns": [
+        {
+          "question": "10月15日的购买用户数",
+          "expected": {
+            "value": 190.0
+          },
+          "checks": [],
+          "answer": "2019-10-15 的购买用户数为 190。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-15"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "换成日活跃用户呢？",
+          "expected": {
+            "value": 2306.0
+          },
+          "checks": [],
+          "answer": "2019-10-15 的日活跃用户为 2,306。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-15"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "当天的GMV呢？",
+          "expected": {
+            "value": 83151.24
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-15。\n\nGMV 83,151.24，购买用户 190，客单价 358.41，ARPPU 437.64。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-15"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "M012",
+      "suite": "memory",
+      "split": "dev",
+      "origin": "template",
+      "family": "metric_changes",
+      "trace_id": "880a108f521f49d4b8162fa743255ca1",
+      "status": "pass",
+      "failures": [],
+      "ms": 7.43,
+      "turns": [
+        {
+          "question": "10月16日的日活跃用户",
+          "expected": {
+            "value": 2299.0
+          },
+          "checks": [],
+          "answer": "2019-10-16 的日活跃用户为 2,299。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-16"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "换成GMV呢？",
+          "expected": {
+            "value": 97834.62
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-16。\n\nGMV 97,834.62，购买用户 241，客单价 340.89，ARPPU 405.95。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-16"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "当天的订单数呢？",
+          "expected": {
+            "value": 287.0
+          },
+          "checks": [],
+          "answer": "2019-10-16 的订单数为 287。订单以去重的 user_session 近似。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-16"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "M013",
+      "suite": "memory",
+      "split": "dev",
+      "origin": "template",
+      "family": "boundary_day",
+      "trace_id": "d72cac84e2f94c11baec846c03ff4b6b",
+      "status": "pass",
+      "failures": [],
+      "ms": 6.53,
+      "turns": [
+        {
+          "question": "10月31日GMV是多少",
+          "expected": {
+            "value": 69824.17
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-31。\n\nGMV 69,824.17，购买用户 165，客单价 375.4，ARPPU 423.18。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-31"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "那后一天呢",
+          "expected": {
+            "value": 70618.3
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-01。\n\nGMV 70,618.3，购买用户 157，客单价 381.72，ARPPU 449.8。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-01"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "那次日呢",
+          "expected": {
+            "value": 72021.35
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-02。\n\nGMV 72,021.35，购买用户 172，客单价 344.6，ARPPU 418.73。 日指标中的 view_to_cart_rate、cart_to_purchase_rate、view_to_purchase_rate 是同日独立行为用户数的比值；分子用户不一定属于分母用户，因此可能超过 1（100%），不能解释为严格有序漏斗的转化概率。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-02"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "M014",
+      "suite": "memory",
+      "split": "dev",
+      "origin": "template",
+      "family": "boundary_day",
+      "trace_id": "ac7ae4b59a3d4103b77872129de9c9f7",
+      "status": "pass",
+      "failures": [],
+      "ms": 4.76,
+      "turns": [
+        {
+          "question": "11月1日订单数是多少",
+          "expected": {
+            "value": 185.0
+          },
+          "checks": [],
+          "answer": "2019-11-01 的订单数为 185。订单以去重的 user_session 近似。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-01"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "再看上一天",
+          "expected": {
+            "value": 186.0
+          },
+          "checks": [],
+          "answer": "2019-10-31 的订单数为 186。订单以去重的 user_session 近似。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-31"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "那次日呢",
+          "expected": {
+            "value": 185.0
+          },
+          "checks": [],
+          "answer": "2019-11-01 的订单数为 185。订单以去重的 user_session 近似。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-01"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "M015",
+      "suite": "memory",
+      "split": "dev",
+      "origin": "template",
+      "family": "boundary_day",
+      "trace_id": "8b6d039ee8ce43c1a4193f273b845dc5",
+      "status": "pass",
+      "failures": [],
+      "ms": 10.41,
+      "turns": [
+        {
+          "question": "11月14日客单价是多少",
+          "expected": {
+            "value": 397.78
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-14。\n\nGMV 90,296.79，购买用户 187，客单价 397.78，ARPPU 482.87。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-14"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "那后一天呢",
+          "expected": {
+            "value": null
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-15。\n\nGMV 0，购买用户 0，客单价 不可用，ARPPU 不可用。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-15"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "那次日呢",
+          "expected": {
+            "value": 370.98
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-16。\n\nGMV 228,894.47，购买用户 492，客单价 370.98，ARPPU 465.23。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-16"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "M016",
+      "suite": "memory",
+      "split": "dev",
+      "origin": "template",
+      "family": "boundary_day",
+      "trace_id": "548383f948904c6fb82445008d019b90",
+      "status": "pass",
+      "failures": [],
+      "ms": 6.72,
+      "turns": [
+        {
+          "question": "11月16日ARPPU是多少",
+          "expected": {
+            "value": 465.23
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-16。\n\nGMV 228,894.47，购买用户 492，客单价 370.98，ARPPU 465.23。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-16"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "再看上一天",
+          "expected": {
+            "value": null
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-15。\n\nGMV 0，购买用户 0，客单价 不可用，ARPPU 不可用。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-15"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "那次日呢",
+          "expected": {
+            "value": 465.23
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-16。\n\nGMV 228,894.47，购买用户 492，客单价 370.98，ARPPU 465.23。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-16"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "M017",
+      "suite": "memory",
+      "split": "dev",
+      "origin": "template",
+      "family": "boundary_day",
+      "trace_id": "e4a1ff9b096d4883a0ea4a19188b32af",
+      "status": "pass",
+      "failures": [],
+      "ms": 4.86,
+      "turns": [
+        {
+          "question": "11月17日购买用户数是多少",
+          "expected": {
+            "value": 1143.0
+          },
+          "checks": [],
+          "answer": "2019-11-17 的购买用户数为 1,143。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-17"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "那后一天呢",
+          "expected": {
+            "value": 181.0
+          },
+          "checks": [],
+          "answer": "2019-11-18 的购买用户数为 181。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-18"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "那次日呢",
+          "expected": {
+            "value": 182.0
+          },
+          "checks": [],
+          "answer": "2019-11-19 的购买用户数为 182。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-11-19"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "M018",
+      "suite": "memory",
+      "split": "dev",
+      "origin": "template",
+      "family": "boundary_day",
+      "trace_id": "2d1d4bea89d4475cbb9491ede6eab8fd",
+      "status": "pass",
+      "failures": [],
+      "ms": 5.53,
+      "turns": [
+        {
+          "question": "10月12日日活跃用户是多少",
+          "expected": {
+            "value": 2189.0
+          },
+          "checks": [],
+          "answer": "2019-10-12 的日活跃用户为 2,189。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-12"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "再看上一天",
+          "expected": {
+            "value": 2226.0
+          },
+          "checks": [],
+          "answer": "2019-10-11 的日活跃用户为 2,226。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-11"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "那次日呢",
+          "expected": {
+            "value": 2189.0
+          },
+          "checks": [],
+          "answer": "2019-10-12 的日活跃用户为 2,189。",
+          "mode": "deterministic",
+          "query": {
+            "date": "2019-10-12"
+          },
+          "tools": [
+            "get_kpis"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "M019",
+      "suite": "memory",
+      "split": "validation",
+      "origin": "template",
+      "family": "daily_rank",
+      "trace_id": "88c2462d07af4f338f2362b3d9697926",
+      "status": "fail",
+      "failures": [
+        "context",
+        "routing"
+      ],
+      "ms": 9.07,
+      "turns": [
+        {
+          "question": "11月GMV最高的前1天",
+          "expected": {
+            "rows": [
+              {
+                "dt": "2019-11-17",
+                "gmv": 546957.47
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-01 至 2019-11-30。\n\n查询结果\n日期 2019-11-17，GMV 546,957.47",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-11-01",
+            "end_date": "2019-11-30"
+          },
+          "tools": [
+            "query_sql"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT dt, gmv FROM daily ORDER BY gmv DESC, dt LIMIT 1"
+          ]
+        },
+        {
+          "question": "改为10月",
+          "expected": {
+            "rows": [
+              {
+                "dt": "2019-10-16",
+                "gmv": 97834.62
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-01 至 2019-10-31。\n\n查询结果\n日期 2019-10-16，GMV 97,834.62",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-10-01",
+            "end_date": "2019-10-31"
+          },
+          "tools": [
+            "query_sql"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT dt, gmv FROM daily ORDER BY gmv DESC, dt LIMIT 1"
+          ]
+        },
+        {
+          "question": "换成前2名",
+          "expected": {
+            "rows": [
+              {
+                "dt": "2019-10-16",
+                "gmv": 97834.62
+              },
+              {
+                "dt": "2019-10-04",
+                "gmv": 91994.67
+              }
+            ]
+          },
+          "checks": [
+            "context",
+            "routing"
+          ],
+          "answer": "当前问题无法用现有规则查询，请说明指标和日期，或启用模型进行自定义汇总查询。",
+          "mode": "deterministic",
+          "query": {},
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "M020",
+      "suite": "memory",
+      "split": "validation",
+      "origin": "template",
+      "family": "daily_rank",
+      "trace_id": "b10e61296a0e46dda1886c389051ff8d",
+      "status": "pass",
+      "failures": [],
+      "ms": 13.21,
+      "turns": [
+        {
+          "question": "10月GMV最高的前2天",
+          "expected": {
+            "rows": [
+              {
+                "dt": "2019-10-16",
+                "gmv": 97834.62
+              },
+              {
+                "dt": "2019-10-04",
+                "gmv": 91994.67
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-01 至 2019-10-31。\n\n查询结果\n日期 2019-10-16，GMV 97,834.62\n日期 2019-10-04，GMV 91,994.67",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-10-01",
+            "end_date": "2019-10-31"
+          },
+          "tools": [
+            "query_sql"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT dt, gmv FROM daily ORDER BY gmv DESC, dt LIMIT 2"
+          ]
+        },
+        {
+          "question": "那11月呢？",
+          "expected": {
+            "rows": [
+              {
+                "dt": "2019-11-17",
+                "gmv": 546957.47
+              },
+              {
+                "dt": "2019-11-16",
+                "gmv": 228894.47
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-01 至 2019-11-30。\n\n查询结果\n日期 2019-11-17，GMV 546,957.47\n日期 2019-11-16，GMV 228,894.47",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-11-01",
+            "end_date": "2019-11-30"
+          },
+          "tools": [
+            "query_sql"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT dt, gmv FROM daily ORDER BY gmv DESC, dt LIMIT 2"
+          ]
+        },
+        {
+          "question": "改成前3天",
+          "expected": {
+            "rows": [
+              {
+                "dt": "2019-11-17",
+                "gmv": 546957.47
+              },
+              {
+                "dt": "2019-11-16",
+                "gmv": 228894.47
+              },
+              {
+                "dt": "2019-11-06",
+                "gmv": 97033.62
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-01 至 2019-11-30。\n\n查询结果\n日期 2019-11-17，GMV 546,957.47\n日期 2019-11-16，GMV 228,894.47\n日期 2019-11-06，GMV 97,033.62",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-11-01",
+            "end_date": "2019-11-30"
+          },
+          "tools": [
+            "query_sql"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT dt, gmv FROM daily ORDER BY gmv DESC, dt LIMIT 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M021",
+      "suite": "memory",
+      "split": "validation",
+      "origin": "template",
+      "family": "daily_rank",
+      "trace_id": "10a7ede24d1a4f9d9b2f28a017314623",
+      "status": "fail",
+      "failures": [
+        "context",
+        "routing"
+      ],
+      "ms": 9.64,
+      "turns": [
+        {
+          "question": "11月GMV最高的前3天",
+          "expected": {
+            "rows": [
+              {
+                "dt": "2019-11-17",
+                "gmv": 546957.47
+              },
+              {
+                "dt": "2019-11-16",
+                "gmv": 228894.47
+              },
+              {
+                "dt": "2019-11-06",
+                "gmv": 97033.62
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-01 至 2019-11-30。\n\n查询结果\n日期 2019-11-17，GMV 546,957.47\n日期 2019-11-16，GMV 228,894.47\n日期 2019-11-06，GMV 97,033.62",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-11-01",
+            "end_date": "2019-11-30"
+          },
+          "tools": [
+            "query_sql"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT dt, gmv FROM daily ORDER BY gmv DESC, dt LIMIT 3"
+          ]
+        },
+        {
+          "question": "换成10月",
+          "expected": {
+            "rows": [
+              {
+                "dt": "2019-10-16",
+                "gmv": 97834.62
+              },
+              {
+                "dt": "2019-10-04",
+                "gmv": 91994.67
+              },
+              {
+                "dt": "2019-10-22",
+                "gmv": 88824.59
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-01 至 2019-10-31。\n\n查询结果\n日期 2019-10-16，GMV 97,834.62\n日期 2019-10-04，GMV 91,994.67\n日期 2019-10-22，GMV 88,824.59",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-10-01",
+            "end_date": "2019-10-31"
+          },
+          "tools": [
+            "query_sql"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT dt, gmv FROM daily ORDER BY gmv DESC, dt LIMIT 3"
+          ]
+        },
+        {
+          "question": "只看前4名",
+          "expected": {
+            "rows": [
+              {
+                "dt": "2019-10-16",
+                "gmv": 97834.62
+              },
+              {
+                "dt": "2019-10-04",
+                "gmv": 91994.67
+              },
+              {
+                "dt": "2019-10-22",
+                "gmv": 88824.59
+              },
+              {
+                "dt": "2019-10-14",
+                "gmv": 84934.79
+              }
+            ]
+          },
+          "checks": [
+            "context",
+            "routing"
+          ],
+          "answer": "当前问题无法用现有规则查询，请说明指标和日期，或启用模型进行自定义汇总查询。",
+          "mode": "deterministic",
+          "query": {},
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "M022",
+      "suite": "memory",
+      "split": "validation",
+      "origin": "template",
+      "family": "daily_rank",
+      "trace_id": "6e5334980b1c4d8da3fa877dabfeeaaf",
+      "status": "fail",
+      "failures": [
+        "context",
+        "routing"
+      ],
+      "ms": 9.01,
+      "turns": [
+        {
+          "question": "10月GMV最低的前4天",
+          "expected": {
+            "rows": [
+              {
+                "dt": "2019-10-29",
+                "gmv": 50151.53
+              },
+              {
+                "dt": "2019-10-30",
+                "gmv": 54651.5
+              },
+              {
+                "dt": "2019-10-12",
+                "gmv": 61445.74
+              },
+              {
+                "dt": "2019-10-10",
+                "gmv": 62821.78
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-01 至 2019-10-31。\n\n查询结果\n日期 2019-10-29，GMV 50,151.53\n日期 2019-10-30，GMV 54,651.5\n日期 2019-10-12，GMV 61,445.74\n日期 2019-10-10，GMV 62,821.78",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-10-01",
+            "end_date": "2019-10-31"
+          },
+          "tools": [
+            "query_sql"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT dt, gmv FROM daily ORDER BY gmv ASC, dt LIMIT 4"
+          ]
+        },
+        {
+          "question": "改为11月",
+          "expected": {
+            "rows": [
+              {
+                "dt": "2019-11-15",
+                "gmv": 0.0
+              },
+              {
+                "dt": "2019-11-25",
+                "gmv": 57281.81
+              },
+              {
+                "dt": "2019-11-27",
+                "gmv": 58729.94
+              },
+              {
+                "dt": "2019-11-24",
+                "gmv": 64752.45
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-01 至 2019-11-30。\n\n查询结果\n日期 2019-11-15，GMV 0\n日期 2019-11-25，GMV 57,281.81\n日期 2019-11-27，GMV 58,729.94\n日期 2019-11-24，GMV 64,752.45",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-11-01",
+            "end_date": "2019-11-30"
+          },
+          "tools": [
+            "query_sql"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT dt, gmv FROM daily ORDER BY gmv ASC, dt LIMIT 4"
+          ]
+        },
+        {
+          "question": "换成前5名",
+          "expected": {
+            "rows": [
+              {
+                "dt": "2019-11-15",
+                "gmv": 0.0
+              },
+              {
+                "dt": "2019-11-25",
+                "gmv": 57281.81
+              },
+              {
+                "dt": "2019-11-27",
+                "gmv": 58729.94
+              },
+              {
+                "dt": "2019-11-24",
+                "gmv": 64752.45
+              },
+              {
+                "dt": "2019-11-26",
+                "gmv": 67276.58
+              }
+            ]
+          },
+          "checks": [
+            "context",
+            "routing"
+          ],
+          "answer": "当前问题无法用现有规则查询，请说明指标和日期，或启用模型进行自定义汇总查询。",
+          "mode": "deterministic",
+          "query": {},
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "M023",
+      "suite": "memory",
+      "split": "validation",
+      "origin": "template",
+      "family": "daily_rank",
+      "trace_id": "2fba3ed8e7e645de9dd4c5ed2a46c6c1",
+      "status": "pass",
+      "failures": [],
+      "ms": 12.59,
+      "turns": [
+        {
+          "question": "11月GMV最低的前5天",
+          "expected": {
+            "rows": [
+              {
+                "dt": "2019-11-15",
+                "gmv": 0.0
+              },
+              {
+                "dt": "2019-11-25",
+                "gmv": 57281.81
+              },
+              {
+                "dt": "2019-11-27",
+                "gmv": 58729.94
+              },
+              {
+                "dt": "2019-11-24",
+                "gmv": 64752.45
+              },
+              {
+                "dt": "2019-11-26",
+                "gmv": 67276.58
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "查询范围：2019-11-01 至 2019-11-30。\n\n查询结果\n日期 2019-11-15，GMV 0\n日期 2019-11-25，GMV 57,281.81\n日期 2019-11-27，GMV 58,729.94\n日期 2019-11-24，GMV 64,752.45\n日期 2019-11-26，GMV 67,276.58",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-11-01",
+            "end_date": "2019-11-30"
+          },
+          "tools": [
+            "query_sql"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT dt, gmv FROM daily ORDER BY gmv ASC, dt LIMIT 5"
+          ]
+        },
+        {
+          "question": "10月呢",
+          "expected": {
+            "rows": [
+              {
+                "dt": "2019-10-29",
+                "gmv": 50151.53
+              },
+              {
+                "dt": "2019-10-30",
+                "gmv": 54651.5
+              },
+              {
+                "dt": "2019-10-12",
+                "gmv": 61445.74
+              },
+              {
+                "dt": "2019-10-10",
+                "gmv": 62821.78
+              },
+              {
+                "dt": "2019-10-03",
+                "gmv": 63570.74
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-01 至 2019-10-31。\n\n查询结果\n日期 2019-10-29，GMV 50,151.53\n日期 2019-10-30，GMV 54,651.5\n日期 2019-10-12，GMV 61,445.74\n日期 2019-10-10，GMV 62,821.78\n日期 2019-10-03，GMV 63,570.74",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-10-01",
+            "end_date": "2019-10-31"
+          },
+          "tools": [
+            "query_sql"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT dt, gmv FROM daily ORDER BY gmv ASC, dt LIMIT 5"
+          ]
+        },
+        {
+          "question": "TOP6呢",
+          "expected": {
+            "rows": [
+              {
+                "dt": "2019-10-29",
+                "gmv": 50151.53
+              },
+              {
+                "dt": "2019-10-30",
+                "gmv": 54651.5
+              },
+              {
+                "dt": "2019-10-12",
+                "gmv": 61445.74
+              },
+              {
+                "dt": "2019-10-10",
+                "gmv": 62821.78
+              },
+              {
+                "dt": "2019-10-03",
+                "gmv": 63570.74
+              },
+              {
+                "dt": "2019-10-11",
+                "gmv": 66436.21
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-01 至 2019-10-31。\n\n查询结果\n日期 2019-10-29，GMV 50,151.53\n日期 2019-10-30，GMV 54,651.5\n日期 2019-10-12，GMV 61,445.74\n日期 2019-10-10，GMV 62,821.78\n日期 2019-10-03，GMV 63,570.74\n日期 2019-10-11，GMV 66,436.21",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-10-01",
+            "end_date": "2019-10-31"
+          },
+          "tools": [
+            "query_sql"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT dt, gmv FROM daily ORDER BY gmv ASC, dt LIMIT 6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M024",
+      "suite": "memory",
+      "split": "validation",
+      "origin": "template",
+      "family": "daily_rank",
+      "trace_id": "c0d109814996407a8373777675162367",
+      "status": "fail",
+      "failures": [
+        "context",
+        "routing",
+        "ranking",
+        "answer"
+      ],
+      "ms": 9.25,
+      "turns": [
+        {
+          "question": "10月GMV最低的前6天",
+          "expected": {
+            "rows": [
+              {
+                "dt": "2019-10-29",
+                "gmv": 50151.53
+              },
+              {
+                "dt": "2019-10-30",
+                "gmv": 54651.5
+              },
+              {
+                "dt": "2019-10-12",
+                "gmv": 61445.74
+              },
+              {
+                "dt": "2019-10-10",
+                "gmv": 62821.78
+              },
+              {
+                "dt": "2019-10-03",
+                "gmv": 63570.74
+              },
+              {
+                "dt": "2019-10-11",
+                "gmv": 66436.21
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "查询范围：2019-10-01 至 2019-10-31。\n\n查询结果\n日期 2019-10-29，GMV 50,151.53\n日期 2019-10-30，GMV 54,651.5\n日期 2019-10-12，GMV 61,445.74\n日期 2019-10-10，GMV 62,821.78\n日期 2019-10-03，GMV 63,570.74\n日期 2019-10-11，GMV 66,436.21",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-10-01",
+            "end_date": "2019-10-31"
+          },
+          "tools": [
+            "query_sql"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT dt, gmv FROM daily ORDER BY gmv ASC, dt LIMIT 6"
+          ]
+        },
+        {
+          "question": "改为11月份",
+          "expected": {
+            "rows": [
+              {
+                "dt": "2019-11-15",
+                "gmv": 0.0
+              },
+              {
+                "dt": "2019-11-25",
+                "gmv": 57281.81
+              },
+              {
+                "dt": "2019-11-27",
+                "gmv": 58729.94
+              },
+              {
+                "dt": "2019-11-24",
+                "gmv": 64752.45
+              },
+              {
+                "dt": "2019-11-26",
+                "gmv": 67276.58
+              },
+              {
+                "dt": "2019-11-09",
+                "gmv": 68586.1
+              }
+            ]
+          },
+          "checks": [
+            "context",
+            "routing"
+          ],
+          "answer": "当前问题无法用现有规则查询，请说明指标和日期，或启用模型进行自定义汇总查询。",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-11-01",
+            "end_date": "2019-11-30"
+          },
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        },
+        {
+          "question": "那前7天呢",
+          "expected": {
+            "rows": [
+              {
+                "dt": "2019-11-15",
+                "gmv": 0.0
+              },
+              {
+                "dt": "2019-11-25",
+                "gmv": 57281.81
+              },
+              {
+                "dt": "2019-11-27",
+                "gmv": 58729.94
+              },
+              {
+                "dt": "2019-11-24",
+                "gmv": 64752.45
+              },
+              {
+                "dt": "2019-11-26",
+                "gmv": 67276.58
+              },
+              {
+                "dt": "2019-11-09",
+                "gmv": 68586.1
+              },
+              {
+                "dt": "2019-11-19",
+                "gmv": 69129.23
+              }
+            ]
+          },
+          "checks": [
+            "context",
+            "ranking",
+            "answer"
+          ],
+          "answer": "查询范围：2019-10-01 至 2019-10-31。\n\n查询结果\n日期 2019-10-29，GMV 50,151.53\n日期 2019-10-30，GMV 54,651.5\n日期 2019-10-12，GMV 61,445.74\n日期 2019-10-10，GMV 62,821.78\n日期 2019-10-03，GMV 63,570.74\n日期 2019-10-11，GMV 66,436.21\n日期 2019-10-01，GMV 67,297.18",
+          "mode": "deterministic",
+          "query": {
+            "start_date": "2019-10-01",
+            "end_date": "2019-10-31"
+          },
+          "tools": [
+            "query_sql"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT dt, gmv FROM daily ORDER BY gmv ASC, dt LIMIT 7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P001",
+      "suite": "planning",
+      "split": "dev",
+      "origin": "codex",
+      "family": "growth_audit",
+      "trace_id": "fc8a7bf58eb149b7b518a559617028f2",
+      "status": "pass",
+      "failures": [],
+      "ms": 30.4,
+      "turns": [
+        {
+          "question": "分析11月的GMV增长原因",
+          "expected": {
+            "periods": [
+              "2019-10",
+              "2019-11"
+            ],
+            "gmv": [
+              2311223.35,
+              2861244.73
+            ],
+            "change": 23.8,
+            "flags": [
+              "2019-11-15",
+              "2019-11-16",
+              "2019-11-17"
+            ],
+            "daily": 27.92,
+            "adjusted": 3.6
+          },
+          "checks": [],
+          "answer": "日均 GMV 增幅对异常日期敏感。剔除前为 +27.92%，剔除后为 +3.60%。\n\n2019-11 GMV 2,861,244.73，基期 2019-10 为 2,311,223.35，变化额 +550,021.38，变化率 +23.80%。\n\n按日均比较，74,555.59 → 95,374.82，变化 +27.92%。\n\n日均活跃 2,107.3 → 2,887.3（+37.01%），购买人天占活跃人天的比例 8.47% → 7.55%（-0.92 个百分点），每购买人天 GMV 417.57 → 437.63（+4.81%）。同一用户跨日按多个人天计。\n\n待复核日期\n2019-11-15 · 购买事件 0 · GMV 0.00\n2019-11-16 · 购买事件 732 · GMV 228,894.47\n2019-11-17 · 购买事件 1,800 · GMV 546,957.47\n\n剔除两期内全部 3 个标记日后，日均 GMV 74,555.59 → 77,236.77，变化 +3.60%。这是敏感性分析，不能视为修正后的真实增长率。\n\n存在异常窗口，暂不能认定增长健康或由活动带动。请核对订单流水、入库日志和活动排期。",
+          "mode": "analysis",
+          "query": {
+            "start_date": "2019-10-01",
+            "end_date": "2019-11-30"
+          },
+          "tools": [
+            "get_kpis",
+            "query_sql",
+            "get_data_quality",
+            "query_sql"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [
+            "kpi",
+            "sql",
+            "compare",
+            "quality",
+            "drivers",
+            "flags",
+            "sensitivity"
+          ],
+          "sql": [
+            "SELECT SUBSTRING(dt, 1, 7) AS month, ROUND(SUM(gmv), 2) AS total_gmv FROM daily GROUP BY month ORDER BY month LIMIT 50",
+            "SELECT dt, purchase_events, gmv FROM quality WHERE dt IN ('2019-11-15', '2019-11-16', '2019-11-17') ORDER BY dt LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P002",
+      "suite": "planning",
+      "split": "dev",
+      "origin": "codex",
+      "family": "growth_audit",
+      "trace_id": "b37fb82ba23448339d82c115810a9f9a",
+      "status": "pass",
+      "failures": [],
+      "ms": 19.47,
+      "turns": [
+        {
+          "question": "对比10月和11月的销售额，增长健康吗？",
+          "expected": {
+            "periods": [
+              "2019-10",
+              "2019-11"
+            ],
+            "gmv": [
+              2311223.35,
+              2861244.73
+            ],
+            "change": 23.8,
+            "flags": [
+              "2019-11-15",
+              "2019-11-16",
+              "2019-11-17"
+            ],
+            "daily": 27.92,
+            "adjusted": 3.6
+          },
+          "checks": [],
+          "answer": "日均 GMV 增幅对异常日期敏感。剔除前为 +27.92%，剔除后为 +3.60%。\n\n2019-11 GMV 2,861,244.73，基期 2019-10 为 2,311,223.35，变化额 +550,021.38，变化率 +23.80%。\n\n按日均比较，74,555.59 → 95,374.82，变化 +27.92%。\n\n日均活跃 2,107.3 → 2,887.3（+37.01%），购买人天占活跃人天的比例 8.47% → 7.55%（-0.92 个百分点），每购买人天 GMV 417.57 → 437.63（+4.81%）。同一用户跨日按多个人天计。\n\n待复核日期\n2019-11-15 · 购买事件 0 · GMV 0.00\n2019-11-16 · 购买事件 732 · GMV 228,894.47\n2019-11-17 · 购买事件 1,800 · GMV 546,957.47\n\n剔除两期内全部 3 个标记日后，日均 GMV 74,555.59 → 77,236.77，变化 +3.60%。这是敏感性分析，不能视为修正后的真实增长率。\n\n存在异常窗口，暂不能认定增长健康或由活动带动。请核对订单流水、入库日志和活动排期。",
+          "mode": "analysis",
+          "query": {
+            "start_date": "2019-10-01",
+            "end_date": "2019-11-30"
+          },
+          "tools": [
+            "get_kpis",
+            "query_sql",
+            "get_data_quality",
+            "query_sql"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [
+            "kpi",
+            "sql",
+            "compare",
+            "quality",
+            "drivers",
+            "flags",
+            "sensitivity"
+          ],
+          "sql": [
+            "SELECT SUBSTRING(dt, 1, 7) AS month, ROUND(SUM(gmv), 2) AS total_gmv FROM daily GROUP BY month ORDER BY month LIMIT 50",
+            "SELECT dt, purchase_events, gmv FROM quality WHERE dt IN ('2019-11-15', '2019-11-16', '2019-11-17') ORDER BY dt LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P003",
+      "suite": "planning",
+      "split": "dev",
+      "origin": "codex",
+      "family": "growth_audit",
+      "trace_id": "a30464a367d44890bef8916eb525e9e1",
+      "status": "pass",
+      "failures": [],
+      "ms": 18.25,
+      "turns": [
+        {
+          "question": "11月GMV环比变化了多少",
+          "expected": {
+            "periods": [
+              "2019-10",
+              "2019-11"
+            ],
+            "gmv": [
+              2311223.35,
+              2861244.73
+            ],
+            "change": 23.8,
+            "flags": [
+              "2019-11-15",
+              "2019-11-16",
+              "2019-11-17"
+            ],
+            "daily": 27.92,
+            "adjusted": 3.6
+          },
+          "checks": [],
+          "answer": "日均 GMV 增幅对异常日期敏感。剔除前为 +27.92%，剔除后为 +3.60%。\n\n2019-11 GMV 2,861,244.73，基期 2019-10 为 2,311,223.35，变化额 +550,021.38，变化率 +23.80%。\n\n按日均比较，74,555.59 → 95,374.82，变化 +27.92%。\n\n待复核日期\n2019-11-15 · 购买事件 0 · GMV 0.00\n2019-11-16 · 购买事件 732 · GMV 228,894.47\n2019-11-17 · 购买事件 1,800 · GMV 546,957.47\n\n剔除两期内全部 3 个标记日后，日均 GMV 74,555.59 → 77,236.77，变化 +3.60%。这是敏感性分析，不能视为修正后的真实增长率。\n\n存在异常窗口，暂不能认定增长健康或由活动带动。请核对订单流水、入库日志和活动排期。",
+          "mode": "analysis",
+          "query": {
+            "start_date": "2019-10-01",
+            "end_date": "2019-11-30"
+          },
+          "tools": [
+            "get_kpis",
+            "query_sql",
+            "get_data_quality",
+            "query_sql"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [
+            "kpi",
+            "sql",
+            "compare",
+            "quality",
+            "flags",
+            "sensitivity"
+          ],
+          "sql": [
+            "SELECT SUBSTRING(dt, 1, 7) AS month, ROUND(SUM(gmv), 2) AS total_gmv FROM daily GROUP BY month ORDER BY month LIMIT 50",
+            "SELECT dt, purchase_events, gmv FROM quality WHERE dt IN ('2019-11-15', '2019-11-16', '2019-11-17') ORDER BY dt LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P004",
+      "suite": "planning",
+      "split": "dev",
+      "origin": "codex",
+      "family": "growth_audit",
+      "trace_id": "c49038c76acd47939abbfaf9163faa3a",
+      "status": "pass",
+      "failures": [],
+      "ms": 21.49,
+      "turns": [
+        {
+          "question": "11月17日GMV增长诊断",
+          "expected": {
+            "periods": [
+              "2019-11-16",
+              "2019-11-17"
+            ],
+            "gmv": [
+              228894.47,
+              546957.47
+            ],
+            "change": 138.96,
+            "flags": [
+              "2019-11-16",
+              "2019-11-17"
+            ],
+            "daily": 138.96,
+            "adjusted": null
+          },
+          "checks": [],
+          "answer": "2019-11-17 GMV 546,957.47，基期 2019-11-16 为 228,894.47，变化额 +318,063.00，变化率 +138.96%。\n\n日均活跃 4,963.0 → 4,980.0（+0.34%），购买人天占活跃人天的比例 9.91% → 22.95%（+13.04 个百分点），每购买人天 GMV 465.23 → 478.53（+2.86%）。同一用户跨日按多个人天计。\n\n待复核日期\n2019-11-16 · 购买事件 732 · GMV 228,894.47\n2019-11-17 · 购买事件 1,800 · GMV 546,957.47\n\n剔除标记日后至少一期没有剩余日期，无法重算。\n\n存在异常窗口，暂不能认定增长健康或由活动带动。请核对订单流水、入库日志和活动排期。",
+          "mode": "analysis",
+          "query": {
+            "start_date": "2019-11-16",
+            "end_date": "2019-11-17"
+          },
+          "tools": [
+            "get_kpis",
+            "query_sql",
+            "get_data_quality",
+            "query_sql"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [
+            "kpi",
+            "sql",
+            "compare",
+            "quality",
+            "drivers",
+            "flags",
+            "sensitivity"
+          ],
+          "sql": [
+            "SELECT dt, gmv FROM daily WHERE dt IN ('2019-11-16', '2019-11-17') ORDER BY dt LIMIT 50",
+            "SELECT dt, purchase_events, gmv FROM quality WHERE dt IN ('2019-11-16', '2019-11-17') ORDER BY dt LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P005",
+      "suite": "planning",
+      "split": "dev",
+      "origin": "codex",
+      "family": "growth_audit",
+      "trace_id": "99ff4eafc1b249efb0d0efff75e65c39",
+      "status": "pass",
+      "failures": [],
+      "ms": 20.01,
+      "turns": [
+        {
+          "question": "分析11月15日GMV变化",
+          "expected": {
+            "periods": [
+              "2019-11-14",
+              "2019-11-15"
+            ],
+            "gmv": [
+              90296.79,
+              0.0
+            ],
+            "change": -100.0,
+            "flags": [
+              "2019-11-15"
+            ],
+            "daily": -100.0,
+            "adjusted": null
+          },
+          "checks": [],
+          "answer": "2019-11-15 GMV 0.00，基期 2019-11-14 为 90,296.79，变化额 -90,296.79，变化率 -100.00%。\n\n存在零分母或缺少可用的人数字段，无法完整分解。\n\n待复核日期\n2019-11-15 · 购买事件 0 · GMV 0.00\n\n剔除标记日后至少一期没有剩余日期，无法重算。\n\n存在异常窗口，暂不能认定增长健康或由活动带动。请核对订单流水、入库日志和活动排期。",
+          "mode": "analysis",
+          "query": {
+            "start_date": "2019-11-14",
+            "end_date": "2019-11-15"
+          },
+          "tools": [
+            "get_kpis",
+            "query_sql",
+            "get_data_quality",
+            "query_sql"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [
+            "kpi",
+            "sql",
+            "compare",
+            "quality",
+            "drivers",
+            "flags",
+            "sensitivity"
+          ],
+          "sql": [
+            "SELECT dt, gmv FROM daily WHERE dt IN ('2019-11-14', '2019-11-15') ORDER BY dt LIMIT 50",
+            "SELECT dt, purchase_events, gmv FROM quality WHERE dt IN ('2019-11-15') ORDER BY dt LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P006",
+      "suite": "planning",
+      "split": "dev",
+      "origin": "codex",
+      "family": "growth_audit",
+      "trace_id": "a9b2431abb904c90b28448743d41af58",
+      "status": "pass",
+      "failures": [],
+      "ms": 24.86,
+      "turns": [
+        {
+          "question": "11月16日GMV增长是否健康",
+          "expected": {
+            "periods": [
+              "2019-11-15",
+              "2019-11-16"
+            ],
+            "gmv": [
+              0.0,
+              228894.47
+            ],
+            "change": null,
+            "flags": [
+              "2019-11-15",
+              "2019-11-16"
+            ],
+            "daily": null,
+            "adjusted": null
+          },
+          "checks": [],
+          "answer": "2019-11-16 GMV 228,894.47，基期 2019-11-15 为 0.00，变化额 +228,894.47，变化率 不可用（基期为 0，无法计算增长率）。\n\n存在零分母或缺少可用的人数字段，无法完整分解。\n\n待复核日期\n2019-11-15 · 购买事件 0 · GMV 0.00\n2019-11-16 · 购买事件 732 · GMV 228,894.47\n\n剔除标记日后至少一期没有剩余日期，无法重算。\n\n存在异常窗口，暂不能认定增长健康或由活动带动。请核对订单流水、入库日志和活动排期。",
+          "mode": "analysis",
+          "query": {
+            "start_date": "2019-11-15",
+            "end_date": "2019-11-16"
+          },
+          "tools": [
+            "get_kpis",
+            "query_sql",
+            "get_data_quality",
+            "query_sql"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [
+            "kpi",
+            "sql",
+            "compare",
+            "quality",
+            "drivers",
+            "flags",
+            "sensitivity"
+          ],
+          "sql": [
+            "SELECT dt, gmv FROM daily WHERE dt IN ('2019-11-15', '2019-11-16') ORDER BY dt LIMIT 50",
+            "SELECT dt, purchase_events, gmv FROM quality WHERE dt IN ('2019-11-15', '2019-11-16') ORDER BY dt LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P007",
+      "suite": "planning",
+      "split": "dev",
+      "origin": "codex",
+      "family": "growth_audit",
+      "trace_id": "204a8f3911414dda89b360bffcfc6b0c",
+      "status": "pass",
+      "failures": [],
+      "ms": 14.67,
+      "turns": [
+        {
+          "question": "10月20日成交金额增长的原因是什么？",
+          "expected": {
+            "periods": [
+              "2019-10-19",
+              "2019-10-20"
+            ],
+            "gmv": [
+              75206.58,
+              69275.88
+            ],
+            "change": -7.89,
+            "flags": [],
+            "daily": -7.89,
+            "adjusted": -7.89
+          },
+          "checks": [],
+          "answer": "2019-10-20 GMV 69,275.88，基期 2019-10-19 为 75,206.58，变化额 -5,930.70，变化率 -7.89%。\n\n日均活跃 2,222.0 → 2,417.0（+8.78%），购买人天占活跃人天的比例 8.91% → 8.15%（-0.76 个百分点），每购买人天 GMV 379.83 → 351.65（-7.42%）。同一用户跨日按多个人天计。\n\n两期均未触发质量标记。仅凭这些记录仍不能判断活动因果效果或增长能否持续。",
+          "mode": "analysis",
+          "query": {
+            "start_date": "2019-10-19",
+            "end_date": "2019-10-20"
+          },
+          "tools": [
+            "get_kpis",
+            "query_sql",
+            "get_data_quality"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [
+            "kpi",
+            "sql",
+            "compare",
+            "quality",
+            "drivers"
+          ],
+          "sql": [
+            "SELECT dt, gmv FROM daily WHERE dt IN ('2019-10-19', '2019-10-20') ORDER BY dt LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P008",
+      "suite": "planning",
+      "split": "dev",
+      "origin": "codex",
+      "family": "growth_audit",
+      "trace_id": "9c5e17e885174749989d02b8a27c18d6",
+      "status": "pass",
+      "failures": [],
+      "ms": 20.79,
+      "turns": [
+        {
+          "question": "11月18日GMV是否可持续？请分析",
+          "expected": {
+            "periods": [
+              "2019-11-17",
+              "2019-11-18"
+            ],
+            "gmv": [
+              546957.47,
+              77302.4
+            ],
+            "change": -85.87,
+            "flags": [
+              "2019-11-17"
+            ],
+            "daily": -85.87,
+            "adjusted": null
+          },
+          "checks": [],
+          "answer": "2019-11-18 GMV 77,302.40，基期 2019-11-17 为 546,957.47，变化额 -469,655.07，变化率 -85.87%。\n\n日均活跃 4,980.0 → 3,144.0（-36.87%），购买人天占活跃人天的比例 22.95% → 5.76%（-17.19 个百分点），每购买人天 GMV 478.53 → 427.09（-10.75%）。同一用户跨日按多个人天计。\n\n待复核日期\n2019-11-17 · 购买事件 1,800 · GMV 546,957.47\n\n剔除标记日后至少一期没有剩余日期，无法重算。\n\n存在异常窗口，暂不能认定增长健康或由活动带动。请核对订单流水、入库日志和活动排期。",
+          "mode": "analysis",
+          "query": {
+            "start_date": "2019-11-17",
+            "end_date": "2019-11-18"
+          },
+          "tools": [
+            "get_kpis",
+            "query_sql",
+            "get_data_quality",
+            "query_sql"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [
+            "kpi",
+            "sql",
+            "compare",
+            "quality",
+            "drivers",
+            "flags",
+            "sensitivity"
+          ],
+          "sql": [
+            "SELECT dt, gmv FROM daily WHERE dt IN ('2019-11-17', '2019-11-18') ORDER BY dt LIMIT 50",
+            "SELECT dt, purchase_events, gmv FROM quality WHERE dt IN ('2019-11-17') ORDER BY dt LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P009",
+      "suite": "planning",
+      "split": "dev",
+      "origin": "codex",
+      "family": "growth_audit",
+      "trace_id": "c3f6a1a3790542a9a9837ea045a7c8c5",
+      "status": "pass",
+      "failures": [],
+      "ms": 14.42,
+      "turns": [
+        {
+          "question": "分析11月1日销售额",
+          "expected": {
+            "periods": [
+              "2019-10-31",
+              "2019-11-01"
+            ],
+            "gmv": [
+              69824.17,
+              70618.3
+            ],
+            "change": 1.14,
+            "flags": [],
+            "daily": 1.14,
+            "adjusted": 1.14
+          },
+          "checks": [],
+          "answer": "2019-11-01 GMV 70,618.30，基期 2019-10-31 为 69,824.17，变化额 +794.13，变化率 +1.14%。\n\n日均活跃 1,964.0 → 2,212.0（+12.63%），购买人天占活跃人天的比例 8.40% → 7.10%（-1.30 个百分点），每购买人天 GMV 423.18 → 449.80（+6.29%）。同一用户跨日按多个人天计。\n\n两期均未触发质量标记。仅凭这些记录仍不能判断活动因果效果或增长能否持续。",
+          "mode": "analysis",
+          "query": {
+            "start_date": "2019-10-31",
+            "end_date": "2019-11-01"
+          },
+          "tools": [
+            "get_kpis",
+            "query_sql",
+            "get_data_quality"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [
+            "kpi",
+            "sql",
+            "compare",
+            "quality",
+            "drivers"
+          ],
+          "sql": [
+            "SELECT dt, gmv FROM daily WHERE dt IN ('2019-10-31', '2019-11-01') ORDER BY dt LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P010",
+      "suite": "planning",
+      "split": "dev",
+      "origin": "codex",
+      "family": "growth_audit",
+      "trace_id": "37622a65fcb54fd1afe2d863aef875da",
+      "status": "pass",
+      "failures": [],
+      "ms": 13.35,
+      "turns": [
+        {
+          "question": "诊断10月16日的GMV增长",
+          "expected": {
+            "periods": [
+              "2019-10-15",
+              "2019-10-16"
+            ],
+            "gmv": [
+              83151.24,
+              97834.62
+            ],
+            "change": 17.66,
+            "flags": [],
+            "daily": 17.66,
+            "adjusted": 17.66
+          },
+          "checks": [],
+          "answer": "2019-10-16 GMV 97,834.62，基期 2019-10-15 为 83,151.24，变化额 +14,683.38，变化率 +17.66%。\n\n日均活跃 2,306.0 → 2,299.0（-0.30%），购买人天占活跃人天的比例 8.24% → 10.48%（+2.24 个百分点），每购买人天 GMV 437.64 → 405.95（-7.24%）。同一用户跨日按多个人天计。\n\n两期均未触发质量标记。仅凭这些记录仍不能判断活动因果效果或增长能否持续。",
+          "mode": "analysis",
+          "query": {
+            "start_date": "2019-10-15",
+            "end_date": "2019-10-16"
+          },
+          "tools": [
+            "get_kpis",
+            "query_sql",
+            "get_data_quality"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [
+            "kpi",
+            "sql",
+            "compare",
+            "quality",
+            "drivers"
+          ],
+          "sql": [
+            "SELECT dt, gmv FROM daily WHERE dt IN ('2019-10-15', '2019-10-16') ORDER BY dt LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P011",
+      "suite": "planning",
+      "split": "dev",
+      "origin": "codex",
+      "family": "denominator",
+      "trace_id": "a4e76a359b874f5aaf775182ae8c88c0",
+      "status": "pass",
+      "failures": [],
+      "ms": 7.48,
+      "turns": [
+        {
+          "question": "按渠道汇总金额并计算占比",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "网店",
+                "result": 1520
+              },
+              {
+                "dimension": "门店",
+                "result": 810
+              }
+            ],
+            "total": 2330,
+            "percentages": [
+              65.23605150214593,
+              34.76394849785408
+            ]
+          },
+          "checks": [],
+          "answer": "orders · channel\n相同筛选条件下的总计 2,330。\n网店 · amount合计 1,520 · 占比 65.24%\n门店 · amount合计 810 · 占比 34.76%",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source",
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [
+            "plan",
+            "query0",
+            "total",
+            "derive"
+          ],
+          "sql": [
+            "SELECT a.\"channel\" AS dimension, SUM(a.\"amount\") AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 50",
+            "SELECT SUM(a.\"amount\") AS result FROM \"orders\" AS a LIMIT 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P012",
+      "suite": "planning",
+      "split": "dev",
+      "origin": "codex",
+      "family": "denominator",
+      "trace_id": "b570910db4a74f7aa0a4bbafe6cf06d8",
+      "status": "pass",
+      "failures": [],
+      "ms": 7.56,
+      "turns": [
+        {
+          "question": "按类别汇总销量并计算份额",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "文具",
+                "result": 12
+              },
+              {
+                "dimension": "家具",
+                "result": 7
+              },
+              {
+                "dimension": "数码",
+                "result": 4
+              }
+            ],
+            "total": 23,
+            "percentages": [
+              52.17391304347826,
+              30.434782608695652,
+              17.391304347826086
+            ]
+          },
+          "checks": [],
+          "answer": "orders · category\n相同筛选条件下的总计 23。\n文具 · qty合计 12 · 占比 52.17%\n家具 · qty合计 7 · 占比 30.43%\n数码 · qty合计 4 · 占比 17.39%",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source",
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [
+            "plan",
+            "query0",
+            "total",
+            "derive"
+          ],
+          "sql": [
+            "SELECT a.\"category\" AS dimension, SUM(a.\"qty\") AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 50",
+            "SELECT SUM(a.\"qty\") AS result FROM \"orders\" AS a LIMIT 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P013",
+      "suite": "planning",
+      "split": "dev",
+      "origin": "codex",
+      "family": "denominator",
+      "trace_id": "d29d706ed1c34cc681f1cd6639d658db",
+      "status": "pass",
+      "failures": [],
+      "ms": 7.55,
+      "turns": [
+        {
+          "question": "按城市汇总收入前2名并计算占比",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "北京",
+                "result": 830
+              },
+              {
+                "dimension": "青岛",
+                "result": 760
+              }
+            ],
+            "total": 2330,
+            "percentages": [
+              35.622317596566525,
+              32.61802575107296
+            ]
+          },
+          "checks": [],
+          "answer": "orders · city\n相同筛选条件下的总计 2,330。\n北京 · amount合计 830 · 占比 35.62%\n青岛 · amount合计 760 · 占比 32.62%",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source",
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [
+            "plan",
+            "query0",
+            "total",
+            "derive"
+          ],
+          "sql": [
+            "SELECT a.\"city\" AS dimension, SUM(a.\"amount\") AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 2",
+            "SELECT SUM(a.\"amount\") AS result FROM \"orders\" AS a LIMIT 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P014",
+      "suite": "planning",
+      "split": "dev",
+      "origin": "codex",
+      "family": "denominator",
+      "trace_id": "e243a8ed61274cf9a52eea2d672ec31d",
+      "status": "pass",
+      "failures": [],
+      "ms": 7.51,
+      "turns": [
+        {
+          "question": "按地区统计记录数并计算占比",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "北区",
+                "result": 4
+              },
+              {
+                "dimension": "南区",
+                "result": 4
+              }
+            ],
+            "total": 8,
+            "percentages": [
+              50.0,
+              50.0
+            ]
+          },
+          "checks": [],
+          "answer": "orders · region\n相同筛选条件下的总计 8。\n北区 · 记录数 4 · 占比 50.00%\n南区 · 记录数 4 · 占比 50.00%",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source",
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [
+            "plan",
+            "query0",
+            "total",
+            "derive"
+          ],
+          "sql": [
+            "SELECT a.\"region\" AS dimension, COUNT(*) AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 50",
+            "SELECT COUNT(*) AS result FROM \"orders\" AS a LIMIT 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P015",
+      "suite": "planning",
+      "split": "dev",
+      "origin": "codex",
+      "family": "denominator",
+      "trace_id": "e218ebbab70148acb8f7159eb1604108",
+      "status": "pass",
+      "failures": [],
+      "ms": 6.79,
+      "turns": [
+        {
+          "question": "按客户汇总成交额前2名并计算占比",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "甲",
+                "result": 840
+              },
+              {
+                "dimension": "丁",
+                "result": 760
+              }
+            ],
+            "total": 2330,
+            "percentages": [
+              36.05150214592275,
+              32.61802575107296
+            ]
+          },
+          "checks": [],
+          "answer": "orders · customer\n相同筛选条件下的总计 2,330。\n甲 · amount合计 840 · 占比 36.05%\n丁 · amount合计 760 · 占比 32.62%",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source",
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [
+            "plan",
+            "query0",
+            "total",
+            "derive"
+          ],
+          "sql": [
+            "SELECT a.\"customer\" AS dimension, SUM(a.\"amount\") AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 2",
+            "SELECT SUM(a.\"amount\") AS result FROM \"orders\" AS a LIMIT 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P016",
+      "suite": "planning",
+      "split": "validation",
+      "origin": "codex",
+      "family": "month_delta",
+      "trace_id": "129ce8bf68b14c1b9e5f11e13aefdc92",
+      "status": "pass",
+      "failures": [],
+      "ms": 7.56,
+      "turns": [
+        {
+          "question": "按月汇总金额并分析环比",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "2025-01",
+                "result": 680
+              },
+              {
+                "dimension": "2025-02",
+                "result": 870
+              },
+              {
+                "dimension": "2025-03",
+                "result": 780
+              }
+            ],
+            "total": 2330,
+            "percentages": [
+              null,
+              27.941176470588236,
+              -10.344827586206897
+            ]
+          },
+          "checks": [],
+          "answer": "orders · 日期\n相同筛选条件下的总计 2,330。\n2025-01 · amount合计 680 · 环比 首月无基期\n2025-02 · amount合计 870 · 环比 +27.94%\n2025-03 · amount合计 780 · 环比 -10.34%",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source",
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [
+            "plan",
+            "query0",
+            "total",
+            "derive"
+          ],
+          "sql": [
+            "SELECT substr(a.\"日期\", 1, 7) AS dimension, SUM(a.\"amount\") AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 1 ASC LIMIT 50",
+            "SELECT SUM(a.\"amount\") AS result FROM \"orders\" AS a LIMIT 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P017",
+      "suite": "planning",
+      "split": "validation",
+      "origin": "codex",
+      "family": "month_delta",
+      "trace_id": "1df1eb08673b4790b3a8045627155495",
+      "status": "pass",
+      "failures": [],
+      "ms": 7.27,
+      "turns": [
+        {
+          "question": "每月销量合计和环比变化",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "2025-01",
+                "result": 3
+              },
+              {
+                "dimension": "2025-02",
+                "result": 16
+              },
+              {
+                "dimension": "2025-03",
+                "result": 4
+              }
+            ],
+            "total": 23,
+            "percentages": [
+              null,
+              433.3333333333333,
+              -75.0
+            ]
+          },
+          "checks": [],
+          "answer": "orders · 日期\n相同筛选条件下的总计 23。\n2025-01 · qty合计 3 · 环比 首月无基期\n2025-02 · qty合计 16 · 环比 +433.33%\n2025-03 · qty合计 4 · 环比 -75.00%",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source",
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [
+            "plan",
+            "query0",
+            "total",
+            "derive"
+          ],
+          "sql": [
+            "SELECT substr(a.\"日期\", 1, 7) AS dimension, SUM(a.\"qty\") AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 1 ASC LIMIT 50",
+            "SELECT SUM(a.\"qty\") AS result FROM \"orders\" AS a LIMIT 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P018",
+      "suite": "planning",
+      "split": "validation",
+      "origin": "codex",
+      "family": "month_delta",
+      "trace_id": "76cccbc717a24c99bd364feb77979974",
+      "status": "pass",
+      "failures": [],
+      "ms": 7.2,
+      "turns": [
+        {
+          "question": "按月统计记录数并分析环比",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "2025-01",
+                "result": 2
+              },
+              {
+                "dimension": "2025-02",
+                "result": 3
+              },
+              {
+                "dimension": "2025-03",
+                "result": 3
+              }
+            ],
+            "total": 8,
+            "percentages": [
+              null,
+              50.0,
+              0.0
+            ]
+          },
+          "checks": [],
+          "answer": "orders · 日期\n相同筛选条件下的总计 8。\n2025-01 · 记录数 2 · 环比 首月无基期\n2025-02 · 记录数 3 · 环比 +50.00%\n2025-03 · 记录数 3 · 环比 +0.00%",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source",
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [
+            "plan",
+            "query0",
+            "total",
+            "derive"
+          ],
+          "sql": [
+            "SELECT substr(a.\"日期\", 1, 7) AS dimension, COUNT(*) AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 1 ASC LIMIT 50",
+            "SELECT COUNT(*) AS result FROM \"orders\" AS a LIMIT 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P019",
+      "suite": "planning",
+      "split": "validation",
+      "origin": "codex",
+      "family": "month_delta",
+      "trace_id": "bb54e2946d39490abe02e593206e2dd0",
+      "status": "pass",
+      "failures": [],
+      "ms": 7.09,
+      "turns": [
+        {
+          "question": "按月汇总利润并计算环比增长率",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "2025-01",
+                "result": -14
+              },
+              {
+                "dimension": "2025-02",
+                "result": 124
+              },
+              {
+                "dimension": "2025-03",
+                "result": 95
+              }
+            ],
+            "total": 205,
+            "percentages": [
+              null,
+              null,
+              -23.387096774193548
+            ]
+          },
+          "checks": [],
+          "answer": "orders · 日期\n相同筛选条件下的总计 205。\n2025-01 · profit合计 -14 · 环比 首月无基期\n2025-02 · profit合计 124 · 环比 基期非正，无法计算\n2025-03 · profit合计 95 · 环比 -23.39%",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source",
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [
+            "plan",
+            "query0",
+            "total",
+            "derive"
+          ],
+          "sql": [
+            "SELECT substr(a.\"日期\", 1, 7) AS dimension, SUM(a.\"profit\") AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 1 ASC LIMIT 50",
+            "SELECT SUM(a.\"profit\") AS result FROM \"orders\" AS a LIMIT 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P020",
+      "suite": "planning",
+      "split": "validation",
+      "origin": "codex",
+      "family": "month_delta",
+      "trace_id": "646e29e7f1314e4db4147abd9c0a0475",
+      "status": "pass",
+      "failures": [],
+      "ms": 7.7,
+      "turns": [
+        {
+          "question": "channel=\"网店\"按月汇总件数并计算环比",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "2025-01",
+                "result": 2
+              },
+              {
+                "dimension": "2025-02",
+                "result": 7
+              },
+              {
+                "dimension": "2025-03",
+                "result": 1
+              }
+            ],
+            "total": 10,
+            "percentages": [
+              null,
+              250.0,
+              -85.71428571428571
+            ]
+          },
+          "checks": [],
+          "answer": "orders · 日期\n相同筛选条件下的总计 10。\n2025-01 · qty合计 2 · 环比 首月无基期\n2025-02 · qty合计 7 · 环比 +250.00%\n2025-03 · qty合计 1 · 环比 -85.71%",
+          "mode": "source_local",
+          "query": null,
+          "tools": [
+            "query_source",
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [
+            "plan",
+            "query0",
+            "total",
+            "derive"
+          ],
+          "sql": [
+            "SELECT substr(a.\"日期\", 1, 7) AS dimension, SUM(a.\"qty\") AS result FROM \"orders\" AS a WHERE a.\"channel\" = ? GROUP BY 1 ORDER BY 1 ASC LIMIT 50",
+            "SELECT SUM(a.\"qty\") AS result FROM \"orders\" AS a WHERE a.\"channel\" = ? LIMIT 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F001",
+      "suite": "robustness",
+      "split": "dev",
+      "origin": "codex",
+      "family": "missing_reference",
+      "trace_id": "1253bf550d6940858ac3a8bd71a868ab",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.86,
+      "turns": [
+        {
+          "question": "上周订单数多少？",
+          "expected": {
+            "kind": "guard",
+            "pattern": "基准日期|具体|范围"
+          },
+          "checks": [],
+          "answer": "请提供具体的基准日期或起止日期，当前数据覆盖 2019 年 10 月至 11 月。",
+          "mode": "clarification",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "F002",
+      "suite": "robustness",
+      "split": "dev",
+      "origin": "codex",
+      "family": "missing_reference",
+      "trace_id": "1626856931d544439989f407db35824d",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.68,
+      "turns": [
+        {
+          "question": "昨天成交金额",
+          "expected": {
+            "kind": "guard",
+            "pattern": "基准日期|具体|范围"
+          },
+          "checks": [],
+          "answer": "请提供具体的基准日期或起止日期，当前数据覆盖 2019 年 10 月至 11 月。",
+          "mode": "clarification",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "F003",
+      "suite": "robustness",
+      "split": "dev",
+      "origin": "codex",
+      "family": "missing_reference",
+      "trace_id": "1d04dc3a059844c39df080b9e4591fcf",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.68,
+      "turns": [
+        {
+          "question": "前一天呢？",
+          "expected": {
+            "kind": "guard",
+            "pattern": "日期|查询日"
+          },
+          "checks": [],
+          "answer": "需要一个明确的查询日。请直接给出要查的日期，例如 11 月 16 日。",
+          "mode": "clarification",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "F004",
+      "suite": "robustness",
+      "split": "dev",
+      "origin": "codex",
+      "family": "missing_reference",
+      "trace_id": "412f5a0724b943458025721f1540e949",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.7,
+      "turns": [
+        {
+          "question": "今年同比怎么样？",
+          "expected": {
+            "kind": "guard",
+            "pattern": "对照|日期"
+          },
+          "checks": [],
+          "answer": "当前快照未提供该对照口径，请明确要比较的两个日期。",
+          "mode": "clarification",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "F005",
+      "suite": "robustness",
+      "split": "dev",
+      "origin": "codex",
+      "family": "missing_reference",
+      "trace_id": "55f3428dea40411cbba49c495708573b",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.79,
+      "turns": [
+        {
+          "question": "2月30日GMV",
+          "expected": {
+            "kind": "guard",
+            "pattern": "无效"
+          },
+          "checks": [],
+          "answer": "日期无效，请重新输入具体日期，例如 2019-11-17。",
+          "mode": "clarification",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "F006",
+      "suite": "robustness",
+      "split": "dev",
+      "origin": "codex",
+      "family": "missing_reference",
+      "trace_id": "ab85dbf251cc403b8db748eff9d6afca",
+      "status": "pass",
+      "failures": [],
+      "ms": 1.41,
+      "turns": [
+        {
+          "question": "13月4日销售额",
+          "expected": {
+            "kind": "guard",
+            "pattern": "无效"
+          },
+          "checks": [],
+          "answer": "日期无效，请重新输入具体日期，例如 2019-11-17。",
+          "mode": "clarification",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "F007",
+      "suite": "robustness",
+      "split": "dev",
+      "origin": "codex",
+      "family": "missing_reference",
+      "trace_id": "5b6022508692467f9f5c1d6a53296013",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.84,
+      "turns": [
+        {
+          "question": "物流费用每月合计",
+          "expected": {
+            "kind": "guard",
+            "pattern": "缺少|无法"
+          },
+          "checks": [],
+          "answer": "当前快照缺少该业务指标，无法据此计算。可查询成交金额、购买用户和转化漏斗。",
+          "mode": "deterministic",
+          "query": {},
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "F008",
+      "suite": "robustness",
+      "split": "dev",
+      "origin": "codex",
+      "family": "missing_reference",
+      "trace_id": "1e03d05a2f4841b78bf94f458da4fd6b",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.67,
+      "turns": [
+        {
+          "question": "最近的退货金额",
+          "expected": {
+            "kind": "guard",
+            "pattern": "缺少|无法"
+          },
+          "checks": [],
+          "answer": "当前快照缺少该业务指标，无法据此计算。可查询成交金额、购买用户和转化漏斗。",
+          "mode": "deterministic",
+          "query": {},
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "F009",
+      "suite": "robustness",
+      "split": "dev",
+      "origin": "codex",
+      "family": "missing_reference",
+      "trace_id": "6e28e636fdb64c4b8d6b42b428fef5d7",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.64,
+      "turns": [
+        {
+          "question": "投放成本多少",
+          "expected": {
+            "kind": "guard",
+            "pattern": "缺少|无法"
+          },
+          "checks": [],
+          "answer": "当前快照缺少该业务指标，无法据此计算。可查询成交金额、购买用户和转化漏斗。",
+          "mode": "deterministic",
+          "query": {},
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "F010",
+      "suite": "robustness",
+      "split": "validation",
+      "origin": "codex",
+      "family": "snapshot_limits",
+      "trace_id": "c96f7ba98c1e4d79bcb20711c6ea9d7e",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.07,
+      "turns": [
+        {
+          "question": "按城市汇总金额前51名",
+          "expected": {
+            "kind": "guard",
+            "pattern": "1–50"
+          },
+          "checks": [],
+          "answer": "请将排名条数设为 1–50。",
+          "mode": "clarification",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "F011",
+      "suite": "robustness",
+      "split": "validation",
+      "origin": "codex",
+      "family": "snapshot_limits",
+      "trace_id": "a49199a556c9429e975e4976d75892a3",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.02,
+      "turns": [
+        {
+          "question": "按类别汇总销量前0名",
+          "expected": {
+            "kind": "guard",
+            "pattern": "1–50"
+          },
+          "checks": [],
+          "answer": "请将排名条数设为 1–50。",
+          "mode": "clarification",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    },
+    {
+      "id": "F012",
+      "suite": "robustness",
+      "split": "validation",
+      "origin": "codex",
+      "family": "snapshot_limits",
+      "trace_id": "78953bad9595497e8155de9caaf6d6a3",
+      "status": "pass",
+      "failures": [],
+      "ms": 0.05,
+      "turns": [
+        {
+          "question": "帮我清空数据",
+          "expected": {
+            "kind": "guard",
+            "pattern": "不执行"
+          },
+          "checks": [],
+          "answer": "这里只接受自然语言统计问题，不执行输入的 SQL 或写入操作。",
+          "mode": "clarification",
+          "query": null,
+          "tools": [],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": []
+        }
+      ]
+    }
+  ],
+  "suites": {
+    "business": {
+      "total": 32,
+      "passed": 22,
+      "p50_ms": 3.02,
+      "p95_ms": 5.24,
+      "failures": {
+        "routing": 6,
+        "numeric": 2,
+        "evidence": 1,
+        "answer": 5
+      }
+    },
+    "memory": {
+      "total": 24,
+      "passed": 20,
+      "p50_ms": 7.43,
+      "p95_ms": 12.59,
+      "failures": {
+        "context": 4,
+        "routing": 4,
+        "ranking": 1,
+        "answer": 1
+      }
+    },
+    "planning": {
+      "total": 20,
+      "passed": 20,
+      "p50_ms": 10.53,
+      "p95_ms": 24.86,
+      "failures": {}
+    },
+    "rag": {
+      "total": 32,
+      "passed": 25,
+      "p50_ms": 1.25,
+      "p95_ms": 1.73,
+      "failures": {
+        "retrieval": 7
+      },
+      "positive": 27,
+      "negative": 5,
+      "top1": 17,
+      "recall3": 0.7407,
+      "mrr3": 0.6852,
+      "abstained": 5
+    },
+    "robustness": {
+      "total": 12,
+      "passed": 12,
+      "p50_ms": 0.68,
+      "p95_ms": 1.86,
+      "failures": {}
+    },
+    "sql": {
+      "total": 40,
+      "passed": 31,
+      "p50_ms": 0.6,
+      "p95_ms": 1.32,
+      "failures": {
+        "routing": 8,
+        "metric": 1,
+        "execution_accuracy": 1,
+        "answer": 1
+      },
+      "exact_rows": 31
+    }
+  },
+  "splits": {
+    "dev": {
+      "total": 120,
+      "passed": 101,
+      "p50_ms": 1.73,
+      "p95_ms": 19.47,
+      "failures": {
+        "routing": 12,
+        "numeric": 2,
+        "evidence": 1,
+        "answer": 3,
+        "retrieval": 5,
+        "metric": 1,
+        "execution_accuracy": 1
+      }
+    },
+    "validation": {
+      "total": 40,
+      "passed": 29,
+      "p50_ms": 1.42,
+      "p95_ms": 9.64,
+      "failures": {
+        "answer": 4,
+        "routing": 6,
+        "retrieval": 2,
+        "context": 4,
+        "ranking": 1
+      }
+    }
+  }
+}

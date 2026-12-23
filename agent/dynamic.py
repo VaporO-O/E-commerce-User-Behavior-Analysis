@@ -170,10 +170,20 @@ OPERATORS = {"大于": ">", "小于": "<", "等于": "=", "超过": ">", "不低
 
 def split_filter(text, tables):
     columns = {c["name"] for table in tables for c in table["columns"]}
-    for name in sorted(columns, key=len, reverse=True):
-        word = re.escape(name.lower())
+    names = {name.lower() for name in columns}
+    for aliases in ALIASES.values():
+        if names.intersection(aliases):
+            names.update(aliases)
+    for token in sorted(names, key=lambda s: (-len(s), s)):
+        word = re.escape(token)
         match = re.search(word + r'\s*(不低于|不超过|超过|大于|小于|等于|>=|<=|>|<|=)\s*(-?\d+(?:\.\d+)?|["“][^"”]{1,100}["”])', text, re.I)
         if match:
+            exact = [col for col in columns if col.lower()==token]
+            choices = exact or [col for col in columns if any(
+                token in group and col.lower() in group for group in ALIASES.values())]
+            if len(choices) != 1:
+                raise SourceError("筛选字段不唯一，请指定列名。")
+            name = choices[0]
             raw = match[2]
             value = raw[1:-1] if raw[0] in '"“' else float(raw)
             if not isinstance(value, str) and not math.isfinite(value):
@@ -186,6 +196,7 @@ def split_filter(text, tables):
 def simple_words(text, tables):
     # Unconsumed words can signal a filter or scope that the local parser cannot apply.
     words = {t["name"].lower() for t in tables}
+    words.update(("去重数", "最高值", "最低值"))
     words.update(c["name"].lower() for t in tables for c in t["columns"])
     for group in ALIASES.values():
         words.update(group)
@@ -229,13 +240,16 @@ def local_plan(question, tables, previous):
                  "avg" if re.search("平均|均值", text) else
                  "max" if re.search("最大值|最高值", text) else
                  "min" if re.search("最小值|最低值", text) else "sum")
+    target = re.split(r"汇总|统计|计算|求和", text, maxsplit=1)[-1] if group_match else text
+    if not count and not ranking and aggregate == "sum" and re.match(r"最高|最低", target):
+        aggregate = "min" if target.startswith("最低") else "max"
     candidates = []
     for table in tables:
         cols = fields(table)
         if filters and filters[0].column not in cols:
             continue
         names = [k for k, c in cols.items() if aggregate == "distinct" or c["type"] in ("INTEGER", "REAL")]
-        metric = None if aggregate == "count" else best(names, text)
+        metric = None if aggregate == "count" else best(names, target) or best(names, text)
         if not metric and aggregate != "count":
             continue
         group, related = None, None
@@ -259,7 +273,8 @@ def local_plan(question, tables, previous):
             continue
         if not group and re.search("最高|最低|最大|最小", text):
             aggregate = "max" if re.search("最高|最大", text) else "min"
-        order = "asc" if re.search("最低|最小|升序", text) else "period" if bucket and not count else "desc"
+        ascending = "升序" in text or (aggregate != "min" and re.search("最低|最小", text))
+        order = "asc" if ascending else "period" if bucket and not count else "desc"
         plan = Plan(table=table["name"], metric=metric, aggregate=aggregate, group_by=group,
                     group_table=related if related != table["name"] else None, bucket=bucket,
                     limit=int(count[1]) if count else 1 if ranking else 50, order=order, filters=filters)
@@ -274,6 +289,23 @@ def local_plan(question, tables, previous):
 
 class InvalidPlan(SourceError):
     """A rejected proposal can be corrected without sending rows or raw errors."""
+
+
+def check_filter_metric(question, tables, plan):
+    """Detect the filter/measure mix-up even when the full sentence needs the model."""
+    if not plan.metric or plan.aggregate not in ("sum", "avg", "min", "max"):
+        return
+    remainder, required = split_filter(question, tables)
+    if not any(f.column == plan.metric for f in required):
+        return
+    table = next((t for t in tables if t["name"] == plan.table), None)
+    if not table or not re.search("汇总|合计|总和|求和|平均|均值|最大|最小|最高|最低", remainder):
+        return
+    text = re.sub(r"\s+", "", remainder.lower())
+    targets = [name for name, col in fields(table).items() if col["type"] in ("INTEGER", "REAL")
+               and name != plan.group_by and matches(name, text)]
+    if len(targets) == 1 and targets[0] != plan.metric:
+        raise InvalidPlan("筛选字段与汇总目标不同，请检查条件以外明确要求的指标。")
 
 
 def model_plans(question, tables, correction=""):
@@ -302,9 +334,12 @@ def model_plans(question, tables, correction=""):
             return []
         if len(calls) > 3 or any(c["function"]["name"] != "aggregate" for c in calls):
             raise ValueError
-        return [Plan.model_validate_json(c["function"]["arguments"]) for c in calls]
+        plans = [Plan.model_validate_json(c["function"]["arguments"]) for c in calls]
     except (ValueError, TypeError, KeyError, IndexError, AttributeError):
         raise InvalidPlan("只接受 1 至 3 个符合字段约束的 aggregate 调用。") from None
+    if len(plans) == 1:
+        check_filter_metric(question, tables, plans[0])
+    return plans
 
 
 def respond(question, source, context, table_name=None, use_model=False):

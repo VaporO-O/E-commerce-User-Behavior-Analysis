@@ -38,6 +38,9 @@ reports/sql_outputs/**
 !reports/evaluation/
 reports/evaluation/**
 !reports/evaluation/agent_sql_real_model_eval.json
+!reports/evaluation/benchmark/
+reports/evaluation/benchmark/**
+!reports/evaluation/benchmark/summary.json
 !reports/evaluation/reviewed/
 reports/evaluation/reviewed/**
 !reports/evaluation/reviewed/agent_real_model_eval.json

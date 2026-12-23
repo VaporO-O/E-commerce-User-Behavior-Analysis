@@ -1,0 +1,455 @@
+{
+  "dataset": "78352514638f4de792625ca3b681c244b3177daf6402f60123b5b3151e5ac1cb",
+  "created": "2026-12-23T10:57:41.067234+00:00",
+  "corpus": "907feffa9ccd",
+  "suite": "sql",
+  "split": "dev",
+  "engine": "model_plan",
+  "human_review": "pending",
+  "model": "gpt-6.2-sol",
+  "tokens": 64777,
+  "calls": 10,
+  "summary": {
+    "total": 10,
+    "passed": 9,
+    "p50_ms": 4696.06,
+    "p95_ms": 18396.44,
+    "failures": {
+      "metric": 1,
+      "execution_accuracy": 1,
+      "answer": 1
+    },
+    "exact_rows": 9
+  },
+  "cases": [
+    {
+      "id": "S002",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_basics",
+      "trace_id": "c72f418db2fb66789f77f707cbc5e25b",
+      "status": "pass",
+      "failures": [],
+      "ms": 4594.06,
+      "turns": [
+        {
+          "question": "收入合计",
+          "expected": {
+            "rows": [
+              {
+                "result": 2330
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "amount合计 2,330",
+          "mode": "source_model",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT SUM(a.\"amount\") AS result FROM \"orders\" AS a LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S005",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_basics",
+      "trace_id": "aa68af2ff29c00c245d0cbfb7508e3ba",
+      "status": "pass",
+      "failures": [],
+      "ms": 18396.44,
+      "turns": [
+        {
+          "question": "金额最大值",
+          "expected": {
+            "rows": [
+              {
+                "result": 600
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "amount最大值 600",
+          "mode": "source_model",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT MAX(a.\"amount\") AS result FROM \"orders\" AS a LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S008",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_basics",
+      "trace_id": "243dd5069fdb690488af855232b8c823",
+      "status": "pass",
+      "failures": [],
+      "ms": 4364.17,
+      "turns": [
+        {
+          "question": "channel去重数",
+          "expected": {
+            "rows": [
+              {
+                "result": 2
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "channel去重数 2",
+          "mode": "source_model",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT COUNT(DISTINCT a.\"channel\") AS result FROM \"orders\" AS a LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S011",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_groups",
+      "trace_id": "285ba2f7c9f132a626cb5eaba9d4f73f",
+      "status": "pass",
+      "failures": [],
+      "ms": 6268.75,
+      "turns": [
+        {
+          "question": "按大区汇总销量",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "南区",
+                "result": 14
+              },
+              {
+                "dimension": "北区",
+                "result": 9
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "南区 · qty合计 14\n北区 · qty合计 9",
+          "mode": "source_model",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT a.\"region\" AS dimension, SUM(a.\"qty\") AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S013",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_groups",
+      "trace_id": "755fac3519a1d5eca38ba575d8aa6ee4",
+      "status": "pass",
+      "failures": [],
+      "ms": 2804.64,
+      "turns": [
+        {
+          "question": "按地区计算客户去重数",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "北区",
+                "result": 3
+              },
+              {
+                "dimension": "南区",
+                "result": 3
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "北区 · customer去重数 3\n南区 · customer去重数 3",
+          "mode": "source_model",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT a.\"region\" AS dimension, COUNT(DISTINCT a.\"customer\") AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S014",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_groups",
+      "trace_id": "49bb9e9a1193f6c8c790fe053b14a37d",
+      "status": "pass",
+      "failures": [],
+      "ms": 7699.71,
+      "turns": [
+        {
+          "question": "按城市汇总利润前2名",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "北京",
+                "result": 81
+              },
+              {
+                "dimension": "青岛",
+                "result": 79
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "北京 · profit合计 81\n青岛 · profit合计 79",
+          "mode": "source_model",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT a.\"city\" AS dimension, SUM(a.\"profit\") AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S018",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "sales_groups",
+      "trace_id": "943feda899a0e7b83616578b1e998963",
+      "status": "pass",
+      "failures": [],
+      "ms": 3796.3,
+      "turns": [
+        {
+          "question": "按region统计记录数前2名",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "北区",
+                "result": 4
+              },
+              {
+                "dimension": "南区",
+                "result": 4
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "北区 · 记录数 4\n南区 · 记录数 4",
+          "mode": "source_model",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT a.\"region\" AS dimension, COUNT(*) AS result FROM \"orders\" AS a GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S021",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "order_conditions",
+      "trace_id": "6b3b3749eb26df4bb0e7cd19b7122db2",
+      "status": "pass",
+      "failures": [],
+      "ms": 2670.2,
+      "turns": [
+        {
+          "question": "amount大于200的记录数",
+          "expected": {
+            "rows": [
+              {
+                "result": 4
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "记录数 4",
+          "mode": "source_model",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT COUNT(*) AS result FROM \"orders\" AS a WHERE a.\"amount\" > ? LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S023",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "order_conditions",
+      "trace_id": "f4eafdf0f15c60a3c0db76aaa834b23f",
+      "status": "fail",
+      "failures": [
+        "metric",
+        "execution_accuracy",
+        "answer"
+      ],
+      "ms": 5466.69,
+      "turns": [
+        {
+          "question": "按城市汇总profit不低于0的金额",
+          "expected": {
+            "rows": [
+              {
+                "dimension": "北京",
+                "result": 830
+              },
+              {
+                "dimension": "青岛",
+                "result": 600
+              },
+              {
+                "dimension": "合肥",
+                "result": 360
+              },
+              {
+                "dimension": "南宁",
+                "result": 180
+              }
+            ]
+          },
+          "checks": [
+            "metric",
+            "execution_accuracy",
+            "answer"
+          ],
+          "answer": "合肥 · profit合计 83\n青岛 · profit合计 83\n北京 · profit合计 81\n南宁 · profit合计 27",
+          "mode": "source_model",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT a.\"city\" AS dimension, SUM(a.\"profit\") AS result FROM \"orders\" AS a WHERE a.\"profit\" >= ? GROUP BY 1 ORDER BY 2 DESC, 1 ASC LIMIT 50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S026",
+      "suite": "sql",
+      "split": "dev",
+      "origin": "codex",
+      "family": "order_conditions",
+      "trace_id": "6f29fdf5ab24f7ae97f0eaa841f108e3",
+      "status": "pass",
+      "failures": [],
+      "ms": 4798.05,
+      "turns": [
+        {
+          "question": "城市=\"合肥\"的利润合计",
+          "expected": {
+            "rows": [
+              {
+                "result": 18
+              }
+            ]
+          },
+          "checks": [],
+          "answer": "profit合计 18",
+          "mode": "source_model",
+          "query": null,
+          "tools": [
+            "query_source"
+          ],
+          "hits": [],
+          "error": null,
+          "steps": [],
+          "sql": [
+            "SELECT SUM(a.\"profit\") AS result FROM \"orders\" AS a WHERE a.\"city\" = ? LIMIT 50"
+          ]
+        }
+      ]
+    }
+  ],
+  "suites": {
+    "sql": {
+      "total": 10,
+      "passed": 9,
+      "p50_ms": 4696.06,
+      "p95_ms": 18396.44,
+      "failures": {
+        "metric": 1,
+        "execution_accuracy": 1,
+        "answer": 1
+      },
+      "exact_rows": 9
+    }
+  },
+  "splits": {
+    "dev": {
+      "total": 10,
+      "passed": 9,
+      "p50_ms": 4696.06,
+      "p95_ms": 18396.44,
+      "failures": {
+        "metric": 1,
+        "execution_accuracy": 1,
+        "answer": 1
+      },
+      "exact_rows": 9
+    }
+  }
+}

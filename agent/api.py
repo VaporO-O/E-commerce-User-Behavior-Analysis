@@ -164,6 +164,13 @@ def create_app(db_path=None, answer_fn=None):
         return {"archive": archive(), "offline": center.latest, "running": center.lock.locked(),
                 "runtime": monitor.summary(owner(request))}
 
+    @api.get("/api/evaluations/benchmark")
+    def benchmark():
+        path = app.ROOT / "reports/evaluation/benchmark/summary.json"
+        if not path.is_file():
+            raise HTTPException(404, "未找到评测归档。")
+        return FileResponse(path, media_type="application/json", headers={"Cache-Control": "no-store"})
+
     @api.post("/api/evaluations/offline")
     def evaluate(request: Request):
         if request.headers.get("x-evaluate") != "offline":

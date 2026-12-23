@@ -85,7 +85,7 @@ def unit_vector(counts, weights):
 class Index:
     def __init__(self, corpus):
         self.entries = list(corpus)
-        self.version = sha256(str(self.entries).encode()).hexdigest()[:12]
+        self.version = sha256(str((self.entries, catalog.PHRASES, catalog.PAYER_RATIO.pattern)).encode()).hexdigest()[:12]
         lexical = []
         vectors = []
         for entry in self.entries:
@@ -96,22 +96,38 @@ class Index:
         self.avg = sum(map(Counter.total, lexical)) / len(lexical)
         df = Counter(k for doc in vectors for k in doc)
         self.idf = {k: log((len(vectors)+1)/(v+.5)) for k, v in df.items()}
-        self.rows = [(doc, counts, unit_vector(vec, self.idf))
+        self.rows = [(doc, counts, unit_vector(vec, self.idf),
+                      unit_vector({k:v for k,v in vec.items() if not k.startswith("@")}, self.idf))
                      for doc, counts, vec in zip(self.entries, lexical, vectors)]
 
-    def search(self, question, limit=4, kind=None):
+    def search(self, question, limit=4, kind=None, *, strategy="current"):
+        if strategy not in ("bm25", "tfidf", "hybrid", "baseline", "current"):
+            raise ValueError("Unknown retrieval strategy")
+        if strategy == "current":
+            question = catalog.canonical(question)
+            if "无序" in question and re.search(r"浏览到(?:付款|购买)", question):
+                question += " 同日购买与浏览用户比率"
         text = re.sub(r"\s+", "", question.lower())
         words = set(tokens(question))
-        vector = unit_vector(features(question), self.idf)
+        expanded = strategy in ("baseline", "current")
+        vector = unit_vector(features(question) if expanded else Counter(tokens(question)), self.idf)
         ranked = []
-        for doc, counts, embedding in self.rows:
+        for doc, counts, embedding, plain in self.rows:
             if kind and doc["kind"] != kind:
                 continue
             k = 1.2 * (.25 + .75 * counts.total()/self.avg)
             bm25 = sum(self.idf[w] * counts[w]*2.2/(counts[w]+k) for w in words if w in counts)
+            if not expanded:
+                embedding = plain
             cosine = sum(v*vector.get(w, 0) for w, v in embedding.items())
             exact = any(re.sub(r"\s+", "", word.lower()) in text for word in [doc["title"], *doc["aliases"]])
-            score = bm25/(bm25+7) + cosine + .85*exact
+            lexical = bm25/(bm25+7)
+            if strategy == "bm25":
+                score = 2*lexical
+            elif strategy == "tfidf":
+                score = 2*cosine
+            else:
+                score = lexical + cosine + (.85*exact if expanded else 0)
             if score >= .72:
                 ranked.append({**doc, "score": round(score, 4)})
         ranked.sort(key=lambda d: (-d["score"], d["id"]))

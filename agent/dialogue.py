@@ -35,6 +35,7 @@ RATE_ANALYSIS = re.compile(r"品牌|定义|公式|口径|为什么|超过|各阶
 # Only carry a previous metric across a short edit. An unknown business term must
 # stay in the question sent to the planner, even when it contains a known date.
 EDIT_WORDS = re.compile(
+    r"一共|总共|共有|合计|只看|前\d+名|\d+月份|"
     r"把刚才的结果|刚才|上一个结果|再查|再看|看下|看看|请问|帮我|查询|改成|改为|换成|换到|"
     r"换为|继续|全期|全部日期|整个周期|前一天|上一天|后一天|下一天|次日|当天|当日|这天|同期|还有|这段|"
     r"对比|比较|相比|相差|比一比|比|增长|变化|涨|多少|如何|最高|最低|最大|最小|top|"
